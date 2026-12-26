@@ -4,11 +4,11 @@
 
 // Daftar model yang dicoba berurutan (yang pertama berhasil dipakai)
 const MODELS = [
-  "gemini-3.8-flash",
   "gemini-3.5-flash-lite",
   "gemini-2.5-flash",
   "gemini-2.0-flash",
-  "gemini-2.0-flash-lite"
+  "gemini-2.0-flash-lite",
+  "gemini-3.8-flash"
 ];
 
 export default async (req) => {
@@ -38,11 +38,14 @@ export default async (req) => {
     let lastError = "unknown";
     for (const model of MODELS) {
       try {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 8000); // max 8 detik per model
         const r = await fetch(
           "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent?key=" + key,
           {
             method: "POST",
             headers: { "Content-Type": "application/json" },
+            signal: ctrl.signal,
             body: JSON.stringify({
               system_instruction: { parts: [{ text: sys }] },
               contents: [{ role: "user", parts: [{ text: message }] }],
@@ -50,6 +53,7 @@ export default async (req) => {
             })
           }
         );
+        clearTimeout(timer);
         const data = await r.json();
         const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
         if (reply) return Response.json({ reply, model });
