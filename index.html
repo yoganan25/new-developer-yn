@@ -95,6 +95,14 @@ section{padding:64px 0}
 .tstep{margin:18px 0;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:12px}
 .tstep h4{margin-bottom:6px}
 .tstep p{color:var(--mut);font-size:.93rem}
+/* IDEAS */
+.gen-wrap{max-width:660px;margin:0 auto 44px;text-align:center}
+.gen-out{background:var(--card);border:2px solid var(--acc);border-radius:16px;padding:24px 20px;font-size:1.15rem;font-weight:600;min-height:86px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;box-shadow:0 0 30px rgba(124,108,255,.15);transition:all .2s}
+.gen-out.pop{transform:scale(1.03);border-color:var(--acc2)}
+.idea-card .itop{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:.78rem}
+.idea-genre{background:rgba(124,108,255,.15);color:var(--acc);padding:3px 12px;border-radius:99px;font-weight:700}
+.idea-card h3{font-size:1.05rem;margin-bottom:8px}
+.idea-card p{font-size:.9rem;color:var(--mut);line-height:1.65}
 /* QUIZ */
 .quiz-box{max-width:640px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
 .q-opt{display:block;width:100%;text-align:left;background:var(--bg2);border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:13px 16px;margin:8px 0;cursor:pointer;font-size:.95rem}
@@ -140,6 +148,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;text-align:center;color:v
    <a href="#paths" data-t="nav_paths"></a>
    <a href="#lua" data-t="nav_lua"></a>
    <a href="#tutorials" data-t="nav_tut"></a>
+   <a href="#ideas" data-t="nav_ideas"></a>
    <a href="#quiz" data-t="nav_quiz"></a>
    <a href="#resources" data-t="nav_res"></a>
    <a href="#faq" data-t="nav_faq"></a>
@@ -190,7 +199,20 @@ footer{border-top:1px solid var(--line);padding:34px 0;text-align:center;color:v
  </div>
 </section>
 
-<section id="quiz" style="background:var(--bg2)">
+<!-- ==================== IDEAS ==================== -->
+<section id="ideas" style="background:var(--bg2)">
+ <div class="wrap">
+  <h2 class="sec-h" data-t="ideas_h"></h2>
+  <p class="sec-p" data-t="ideas_p"></p>
+  <div class="gen-wrap">
+   <div class="gen-out" id="genOut"></div>
+   <button class="btn btn-main" id="genBtn" data-t="gen_btn"></button>
+  </div>
+  <div class="grid" id="ideaGrid"></div>
+ </div>
+</section>
+
+<section id="quiz">
  <div class="wrap">
   <h2 class="sec-h" data-t="quiz_h"></h2>
   <p class="sec-p" data-t="quiz_p"></p>
@@ -218,7 +240,8 @@ footer{border-top:1px solid var(--line);padding:34px 0;text-align:center;color:v
 <footer>
  <div class="wrap">
   <b>🎮 New Developer YN</b> — <span data-t="footer_tag"></span><br>
-  <span data-t="footer_note"></span>
+  <span data-t="footer_note"></span><br>
+  <span style="display:inline-block;margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 18px">👀 <span data-t="visitors"></span>: <b id="visitCount" class="grad">...</b></span>
  </div>
 </footer>
 
@@ -239,7 +262,10 @@ footer{border-top:1px solid var(--line);padding:34px 0;text-align:center;color:v
 /* ================= I18N STATIC ================= */
 const T = {
  id: {
-  nav_paths:"Jalur Belajar",nav_lua:"Dasar Lua",nav_tut:"Tutorial",nav_quiz:"Kuis",nav_res:"Sumber Daya",nav_faq:"FAQ",nav_ai:"Tanya AI",
+  nav_paths:"Jalur Belajar",nav_lua:"Dasar Lua",nav_tut:"Tutorial",nav_quiz:"Kuis",nav_res:"Sumber Daya",nav_faq:"FAQ",nav_ai:"Tanya AI",nav_ideas:"💡 Ide Game",
+  ideas_h:"💡 Gudang Ide Game untuk Pemula",ideas_p:"Mentok mau bikin apa? Pencet tombol ajaib untuk ide acak, atau pilih dari 20 ide terkurasi — lengkap dengan tingkat kesulitan & alasan kenapa ide itu bisa sukses!",
+  gen_btn:"🎲 Acak Ide Baru!",gen_idle:"Pencet tombol di bawah... biarkan keberuntungan memilihkan ide game pertamamu! ✨",
+  lvl_easy:"Mudah",lvl_med:"Sedang",lvl_hard:"Menantang",
   hero_badge:"100% Gratis • Dua Bahasa 🇮🇩🇬🇧 • Ada AI Helper 24/7",
   hero_t1:"Dari Nol Jadi",hero_t2:"Game Developer",hero_t3:"Mulai Hari Ini 🚀",
   hero_sub:"Roadmap langkah demi langkah, kode siap copy-paste, kuis interaktif, dan AI helper yang siap menjawab pertanyaanmu — untuk Roblox, Unity, Godot, Unreal & game web.",
@@ -253,7 +279,7 @@ const T = {
   faq_h:"Pertanyaan yang Sering Diajukan",faq_p:"Masih ragu? Cek jawaban dari pertanyaan paling umum di bawah ini.",
   footer_tag:"Belajar bikin game dari nol, gratis, dua bahasa.",
   footer_note:"Dibuat dengan ❤️ untuk calon game developer Indonesia & dunia. Konten edukasi — selalu cek dokumentasi resmi untuk update terbaru.",
-  chat_sub:"Online • siap membantu soal game dev",
+  chat_sub:"Online • siap membantu soal game dev",visitors:"Total Pengunjung",
   chat_ph:"Tulis pertanyaanmu...",
   open:"Buka Tutorial",lvl_beg:"Pemula",lvl_int:"Menengah",min:"menit",
   copy:"📋 Copy",copied:"✅ Tersalin!",
@@ -261,7 +287,10 @@ const T = {
   q_next:"Soal Berikutnya ➜",q_restart:"🔄 Ulangi Kuis",q_score:"Skor Kamu",q_correct:"Benar! 🎉",q_wrong:"Kurang tepat 😅",
  },
  en: {
-  nav_paths:"Learning Paths",nav_lua:"Lua Basics",nav_tut:"Tutorials",nav_quiz:"Quiz",nav_res:"Resources",nav_faq:"FAQ",nav_ai:"Ask AI",
+  nav_paths:"Learning Paths",nav_lua:"Lua Basics",nav_tut:"Tutorials",nav_quiz:"Quiz",nav_res:"Resources",nav_faq:"FAQ",nav_ai:"Ask AI",nav_ideas:"💡 Game Ideas",
+  ideas_h:"💡 Game Idea Vault for Beginners",ideas_p:"Stuck on what to build? Hit the magic button for a random idea, or pick from 20 curated ideas — complete with difficulty levels and why each idea can succeed!",
+  gen_btn:"🎲 Generate New Idea!",gen_idle:"Press the button below... let luck pick your first game idea! ✨",
+  lvl_easy:"Easy",lvl_med:"Medium",lvl_hard:"Challenging",
   hero_badge:"100% Free • Bilingual 🇮🇩🇬🇧 • 24/7 AI Helper Inside",
   hero_t1:"From Zero to",hero_t2:"Game Developer",hero_t3:"Starting Today 🚀",
   hero_sub:"Step-by-step roadmaps, copy-paste code, interactive quizzes, and an AI helper ready to answer your questions — for Roblox, Unity, Godot, Unreal & web games.",
@@ -275,7 +304,7 @@ const T = {
   faq_h:"Frequently Asked Questions",faq_p:"Still unsure? Check answers to the most common questions below.",
   footer_tag:"Learn to build games from zero — free and bilingual.",
   footer_note:"Made with ❤️ for future game developers in Indonesia & worldwide. Educational content — always check official docs for the latest updates.",
-  chat_sub:"Online • here to help with game dev",
+  chat_sub:"Online • here to help with game dev",visitors:"Total Visitors",
   chat_ph:"Type your question...",
   open:"Open Tutorial",lvl_beg:"Beginner",lvl_int:"Intermediate",min:"min",
   copy:"📋 Copy",copied:"✅ Copied!",
@@ -880,6 +909,73 @@ setInterval(function() {
   {h:{id:"Finish & package",en:"Finish & package"},p:{id:"Tambahkan Directional Light + Sky Atmosphere untuk langit realistis, dan Post Process Volume (centang Infinite Extent) untuk warna sinematik. Terakhir: Platforms > Windows > Package Project.",en:"Add a Directional Light + Sky Atmosphere for a realistic sky, and a Post Process Volume (tick Infinite Extent) for cinematic colors. Finally: Platforms > Windows > Package Project."}}
  ]}
 ];
+/* ================= IDEAS ================= */
+const IDEA_GENRES = [
+ {icon:"🧱",id:"Obby",en:"Obby"},{icon:"💰",id:"Tycoon",en:"Tycoon"},{icon:"🐾",id:"Simulator",en:"Simulator"},
+ {icon:"👻",id:"Horror",en:"Horror"},{icon:"🏰",id:"Tower Defense",en:"Tower Defense"},{icon:"🎪",id:"Minigame",en:"Minigame"}
+];
+const IDEA_THEMES = [
+ {id:"sekolah misterius",en:"mysterious school"},{id:"bawah laut",en:"deep sea"},{id:"luar angkasa",en:"outer space"},
+ {id:"kota zombie",en:"zombie city"},{id:"pabrik permen raksasa",en:"giant candy factory"},{id:"pulau terapung",en:"floating islands"},
+ {id:"hutan ajaib",en:"magic forest"},{id:"dunia kucing",en:"cat world"},{id:"restoran ramen",en:"ramen restaurant"},
+ {id:"kerajaan es",en:"ice kingdom"},{id:"gurun kuno",en:"ancient desert"},{id:"kapal bajak laut",en:"pirate ship"}
+];
+const IDEA_TWISTS = [
+ {id:"tapi gravitasi berubah tiap 30 detik",en:"but gravity flips every 30 seconds"},
+ {id:"tapi kamu mengecil setiap menang",en:"but you shrink every time you win"},
+ {id:"tapi ada hantu lucu yang mengejarmu",en:"but a cute ghost chases you"},
+ {id:"tapi semua pemain berbagi 1 nyawa",en:"but all players share 1 life"},
+ {id:"tapi lantai menghilang di belakangmu",en:"but the floor vanishes behind you"},
+ {id:"tapi kamu bisa menggandakan diri",en:"but you can clone yourself"},
+ {id:"tapi waktu berjalan mundur",en:"but time runs backwards"},
+ {id:"tapi makin malam makin berbahaya",en:"but it gets more dangerous at night"},
+ {id:"tapi semua harga item berubah acak",en:"but every item has a random price"},
+ {id:"tapi kamu bertukar posisi dengan pemain lain tiap menit",en:"but you swap places with another player every minute"},
+ {id:"tapi musuhnya adalah pemain lain",en:"but the enemies are other players"},
+ {id:"tapi kamu cuma boleh lompat 100 kali",en:"but you may only jump 100 times"}
+];
+const IDEAS = [
+ {g:"🧱 Obby",lv:0,t:{id:"Obby Lava Naik",en:"Rising Lava Obby"},d:{id:"Lava naik pelan-pelan dari bawah — pemain dipaksa buru-buru! Tegang = nagih. Pakai TweenService untuk lavanya.",en:"Lava slowly rises from below — players are forced to hurry! Tension = addictive. Use TweenService for the lava."}},
+ {g:"🧱 Obby",lv:0,t:{id:"Obby 100 Stage Warna-Warni",en:"100-Stage Rainbow Obby"},d:{id:"Klasik yang selalu dicari orang! Ganti warna & tema tiap 10 stage. Gampang dibuat, gampang viral.",en:"A classic people always search for! Change colors & theme every 10 stages. Easy to build, easy to go viral."}},
+ {g:"🧱 Obby",lv:0,t:{id:"Obby Dikejar Waktu",en:"Speedrun Obby"},d:{id:"Tiap rintangan punya timer. Pemain kompetitif akan mengulang terus demi rekor tercepat.",en:"Every obstacle has a timer. Competitive players will replay endlessly for the best time."}},
+ {g:"🧱 Obby",lv:1,t:{id:"Obby Gravitasi Aneh",en:"Weird Gravity Obby"},d:{id:"Zona gravitasi rendah, jalan di dinding, lompat super jauh. Cukup ubah workspace.Gravity per zona!",en:"Low-gravity zones, wall walking, super jumps. Just change workspace.Gravity per zone!"}},
+ {g:"💰 Tycoon",lv:1,t:{id:"Tycoon Pabrik Bakso",en:"Meatball Factory Tycoon"},d:{id:"Tema lokal yang bikin pemain Indonesia merasa 'ini gameku!'. Jual bakso → upgrade gerobak → pabrik.",en:"A local theme that makes Indonesian players feel 'this is MY game!'. Sell meatballs → upgrade the cart → factory."}},
+ {g:"💰 Tycoon",lv:1,t:{id:"Tycoon Kebun Binatang",en:"Zoo Tycoon"},d:{id:"Beli kandang, isi hewan makin langka. Orang suka koleksi = pemain betah lama-lama.",en:"Buy enclosures, fill them with rarer animals. People love collecting = players stay longer."}},
+ {g:"💰 Tycoon",lv:1,t:{id:"Tycoon YouTuber",en:"YouTuber Tycoon"},d:{id:"Upgrade kamera, mic, sampai studio mewah. Relatable banget buat anak muda!",en:"Upgrade camera, mic, up to a fancy studio. Super relatable for young players!"}},
+ {g:"💰 Tycoon",lv:1,t:{id:"Tycoon Kota Pizza",en:"Pizza City Tycoon"},d:{id:"Dari gerobak pizza sampai restoran mewah. Sistem dropper klasik tapi tema yang bikin lapar.",en:"From a pizza cart to a fancy restaurant. Classic dropper system with a mouth-watering theme."}},
+ {g:"🐾 Simulator",lv:0,t:{id:"Pet Simulator Mini",en:"Mini Pet Simulator"},d:{id:"Ikuti tutorial lengkapnya di website ini! Klik → koin → telur → pet. Genre paling dicari di Roblox.",en:"Follow the full tutorial on this site! Click → coins → eggs → pets. The most searched genre on Roblox."}},
+ {g:"🐾 Simulator",lv:0,t:{id:"Simulator Masak",en:"Cooking Simulator"},d:{id:"Klik untuk masak, jual hidangan, buka resep baru. Simpel, lucu, dan menenangkan.",en:"Click to cook, sell dishes, unlock new recipes. Simple, cute, and relaxing."}},
+ {g:"🐾 Simulator",lv:0,t:{id:"Simulator Hujan Uang",en:"Money Rain Simulator"},d:{id:"Uang jatuh dari langit — tangkap sebanyaknya, beli payung emas. Absurd = mudah diingat!",en:"Money falls from the sky — catch as much as you can, buy a golden umbrella. Absurd = memorable!"}},
+ {g:"🐾 Simulator",lv:1,t:{id:"Simulator Superhero",en:"Superhero Simulator"},d:{id:"Latihan = kekuatan naik, unlock kekuatan baru, akhirnya bisa terbang! Progress yang memuaskan.",en:"Train = strength goes up, unlock new powers, finally fly! Satisfying progression."}},
+ {g:"👻 Horror",lv:1,t:{id:"Rumah Kakek (Horror 1 Map)",en:"Grandpa's House (1-Map Horror)"},d:{id:"Cari 5 kunci, kabur dari rumah. 1 map kecil = proyek pas untuk pemula. Cahaya gelap + suara = kuncinya.",en:"Find 5 keys, escape the house. 1 small map = perfect beginner project. Dark lighting + sound = the key."}},
+ {g:"👻 Horror",lv:1,t:{id:"Horror Lift",en:"Horror Elevator"},d:{id:"Tiap lantai lift ada kejutan berbeda. Gampang ditambah lantai baru tiap update!",en:"Every elevator floor has a different surprise. Easy to add new floors in every update!"}},
+ {g:"👻 Horror",lv:1,t:{id:"Backrooms Mini",en:"Mini Backrooms"},d:{id:"Lorong kuning tak berujung + suara ambient aneh. Modal suasana, minim model 3D.",en:"Endless yellow hallways + eerie ambient sound. All atmosphere, minimal 3D models."}},
+ {g:"👻 Horror",lv:2,t:{id:"Kejar-kejaran Hantu",en:"Ghost Tag"},d:{id:"1 pemain jadi hantu, yang lain kabur. Multiplayer = seru rame-rame, tapi lebih menantang dibuat.",en:"1 player is the ghost, the rest run. Multiplayer = fun with friends, but harder to build."}},
+ {g:"🎪 Minigame",lv:0,t:{id:"Color Rush",en:"Color Rush"},d:{id:"Berdiri di warna yang benar sebelum waktu habis atau jatuh! Mekanik sederhana, ronde cepat, nagih.",en:"Stand on the right color before time runs out or fall! Simple mechanics, fast rounds, addictive."}},
+ {g:"🎪 Minigame",lv:1,t:{id:"Spleef Lantai Runtuh",en:"Spleef: Falling Floor"},d:{id:"Lantai hilang saat diinjak — yang bertahan terakhir menang. Klasik yang selalu seru.",en:"The floor disappears when stepped on — last one standing wins. A classic that never gets old."}},
+ {g:"🎪 Minigame",lv:0,t:{id:"Kuis Battle",en:"Quiz Battle"},d:{id:"Jawab pertanyaan, yang salah jatuh. Bisa tema pengetahuan umum atau tebak-tebakan lucu.",en:"Answer questions, wrong answers fall. Can be general knowledge or funny riddles."}},
+ {g:"🎪 Minigame",lv:1,t:{id:"Balapan Rintangan 4 Pemain",en:"4-Player Obstacle Race"},d:{id:"Obby tapi balapan — garis finish menentukan pemenang. Gabungkan 2 genre populer sekaligus!",en:"An obby but a race — the finish line decides the winner. Combine two popular genres at once!"}}
+];
+function renderIdeas(){
+ const el=$("#ideaGrid"); if(!el) return;
+ const lvNames=[T[LANG].lvl_easy,T[LANG].lvl_med,T[LANG].lvl_hard];
+ const lvColors=["var(--ok)","var(--acc2)","var(--warn)"];
+ el.innerHTML=IDEAS.map(i=>`<div class="card idea-card">
+  <div class="itop"><span class="idea-genre">${i.g}</span><span style="color:${lvColors[i.lv]};font-weight:700">${lvNames[i.lv]}</span></div>
+  <h3>${i.t[LANG]}</h3><p>${i.d[LANG]}</p>
+ </div>`).join("");
+ const out=$("#genOut"); if(out && !out.dataset.rolled) out.textContent=T[LANG].gen_idle;
+}
+function rollIdea(){
+ const g=IDEA_GENRES[Math.floor(Math.random()*IDEA_GENRES.length)];
+ const th=IDEA_THEMES[Math.floor(Math.random()*IDEA_THEMES.length)];
+ const tw=IDEA_TWISTS[Math.floor(Math.random()*IDEA_TWISTS.length)];
+ const out=$("#genOut");
+ out.dataset.rolled="1";
+ out.textContent = LANG==="id" ? `${g.icon} ${g.id} bertema ${th.id}, ${tw.id}!` : `${g.icon} A ${th.en} ${g.en}, ${tw.en}!`;
+ out.classList.remove("pop"); void out.offsetWidth; out.classList.add("pop");
+}
+
 /* ================= QUIZ ================= */
 const QUIZ = [
 {q:{id:"Kata kunci untuk membuat variabel lokal di Lua adalah...",en:"The keyword to create a local variable in Lua is..."},
@@ -1014,8 +1110,8 @@ const KB = [
  a:{id:"Tidak wajib lancar Inggris untuk mulai — website ini bilingual! 🇮🇩🇬🇧\n\nTapi Inggris dasar sangat membantu karena: dokumentasi resmi, pesan error, dan tutorial terbaik kebanyakan Inggris. Kabar baiknya: belajar game dev otomatis melatih Inggrismu (istilahnya berulang: script, player, value...). Dua skill sekali jalan! 😄\n\nKlik tombol 🌐 di pojok kanan atas untuk ganti bahasa website.",
     en:"You don't need fluent English to start — this site is bilingual! 🇮🇩🇬🇧\n\nBut basic English helps a lot: official docs, error messages, and the best tutorials are mostly in English. Good news: learning game dev automatically trains your English (terms repeat: script, player, value...). Two skills at once! 😄\n\nClick the 🌐 button in the top-right to switch site language."}},
 {keys:["ide","idea","ide game","game apa","bikin apa","mau bikin"],
- a:{id:"Cari ide game? Ini formula yang terbukti: 💡\n\n1. MULAI DARI YANG ADA: ambil genre populer (obby, tycoon, simulator) + tambah twist unikmu. Contoh: 'Obby tapi gravitasinya aneh'\n2. LIHAT TREN: cek halaman Charts Roblox, apa yang ramai minggu ini?\n3. IDE PRIBADI: hal yang kamu suka (mancing? masak? horor?) + mekanik sederhana\n4. 5 IDE CEPAT: 🏃 Obby bertema sekolah • 🍕 Tycoon restoran • 🐾 Simulator peliharaan • 🏰 Tower defense mini • 👻 Horror 1-map\n\nIngat: game sederhana yang SELESAI > game keren yang tidak pernah jadi!",
-    en:"Looking for game ideas? Here's a proven formula: 💡\n\n1. START FROM WHAT EXISTS: take a popular genre (obby, tycoon, simulator) + add your unique twist. Example: 'Obby but gravity is weird'\n2. WATCH TRENDS: check the Roblox Charts page, what's hot this week?\n3. PERSONAL IDEAS: things you love (fishing? cooking? horror?) + simple mechanics\n4. 5 QUICK IDEAS: 🏃 School-themed obby • 🍕 Restaurant tycoon • 🐾 Pet simulator • 🏰 Mini tower defense • 👻 1-map horror\n\nRemember: a simple game that's FINISHED > an awesome game that never ships!"}},
+ a:{id:"Cari ide game? Ini formula yang terbukti: 💡\n\n1. MULAI DARI YANG ADA: ambil genre populer (obby, tycoon, simulator) + tambah twist unikmu. Contoh: 'Obby tapi gravitasinya aneh'\n2. LIHAT TREN: cek halaman Charts Roblox, apa yang ramai minggu ini?\n3. IDE PRIBADI: hal yang kamu suka (mancing? masak? horor?) + mekanik sederhana\n4. 5 IDE CEPAT: 🏃 Obby bertema sekolah • 🍕 Tycoon restoran • 🐾 Simulator peliharaan • 🏰 Tower defense mini • 👻 Horror 1-map\n\nIngat: game sederhana yang SELESAI > game keren yang tidak pernah jadi!\n\n✨ BARU: buka bagian '💡 Gudang Ide Game' di website ini — ada GENERATOR ide acak (genre × tema × twist) + 20 ide terkurasi khusus pemula!",
+    en:"Looking for game ideas? Here's a proven formula: 💡\n\n1. START FROM WHAT EXISTS: take a popular genre (obby, tycoon, simulator) + add your unique twist. Example: 'Obby but gravity is weird'\n2. WATCH TRENDS: check the Roblox Charts page, what's hot this week?\n3. PERSONAL IDEAS: things you love (fishing? cooking? horror?) + simple mechanics\n4. 5 QUICK IDEAS: 🏃 School-themed obby • 🍕 Restaurant tycoon • 🐾 Pet simulator • 🏰 Mini tower defense • 👻 1-map horror\n\nRemember: a simple game that's FINISHED > an awesome game that never ships!\n\n✨ NEW: check the '💡 Game Idea Vault' on this site — a RANDOM idea generator (genre × theme × twist) + 20 curated beginner-friendly ideas!"}},
 {keys:["pet simulator","pet","gacha","telur","egg","hewan"],
  a:{id:"Mau bikin Pet Simulator? 🐾 Kabar baik: ada tutorial LENGKAPnya di bagian Tutorials website ini!\n\nKonsepnya:\n1. KLIK koin → dapat koin (pakai ClickDetector)\n2. Beli TELUR seharga 100 koin\n3. GACHA: sistem rarity (Kucing 50%, Anjing 30%, Kelinci 15%, Naga 5%) pakai math.random\n4. Pet muncul & mengikutimu (pakai Lerp di Heartbeat)\n5. Pet menambah Boost → koin per klik makin besar!\n\nSemua kodenya siap copy di tutorial 'Pet Simulator'. Buka bagian Tutorials sekarang! 🚀",
     en:"Want to build a Pet Simulator? 🐾 Good news: there's a FULL tutorial in the Tutorials section of this site!\n\nThe concept:\n1. CLICK a coin → earn coins (using a ClickDetector)\n2. Buy an EGG for 100 coins\n3. GACHA: rarity system (Cat 50%, Dog 30%, Rabbit 15%, Dragon 5%) using math.random\n4. The pet appears & follows you (using Lerp on Heartbeat)\n5. Pets add Boost → bigger coins per click!\n\nAll the code is copy-ready in the 'Pet Simulator' tutorial. Open the Tutorials section now! 🚀"}},
@@ -1172,7 +1268,8 @@ function openTutorial(id){
   <p style="text-align:center;margin-top:14px;color:var(--mut)">🎉 ${LANG==="id"?"Selamat! Centang langkah terkait di roadmap ya.":"Congrats! Check off the related steps in the roadmap."}</p>`;
  $("#modalOv").classList.add("show");
  document.body.style.overflow="hidden";
- $("#modalX").onclick = closeModal;
+ $("#genBtn").onclick = rollIdea;
+$("#modalX").onclick = closeModal;
 }
 function closeModal(){ $("#modalOv").classList.remove("show"); document.body.style.overflow=""; }
 $("#modalOv").addEventListener("click", e=>{ if(e.target.id==="modalOv") closeModal(); });
@@ -1315,9 +1412,15 @@ $("#langBtn").onclick = ()=>{
 
 function renderAll(){
  applyStatic(); renderStats(); renderTabs(); renderTimeline();
- renderLua(); renderTuts($("#searchBox").value); renderQuiz(); renderRes(); renderFaq();
+ renderLua(); renderTuts($("#searchBox").value); renderIdeas(); renderQuiz(); renderRes(); renderFaq();
 }
 renderAll();
+
+/* ---------- VISITOR COUNTER (gratis, tanpa akun) ---------- */
+fetch("https://api.counterapi.dev/v1/new-developer-yn/visits/up")
+ .then(r=>r.json())
+ .then(d=>{ if(d && d.count!=null){ const el=$("#visitCount"); if(el) el.textContent=Number(d.count).toLocaleString(LANG==="id"?"id-ID":"en-US"); } })
+ .catch(()=>{ const el=$("#visitCount"); if(el) el.textContent="-"; });
 </script>
 </body>
 </html>
