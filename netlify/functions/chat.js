@@ -49,14 +49,17 @@ export default async (req) => {
             body: JSON.stringify({
               system_instruction: { parts: [{ text: sys }] },
               contents: [{ role: "user", parts: [{ text: message }] }],
-              generationConfig: { maxOutputTokens: 600, temperature: 0.7 }
+              generationConfig: { maxOutputTokens: 1600, temperature: 0.7 }
             })
           }
         );
         clearTimeout(timer);
         const data = await r.json();
-        const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (reply) return Response.json({ reply, model });
+        let reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (reply) {
+          reply = reply.replace(/\*\*/g, "").replace(/^#+\s*/gm, ""); // bersihkan tanda markdown
+          return Response.json({ reply, model });
+        }
         lastError = model + ": " + (data?.error?.message || JSON.stringify(data)).slice(0, 300);
       } catch (e) {
         lastError = model + ": " + (e.message || "fetch failed");
