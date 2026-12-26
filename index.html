@@ -623,6 +623,100 @@ for _, cp in checkpoints:GetChildren() do
 end`},
   {h:{id:"Cara kerjanya",en:"How it works"},p:{id:"Pemain hanya naik ke stage N+1 (tidak bisa loncat curang). Saat mati, CharacterAdded teleport mereka ke checkpoint sesuai stage. Gabungkan dengan DataStore untuk menyimpan stage permanen!",en:"Players can only advance to stage N+1 (no cheating by skipping). When they die, CharacterAdded teleports them to the checkpoint matching their stage. Combine with DataStore to save stages permanently!"}},
  ]},
+{id:"pet-sim", path:"roblox", lvl:"int", mins:60, icon:"🐾",
+ t:{id:"Pet Simulator: Klik, Gacha Telur & Pet Ngikutin",en:"Pet Simulator: Click, Hatch Eggs & Pets That Follow You"},
+ d:{id:"Genre paling viral di Roblox! Klik untuk dapat koin, beli telur, menangkan pet acak dengan sistem rarity, dan pet akan mengikutimu sambil menambah penghasilan.",en:"The most viral genre on Roblox! Click to earn coins, buy eggs, hatch random pets with a rarity system, and pets follow you while boosting your income."},
+ steps:[
+  {h:{id:"Pahami konsep & siapkan map",en:"Understand the concept & set up the map"},p:{id:"Game loop pet simulator: KLIK koin → koin bertambah → beli TELUR → dapat PET acak → pet menambah penghasilan per klik. Setup: buka Baseplate, insert Part besar berbentuk bola (Shape = Ball), beri nama 'CoinPart', warna emas. Lalu insert Part kedua nama 'EggPart' (telur). Klik kanan MASING-MASING part > Insert Object > ClickDetector (ini yang membuat part bisa diklik pemain).",en:"The pet simulator game loop: CLICK coin → coins increase → buy an EGG → get a random PET → pet boosts your income per click. Setup: open Baseplate, insert a big ball Part (Shape = Ball), name it 'CoinPart', gold color. Then insert a second Part named 'EggPart' (the egg). Right-click EACH part > Insert Object > ClickDetector (this makes parts clickable by players)."}},
+  {h:{id:"Leaderstats Coins & Boost",en:"Leaderstats Coins & Boost"},p:{id:"Insert Script di ServerScriptService. 'Boost' = total kekuatan semua pet yang kamu punya — nanti menambah koin per klik:",en:"Insert a Script in ServerScriptService. 'Boost' = the total power of all your pets — it increases coins per click later:"},
+   code:`local Players = game:GetService("Players")
+
+Players.PlayerAdded:Connect(function(player)
+    local leaderstats = Instance.new("Folder")
+    leaderstats.Name = "leaderstats"
+    leaderstats.Parent = player
+
+    local coins = Instance.new("IntValue")
+    coins.Name = "Coins"
+    coins.Value = 0
+    coins.Parent = leaderstats
+
+    local boost = Instance.new("IntValue")
+    boost.Name = "Boost"   -- total kekuatan pet
+    boost.Value = 0
+    boost.Parent = leaderstats
+end)`},
+  {h:{id:"Koin yang bisa diklik",en:"The clickable coin"},p:{id:"Insert Script ke dalam CoinPart. Kuncinya: event MouseClick dari ClickDetector memberi kita 'player' yang mengklik — jadi koinnya langsung masuk ke pemain yang benar:",en:"Insert a Script into CoinPart. The key: the ClickDetector's MouseClick event gives us the 'player' who clicked — so coins go straight to the right player:"},
+   code:`-- SCRIPT di dalam CoinPart
+local coinPart = script.Parent
+local clickDetector = coinPart:WaitForChild("ClickDetector")
+
+clickDetector.MouseClick:Connect(function(player)
+    local boost = player.leaderstats.Boost.Value
+    -- 1 koin dasar + bonus dari pet!
+    player.leaderstats.Coins.Value += 1 + boost
+end)`},
+  {h:{id:"Sistem gacha telur (bagian paling seru!)",en:"The egg gacha system (the most fun part!)"},p:{id:"Insert Script ke dalam EggPart. Di sinilah keajaiban rarity: Kucing 50% (umum), Anjing 30%, Kelinci 15%, Naga cuma 5% (langka!). Fungsi rollPet() melempar 'dadu' 1-100 dan menentukan pet apa yang keluar:",en:"Insert a Script into EggPart. This is where the rarity magic happens: Cat 50% (common), Dog 30%, Rabbit 15%, Dragon only 5% (rare!). The rollPet() function rolls a 1-100 'dice' to decide which pet hatches:"},
+   code:`-- SCRIPT di dalam EggPart (bagian 1: gacha)
+local eggPart = script.Parent
+local clickDetector = eggPart:WaitForChild("ClickDetector")
+local HARGA_TELUR = 100
+
+local PETS = {
+    {Name = "Kucing",  Chance = 50, Boost = 1,  Color = Color3.fromRGB(255, 170, 0)},
+    {Name = "Anjing",  Chance = 30, Boost = 3,  Color = Color3.fromRGB(120, 80, 40)},
+    {Name = "Kelinci", Chance = 15, Boost = 7,  Color = Color3.fromRGB(255, 255, 255)},
+    {Name = "Naga",    Chance = 5,  Boost = 20, Color = Color3.fromRGB(0, 200, 255)},
+}
+
+local function rollPet()
+    local roll = math.random(1, 100)
+    local total = 0
+    for _, pet in ipairs(PETS) do
+        total += pet.Chance
+        if roll <= total then
+            return pet  -- pemenangnya!
+        end
+    end
+    return PETS[1]
+end`},
+  {h:{id:"Pet muncul & mengikuti pemain",en:"The pet appears & follows the player"},p:{id:"Masih di Script yang SAMA (dalam EggPart), tambahkan kode ini di bawahnya. Pet berupa bola yang mengikuti pemain dengan Lerp (gerak halus), dan Boost-nya langsung menambah penghasilan:",en:"Still in the SAME Script (inside EggPart), add this code below. The pet is a ball that follows the player using Lerp (smooth movement), and its Boost instantly increases income:"},
+   code:`-- SCRIPT di dalam EggPart (bagian 2: lanjutan)
+local function givePet(player, petData)
+    local pet = Instance.new("Part")
+    pet.Shape = Enum.PartType.Ball
+    pet.Name = petData.Name
+    pet.Size = Vector3.new(2, 2, 2)
+    pet.Color = petData.Color
+    pet.CanCollide = false
+    pet.Anchored = true
+    pet.Parent = workspace
+
+    -- Pet menambah boost pemain
+    player.leaderstats.Boost.Value += petData.Boost
+
+    -- Pet mengikuti pemain dengan halus
+    game:GetService("RunService").Heartbeat:Connect(function()
+        local char = player.Character
+        local root = char and char:FindFirstChild("HumanoidRootPart")
+        if root then
+            local tujuan = root.CFrame * CFrame.new(3, 2, 3)
+            pet.CFrame = pet.CFrame:Lerp(tujuan, 0.08)
+        end
+    end)
+end
+
+clickDetector.MouseClick:Connect(function(player)
+    local coins = player.leaderstats.Coins
+    if coins.Value >= HARGA_TELUR then
+        coins.Value -= HARGA_TELUR  -- bayar dulu
+        local hadiah = rollPet()    -- gacha!
+        givePet(player, hadiah)
+        print(player.Name .. " dapat " .. hadiah.Name .. "!")
+    end
+end)`},
+  {h:{id:"Test & ide pengembangan",en:"Test & expansion ideas"},p:{id:"Tekan Play: klik koin sampai 100 → klik telur → pet muncul dan ngikutin kamu! 🎉 Coba beli beberapa telur dan lihat Boost naik. Ide lanjutan: 1) Simpan pet pakai DataStore (gabungkan tutorial Save Data!) 2) Buat model pet lucu di ServerStorage lalu pakai Clone() menggantikan bola 3) Zona baru dengan telur lebih mahal & pet lebih kuat 4) Efek partikel + suara saat dapat Naga 5) Sistem Rebirth untuk reset dengan bonus permanen.",en:"Press Play: click the coin until 100 → click the egg → a pet appears and follows you! 🎉 Buy a few eggs and watch your Boost grow. Expansion ideas: 1) Save pets with DataStore (combine with the Save Data tutorial!) 2) Build cute pet models in ServerStorage and use Clone() instead of balls 3) New zones with pricier eggs & stronger pets 4) Particles + sound when hatching the Dragon 5) A Rebirth system to reset for permanent bonuses."}}
+ ]},
 {id:"unity-ball", path:"unity", lvl:"beg", mins:40, icon:"⚽",
  t:{id:"Unity: Roll-a-Ball 3D Pertamamu",en:"Unity: Your First 3D Roll-a-Ball"},
  d:{id:"Gerakkan bola dengan keyboard, kumpulkan koin yang berputar. Fondasi semua game Unity: input, physics, collision.",en:"Move a ball with the keyboard, collect spinning coins. The foundation of all Unity games: input, physics, collision."},
@@ -922,6 +1016,9 @@ const KB = [
 {keys:["ide","idea","ide game","game apa","bikin apa","mau bikin"],
  a:{id:"Cari ide game? Ini formula yang terbukti: 💡\n\n1. MULAI DARI YANG ADA: ambil genre populer (obby, tycoon, simulator) + tambah twist unikmu. Contoh: 'Obby tapi gravitasinya aneh'\n2. LIHAT TREN: cek halaman Charts Roblox, apa yang ramai minggu ini?\n3. IDE PRIBADI: hal yang kamu suka (mancing? masak? horor?) + mekanik sederhana\n4. 5 IDE CEPAT: 🏃 Obby bertema sekolah • 🍕 Tycoon restoran • 🐾 Simulator peliharaan • 🏰 Tower defense mini • 👻 Horror 1-map\n\nIngat: game sederhana yang SELESAI > game keren yang tidak pernah jadi!",
     en:"Looking for game ideas? Here's a proven formula: 💡\n\n1. START FROM WHAT EXISTS: take a popular genre (obby, tycoon, simulator) + add your unique twist. Example: 'Obby but gravity is weird'\n2. WATCH TRENDS: check the Roblox Charts page, what's hot this week?\n3. PERSONAL IDEAS: things you love (fishing? cooking? horror?) + simple mechanics\n4. 5 QUICK IDEAS: 🏃 School-themed obby • 🍕 Restaurant tycoon • 🐾 Pet simulator • 🏰 Mini tower defense • 👻 1-map horror\n\nRemember: a simple game that's FINISHED > an awesome game that never ships!"}},
+{keys:["pet simulator","pet","gacha","telur","egg","hewan"],
+ a:{id:"Mau bikin Pet Simulator? 🐾 Kabar baik: ada tutorial LENGKAPnya di bagian Tutorials website ini!\n\nKonsepnya:\n1. KLIK koin → dapat koin (pakai ClickDetector)\n2. Beli TELUR seharga 100 koin\n3. GACHA: sistem rarity (Kucing 50%, Anjing 30%, Kelinci 15%, Naga 5%) pakai math.random\n4. Pet muncul & mengikutimu (pakai Lerp di Heartbeat)\n5. Pet menambah Boost → koin per klik makin besar!\n\nSemua kodenya siap copy di tutorial 'Pet Simulator'. Buka bagian Tutorials sekarang! 🚀",
+    en:"Want to build a Pet Simulator? 🐾 Good news: there's a FULL tutorial in the Tutorials section of this site!\n\nThe concept:\n1. CLICK a coin → earn coins (using a ClickDetector)\n2. Buy an EGG for 100 coins\n3. GACHA: rarity system (Cat 50%, Dog 30%, Rabbit 15%, Dragon 5%) using math.random\n4. The pet appears & follows you (using Lerp on Heartbeat)\n5. Pets add Boost → bigger coins per click!\n\nAll the code is copy-ready in the 'Pet Simulator' tutorial. Open the Tutorials section now! 🚀"}},
 {keys:["obby","tycoon","simulator","genre"],
  a:{id:"3 genre paling ramah pemula di Roblox: 🎮\n\n🧱 OBBY (obstacle course) — paling gampang: part + lava + checkpoint. Tutorial lengkapnya ada di sini!\n💰 TYCOON — beli tombol untuk bangun bisnis. Butuh: leaderstats + tombol beli + save data\n🐾 SIMULATOR — klik/kumpul untuk dapat koin, beli upgrade & pet. Genre paling viral tapi lebih kompleks\n\nSaran: kuasai obby dulu (1-2 hari), baru naik ke tycoon (2-4 minggu), lalu simulator.",
     en:"The 3 most beginner-friendly Roblox genres: 🎮\n\n🧱 OBBY (obstacle course) — easiest: parts + lava + checkpoints. Full tutorial on this site!\n💰 TYCOON — buy buttons to build a business. Needs: leaderstats + buy buttons + data saving\n🐾 SIMULATOR — click/collect for coins, buy upgrades & pets. The most viral genre but more complex\n\nAdvice: master obbies first (1-2 days), then tycoons (2-4 weeks), then simulators."}},
@@ -1132,8 +1229,8 @@ const CHIPS = {
  id:["Gimana cara mulai? 🚀","Fix: attempt to index nil 🐛","Cara save data? 💾","Cara dapat Robux? 💰","Kasih ide game dong 💡","Script vs LocalScript?"],
  en:["How do I start? 🚀","Fix: attempt to index nil 🐛","How to save data? 💾","How to earn Robux? 💰","Give me game ideas 💡","Script vs LocalScript?"]
 };
-const GREET = {id:"Halo! 👋 Aku YN AI Helper. Tanyakan apa saja tentang game dev — cara mulai, error Lua, save data, Robux, pilih engine... Aku siap 24/7!",
- en:"Hello! 👋 I'm the YN AI Helper. Ask me anything about game dev — how to start, Lua errors, saving data, Robux, choosing an engine... I'm here 24/7!"};
+const GREET = {id:"Halo! 👋 Aku YN AI Helper — sekarang dengan AI sungguhan! 🧠 Tanyakan APA SAJA seputar jadi game developer: cara mulai, error Lua, ide game, Robux, Unity, Godot, Unreal... Aku jawab 24/7!",
+ en:"Hello! 👋 I'm the YN AI Helper — now powered by real AI! 🧠 Ask me ANYTHING about becoming a game developer: how to start, Lua errors, game ideas, Robux, Unity, Godot, Unreal... I answer 24/7!"};
 const FALLBACK = {id:"Hmm, aku belum menemukan jawaban yang pas 😅 Coba pakai kata kunci lain, misalnya: mulai, lua, touched, error, save, robux, gui, obby, unity, godot, ide game, lag... atau cek bagian Tutorials & FAQ di website ini!",
  en:"Hmm, I couldn't find a matching answer 😅 Try different keywords, like: start, lua, touched, error, save, robux, gui, obby, unity, godot, game ideas, lag... or check the Tutorials & FAQ sections on this site!"};
 let chatOpened = false;
@@ -1158,14 +1255,27 @@ function botAnswer(input){
  }
  return best ? best.a[LANG] : FALLBACK[LANG];
 }
-function sendChat(){
+async function sendChat(){
  const inp = $("#chatInput"); const v = inp.value.trim();
  if(!v) return;
  addMsg(v,"user"); inp.value="";
  const tp = document.createElement("div");
- tp.className="typing"; tp.textContent = LANG==="id"?"YN AI sedang mengetik...":"YN AI is typing...";
+ tp.className="typing"; tp.textContent = LANG==="id"?"YN AI sedang berpikir...":"YN AI is thinking...";
  $("#chatM").appendChild(tp); $("#chatM").scrollTop = $("#chatM").scrollHeight;
- setTimeout(()=>{ tp.remove(); addMsg(botAnswer(v),"bot"); }, 600+Math.random()*600);
+ let reply = null;
+ try {
+  const ctrl = new AbortController();
+  const timer = setTimeout(()=>ctrl.abort(), 20000);
+  const r = await fetch("/.netlify/functions/chat", {
+   method:"POST", headers:{"Content-Type":"application/json"},
+   body: JSON.stringify({message:v, lang:LANG}), signal: ctrl.signal
+  });
+  clearTimeout(timer);
+  if(r.ok){ const d = await r.json(); if(d && d.reply) reply = d.reply; }
+ } catch(e) { /* AI tidak tersedia (preview lokal / kuota habis) -> pakai cadangan */ }
+ tp.remove();
+ if(reply){ addMsg(reply,"bot"); }
+ else { setTimeout(()=>addMsg(botAnswer(v),"bot"), 400); }
 }
 function openChat(){
  $("#chatPanel").classList.add("show");
