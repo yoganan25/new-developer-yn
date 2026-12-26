@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>New Developer YN — Learn Game Development (Roblox, Unity & More)</title>
+<meta name="description" content="Step-by-step game development learning platform. Roblox, Unity, Godot, Unreal & Web games. Bilingual ID/EN with AI helper.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+ --bg:#070b14;--bg2:#0b1220;--card:#101a2e;--card2:#0d1526;--line:#1e2c47;
+ --txt:#e8eefb;--mut:#93a3c0;--acc:#6c5ce7;--acc2:#00d4ff;--ok:#22c55e;--warn:#f59e0b;--bad:#ef4444;
+ --grad:linear-gradient(90deg,#6c5ce7,#00d4ff);
+}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt);line-height:1.65;overflow-x:hidden}
+a{color:var(--acc2);text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(7,11,20,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px}
+.logo{font-weight:800;font-size:1.15rem;white-space:nowrap}
+.logo span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav-links{display:flex;gap:18px;margin-left:auto;font-size:.92rem}
+.nav-links a{color:var(--mut);font-weight:600}
+.nav-links a:hover{color:var(--txt)}
+.pill-btn{border:1px solid var(--line);background:var(--card);color:var(--txt);border-radius:999px;padding:7px 14px;font-weight:700;cursor:pointer;font-size:.85rem;transition:.2s}
+.pill-btn:hover{border-color:var(--acc2)}
+.pill-btn.ai{background:var(--grad);border:none;color:#fff}
+/* HERO */
+header.hero{padding:150px 0 70px;text-align:center;position:relative;background:radial-gradient(900px 400px at 50% -80px,rgba(108,92,231,.28),transparent),radial-gradient(700px 350px at 80% 20%,rgba(0,212,255,.12),transparent)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 16px;font-size:.85rem;color:var(--mut);margin-bottom:22px}
+h1.hero-t{font-size:clamp(2rem,5.5vw,3.6rem);line-height:1.15;font-weight:900}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-sub{max-width:680px;margin:20px auto 30px;color:var(--mut);font-size:1.08rem}
+.cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 26px;border-radius:12px;font-weight:800;font-size:1rem;cursor:pointer;border:none;transition:.2s}
+.btn-main{background:var(--grad);color:#fff;box-shadow:0 8px 30px rgba(108,92,231,.4)}
+.btn-main:hover{transform:translateY(-2px)}
+.btn-ghost{background:var(--card);color:var(--txt);border:1px solid var(--line)}
+.btn-ghost:hover{border-color:var(--acc2)}
+.stats{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:52px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 26px;min-width:140px}
+.stat b{display:block;font-size:1.6rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{color:var(--mut);font-size:.85rem}
+/* SECTIONS */
+section{padding:64px 0}
+.sec-h{font-size:clamp(1.5rem,3.5vw,2.2rem);font-weight:900;text-align:center}
+.sec-p{text-align:center;color:var(--mut);max-width:640px;margin:10px auto 36px}
+/* PATH TABS */
+.tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:30px}
+.tab{padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--mut);font-weight:700;cursor:pointer;font-size:.9rem}
+.tab.active{background:var(--grad);color:#fff;border-color:transparent}
+.prog-wrap{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 18px;margin-bottom:24px;display:flex;align-items:center;gap:14px}
+.prog-bar{flex:1;height:10px;background:var(--bg2);border-radius:99px;overflow:hidden}
+.prog-fill{height:100%;background:var(--grad);width:0%;transition:.4s}
+.prog-txt{font-weight:800;font-size:.9rem;min-width:46px;text-align:right}
+/* TIMELINE */
+.timeline{position:relative;margin-left:14px;padding-left:34px;border-left:2px solid var(--line)}
+.step{position:relative;margin-bottom:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;cursor:pointer;transition:.2s}
+.step:hover{border-color:var(--acc)}
+.step .dot{position:absolute;left:-46px;top:16px;width:26px;height:26px;border-radius:50%;background:var(--bg2);border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:800;color:var(--mut)}
+.step.done .dot{background:var(--ok);border-color:var(--ok);color:#04120a}
+.step h4{display:flex;align-items:center;gap:10px;font-size:1.02rem}
+.step h4 input{width:17px;height:17px;accent-color:var(--ok);cursor:pointer}
+.step .body{display:none;margin-top:10px;color:var(--mut);font-size:.94rem}
+.step.open .body{display:block}
+.step .tog{margin-left:auto;color:var(--mut);font-size:.8rem}
+/* CARDS */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;transition:.2s}
+.card:hover{transform:translateY(-3px);border-color:var(--acc)}
+.card h3{font-size:1.08rem;margin-bottom:8px}
+.card p{color:var(--mut);font-size:.92rem}
+.tag{display:inline-block;font-size:.72rem;font-weight:800;padding:3px 10px;border-radius:99px;margin:2px 4px 8px 0}
+.tag.beg{background:rgba(34,197,94,.15);color:var(--ok)}
+.tag.int{background:rgba(245,158,11,.15);color:var(--warn)}
+.tag.path{background:rgba(108,92,231,.18);color:#a99dff}
+.tag.time{background:rgba(0,212,255,.12);color:var(--acc2)}
+/* CODE */
+.codebox{position:relative;background:#0a1120;border:1px solid var(--line);border-radius:10px;margin:12px 0}
+.codebox pre{padding:14px;overflow:auto;font-family:'Cascadia Code',Consolas,Menlo,monospace;font-size:.85rem;line-height:1.55;color:#c8e0ff}
+.copy{position:absolute;top:8px;right:8px;background:var(--card);border:1px solid var(--line);color:var(--mut);border-radius:8px;padding:4px 10px;font-size:.72rem;font-weight:700;cursor:pointer}
+.copy:hover{color:var(--txt);border-color:var(--acc2)}
+/* SEARCH */
+.search-row{max-width:520px;margin:0 auto 30px;display:flex}
+.search-row input{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 18px;color:var(--txt);font-size:.95rem;outline:none}
+.search-row input:focus{border-color:var(--acc2)}
+/* MODAL */
+.modal-ov{position:fixed;inset:0;background:rgba(3,6,12,.8);backdrop-filter:blur(6px);z-index:200;display:none;align-items:flex-start;justify-content:center;padding:40px 16px;overflow:auto}
+.modal-ov.show{display:flex}
+.modal{background:var(--bg2);border:1px solid var(--line);border-radius:18px;max-width:760px;width:100%;padding:28px;position:relative}
+.modal .x{position:absolute;top:14px;right:14px;background:var(--card);border:1px solid var(--line);color:var(--txt);width:34px;height:34px;border-radius:10px;cursor:pointer;font-size:1rem}
+.modal h2{margin-bottom:6px}
+.tstep{margin:18px 0;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.tstep h4{margin-bottom:6px}
+.tstep p{color:var(--mut);font-size:.93rem}
+/* QUIZ */
+.quiz-box{max-width:640px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
+.q-opt{display:block;width:100%;text-align:left;background:var(--bg2);border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:13px 16px;margin:8px 0;cursor:pointer;font-size:.95rem}
+.q-opt:hover{border-color:var(--acc2)}
+.q-opt.correct{border-color:var(--ok);background:rgba(34,197,94,.12)}
+.q-opt.wrong{border-color:var(--bad);background:rgba(239,68,68,.12)}
+.q-why{display:none;margin-top:10px;padding:12px;border-radius:10px;background:var(--bg2);border:1px solid var(--line);color:var(--mut);font-size:.88rem}
+.q-why.show{display:block}
+.q-prog{color:var(--mut);font-size:.85rem;margin-bottom:12px}
+/* FAQ */
+.faq-item{max-width:760px;margin:0 auto 12px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.faq-q{width:100%;text-align:left;background:none;border:none;color:var(--txt);font-weight:700;font-size:1rem;padding:18px 20px;cursor:pointer;display:flex;justify-content:space-between;gap:12px}
+.faq-a{display:none;padding:0 20px 18px;color:var(--mut);font-size:.93rem}
+.faq-item.open .faq-a{display:block}
+/* FOOTER */
+footer{border-top:1px solid var(--line);padding:34px 0;text-align:center;color:var(--mut);font-size:.88rem}
+/* CHAT */
+.fab{position:fixed;bottom:22px;right:22px;width:60px;height:60px;border-radius:50%;background:var(--grad);border:none;color:#fff;font-size:1.6rem;cursor:pointer;box-shadow:0 10px 30px rgba(108,92,231,.5);z-index:150}
+.chat-panel{position:fixed;bottom:94px;right:22px;width:370px;max-width:calc(100vw - 32px);height:540px;max-height:calc(100vh - 130px);background:var(--bg2);border:1px solid var(--line);border-radius:18px;display:none;flex-direction:column;z-index:150;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.chat-panel.show{display:flex}
+.chat-h{background:var(--grad);padding:14px 16px;font-weight:800;display:flex;align-items:center;gap:10px;color:#fff}
+.chat-h small{display:block;font-weight:500;opacity:.9;font-size:.72rem}
+.chat-m{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:85%;padding:10px 14px;border-radius:14px;font-size:.88rem;line-height:1.5;white-space:pre-wrap}
+.msg.bot{background:var(--card);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
+.msg.user{background:var(--grad);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 8px}
+.chip{font-size:.72rem;background:var(--card);border:1px solid var(--line);color:var(--mut);border-radius:99px;padding:5px 11px;cursor:pointer}
+.chip:hover{color:var(--txt);border-color:var(--acc2)}
+.chat-in{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.chat-in input{flex:1;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;color:var(--txt);outline:none;font-size:.9rem}
+.chat-in button{background:var(--grad);border:none;color:#fff;border-radius:10px;padding:0 16px;font-weight:800;cursor:pointer}
+.typing{color:var(--mut);font-size:.8rem;font-style:italic}
+@media(max-width:820px){.nav-links{display:none}}
+@media(max-width:560px){.chat-panel{right:8px;bottom:86px}.stats{gap:10px}.stat{min-width:110px;padding:12px 16px}}
+</style>
+</head>
+<body>
+<nav>
+ <div class="nav-in">
+  <div class="logo">🎮 New Developer <span>YN</span></div>
+  <div class="nav-links">
+   <a href="#paths" data-t="nav_paths"></a>
+   <a href="#lua" data-t="nav_lua"></a>
+   <a href="#tutorials" data-t="nav_tut"></a>
+   <a href="#quiz" data-t="nav_quiz"></a>
+   <a href="#resources" data-t="nav_res"></a>
+   <a href="#faq" data-t="nav_faq"></a>
+  </div>
+  <button class="pill-btn" id="langBtn" style="margin-left:auto">🌐 <span id="langLbl">EN</span></button>
+  <button class="pill-btn ai" id="navAiBtn">🤖 <span data-t="nav_ai"></span></button>
+ </div>
+</nav>
+
+<header class="hero">
+ <div class="wrap">
+  <div class="badge" data-t="hero_badge"></div>
+  <h1 class="hero-t"><span data-t="hero_t1"></span> <span class="grad" data-t="hero_t2"></span><br><span data-t="hero_t3"></span></h1>
+  <p class="hero-sub" data-t="hero_sub"></p>
+  <div class="cta-row">
+   <a class="btn btn-main" href="#paths" data-t="cta_start"></a>
+   <button class="btn btn-ghost" id="heroAiBtn" data-t="cta_ai"></button>
+  </div>
+  <div class="stats" id="statsRow"></div>
+ </div>
+</header>
+
+<main>
+<section id="paths">
+ <div class="wrap">
+  <h2 class="sec-h" data-t="paths_h"></h2>
+  <p class="sec-p" data-t="paths_p"></p>
+  <div class="tabs" id="pathTabs"></div>
+  <div class="prog-wrap"><span style="font-size:.85rem;font-weight:700" data-t="progress"></span><div class="prog-bar"><div class="prog-fill" id="progFill"></div></div><div class="prog-txt" id="progTxt">0%</div></div>
+  <div class="timeline" id="timeline"></div>
+ </div>
+</section>
+
+<section id="lua" style="background:var(--bg2)">
+ <div class="wrap">
+  <h2 class="sec-h" data-t="lua_h"></h2>
+  <p class="sec-p" data-t="lua_p"></p>
+  <div class="grid" id="luaGrid"></div>
+ </div>
+</section>
+
+<section id="tutorials">
+ <div class="wrap">
+  <h2 class="sec-h" data-t="tut_h"></h2>
+  <p class="sec-p" data-t="tut_p"></p>
+  <div class="search-row"><input id="searchBox" data-t-ph="search_ph"></div>
+  <div class="grid" id="tutGrid"></div>
+ </div>
+</section>
+
+<section id="quiz" style="background:var(--bg2)">
+ <div class="wrap">
+  <h2 class="sec-h" data-t="quiz_h"></h2>
+  <p class="sec-p" data-t="quiz_p"></p>
+  <div class="quiz-box" id="quizBox"></div>
+ </div>
+</section>
+
+<section id="resources">
+ <div class="wrap">
+  <h2 class="sec-h" data-t="res_h"></h2>
+  <p class="sec-p" data-t="res_p"></p>
+  <div class="grid" id="resGrid"></div>
+ </div>
+</section>
+
+<section id="faq" style="background:var(--bg2)">
+ <div class="wrap">
+  <h2 class="sec-h" data-t="faq_h"></h2>
+  <p class="sec-p" data-t="faq_p"></p>
+  <div id="faqList"></div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <b>🎮 New Developer YN</b> — <span data-t="footer_tag"></span><br>
+  <span data-t="footer_note"></span>
+ </div>
+</footer>
+
+<div class="modal-ov" id="modalOv"><div class="modal" id="modalBox"></div></div>
+
+<button class="fab" id="fabBtn">🤖</button>
+<div class="chat-panel" id="chatPanel">
+ <div class="chat-h">🤖 <div>YN AI Helper<small data-t="chat_sub"></small></div></div>
+ <div class="chat-m" id="chatM"></div>
+ <div class="chips" id="chatChips"></div>
+ <div class="chat-in">
+  <input id="chatInput" data-t-ph="chat_ph">
+  <button id="chatSend">➤</button>
+ </div>
+</div>
+
+<script>
+/* ================= I18N STATIC ================= */
+const T = {
+ id: {
+  nav_paths:"Jalur Belajar",nav_lua:"Dasar Lua",nav_tut:"Tutorial",nav_quiz:"Kuis",nav_res:"Sumber Daya",nav_faq:"FAQ",nav_ai:"Tanya AI",
+  hero_badge:"100% Gratis • Dua Bahasa 🇮🇩🇬🇧 • Ada AI Helper 24/7",
+  hero_t1:"Dari Nol Jadi",hero_t2:"Game Developer",hero_t3:"Mulai Hari Ini 🚀",
+  hero_sub:"Roadmap langkah demi langkah, kode siap copy-paste, kuis interaktif, dan AI helper yang siap menjawab pertanyaanmu — untuk Roblox, Unity, Godot, Unreal & game web.",
+  cta_start:"🚀 Mulai Belajar",cta_ai:"🤖 Tanya YN AI",
+  progress:"Progres",paths_h:"Pilih Jalur Belajarmu",paths_p:"Klik setiap langkah untuk melihat detailnya, lalu centang yang sudah selesai. Progresmu tersimpan otomatis di browser.",
+  lua_h:"Dasar-Dasar Lua (Wajib untuk Roblox)",lua_p:"Kuasai 8 konsep inti ini dan kamu sudah bisa membaca & menulis script Roblox. Setiap kartu berisi contoh kode yang bisa kamu copy.",
+  tut_h:"Tutorial Lengkap Step-by-Step",tut_p:"Tutorial praktik langsung dengan kode lengkap. Klik kartu untuk membuka langkah detailnya.",
+  search_ph:"🔍 Cari tutorial... (contoh: obby, save, shop)",
+  quiz_h:"Uji Pengetahuanmu",quiz_p:"8 soal pilihan ganda tentang Roblox & Lua. Berapa skor kamu?",
+  res_h:"Sumber Daya Gratis",res_p:"Kumpulan tools, dokumentasi resmi, dan channel terbaik untuk mempercepat belajarmu.",
+  faq_h:"Pertanyaan yang Sering Diajukan",faq_p:"Masih ragu? Cek jawaban dari pertanyaan paling umum di bawah ini.",
+  footer_tag:"Belajar bikin game dari nol, gratis, dua bahasa.",
+  footer_note:"Dibuat dengan ❤️ untuk calon game developer Indonesia & dunia. Konten edukasi — selalu cek dokumentasi resmi untuk update terbaru.",
+  chat_sub:"Online • siap membantu soal game dev",
+  chat_ph:"Tulis pertanyaanmu...",
+  open:"Buka Tutorial",lvl_beg:"Pemula",lvl_int:"Menengah",min:"menit",
+  copy:"📋 Copy",copied:"✅ Tersalin!",
+  step:"Langkah",completed:"selesai",
+  q_next:"Soal Berikutnya ➜",q_restart:"🔄 Ulangi Kuis",q_score:"Skor Kamu",q_correct:"Benar! 🎉",q_wrong:"Kurang tepat 😅",
+ },
+ en: {
+  nav_paths:"Learning Paths",nav_lua:"Lua Basics",nav_tut:"Tutorials",nav_quiz:"Quiz",nav_res:"Resources",nav_faq:"FAQ",nav_ai:"Ask AI",
+  hero_badge:"100% Free • Bilingual 🇮🇩🇬🇧 • 24/7 AI Helper Inside",
+  hero_t1:"From Zero to",hero_t2:"Game Developer",hero_t3:"Starting Today 🚀",
+  hero_sub:"Step-by-step roadmaps, copy-paste code, interactive quizzes, and an AI helper ready to answer your questions — for Roblox, Unity, Godot, Unreal & web games.",
+  cta_start:"🚀 Start Learning",cta_ai:"🤖 Ask YN AI",
+  progress:"Progress",paths_h:"Choose Your Learning Path",paths_p:"Click each step to see details, then check off what you have finished. Your progress is saved automatically in your browser.",
+  lua_h:"Lua Basics (Required for Roblox)",lua_p:"Master these 8 core concepts and you can already read & write Roblox scripts. Every card has copyable example code.",
+  tut_h:"Full Step-by-Step Tutorials",tut_p:"Hands-on tutorials with complete code. Click a card to open the detailed steps.",
+  search_ph:"🔍 Search tutorials... (e.g. obby, save, shop)",
+  quiz_h:"Test Your Knowledge",quiz_p:"8 multiple-choice questions about Roblox & Lua. What is your score?",
+  res_h:"Free Resources",res_p:"A curated list of tools, official docs, and the best channels to speed up your learning.",
+  faq_h:"Frequently Asked Questions",faq_p:"Still unsure? Check answers to the most common questions below.",
+  footer_tag:"Learn to build games from zero — free and bilingual.",
+  footer_note:"Made with ❤️ for future game developers in Indonesia & worldwide. Educational content — always check official docs for the latest updates.",
+  chat_sub:"Online • here to help with game dev",
+  chat_ph:"Type your question...",
+  open:"Open Tutorial",lvl_beg:"Beginner",lvl_int:"Intermediate",min:"min",
+  copy:"📋 Copy",copied:"✅ Copied!",
+  step:"Step",completed:"done",
+  q_next:"Next Question ➜",q_restart:"🔄 Restart Quiz",q_score:"Your Score",q_correct:"Correct! 🎉",q_wrong:"Not quite 😅",
+ }
+};
+/* ================= LEARNING PATHS ================= */
+const PATHS = [
+{ id:"roblox", icon:"🟦", name:"Roblox (Lua)",
+  desc:{id:"Buat obby, tycoon & simulator dengan Lua di Roblox Studio — jalur paling populer untuk pemula.", en:"Build obbies, tycoons & simulators with Lua in Roblox Studio — the most popular beginner path."},
+  steps:[
+   {t:{id:"Install Roblox Studio",en:"Install Roblox Studio"},d:{id:"Gratis! Buka roblox.com/create, download Roblox Studio, login dengan akun Roblox-mu, lalu buka template 'Baseplate'. Di sinilah semua game Roblox dimulai.",en:"It's free! Go to roblox.com/create, download Roblox Studio, log in with your Roblox account, then open the 'Baseplate' template. Every Roblox game starts here."}},
+   {t:{id:"Kenali Interface Studio",en:"Learn the Studio Interface"},d:{id:"Pelajari 4 panel penting: Explorer (struktur game), Properties (pengaturan objek), Toolbox (asset), dan Output (hasil print & error). Coba juga tombol Play (F5) untuk test game.",en:"Learn the 4 key panels: Explorer (game structure), Properties (object settings), Toolbox (assets), and Output (print & error logs). Try the Play button (F5) to test your game."}},
+   {t:{id:"Dasar Lua",en:"Lua Basics"},d:{id:"Pelajari variabel, tipe data, if/else, loop, dan function (lihat bagian 'Dasar Lua' di website ini). Latihan cepat lewat View > Command Bar.",en:"Learn variables, data types, if/else, loops, and functions (see the 'Lua Basics' section on this site). Practice quickly via View > Command Bar."}},
+   {t:{id:"Script Pertamamu",en:"Your First Script"},d:{id:"Klik kanan ServerScriptService > Insert Object > Script. Ketik print('Halo dunia!') lalu tekan Play dan lihat panel Output. Selamat, kamu resmi jadi scripter!",en:"Right-click ServerScriptService > Insert Object > Script. Type print('Hello world!') then press Play and watch the Output panel. Congrats, you are officially a scripter!"}},
+   {t:{id:"Parts & Properties",en:"Parts & Properties"},d:{id:"Insert Part lewat tombol +. Ubah Color, Material, Size di Properties. PENTING: centang 'Anchored' supaya part tidak jatuh. Part adalah blok bangunan semua game Roblox.",en:"Insert a Part with the + button. Change Color, Material, Size in Properties. IMPORTANT: tick 'Anchored' so the part does not fall. Parts are the building blocks of every Roblox game."}},
+   {t:{id:"Events (Touched)",en:"Events (Touched)"},d:{id:"Event = sesuatu yang terjadi di game. Contoh: part.Touched:Connect(function(hit) ... end) berjalan saat pemain menyentuh part. Ini kunci interaktivitas!",en:"An event = something that happens in game. Example: part.Touched:Connect(function(hit) ... end) runs when a player touches the part. This is the key to interactivity!"}},
+   {t:{id:"Kill Brick & Obby Pertama",en:"Kill Brick & First Obby"},d:{id:"Buat part lava yang mematikan dengan script Touched + hit.Parent.Humanoid.Health = 0. Susun platform jadi rintangan (obby = obstacle course). Lihat tutorial 'Build Your First Obby'.",en:"Make a deadly lava part with a Touched script + hit.Parent.Humanoid.Health = 0. Arrange platforms into an obstacle course (obby). See the 'Build Your First Obby' tutorial."}},
+   {t:{id:"Checkpoint & SpawnLocation",en:"Checkpoints & SpawnLocation"},d:{id:"Tambahkan SpawnLocation supaya pemain respawn di titik tertentu. Buat sistem stage: simpan nomor stage pemain di leaderstats dan teleport ke checkpoint terakhir.",en:"Add SpawnLocation so players respawn at specific points. Build a stage system: store each player's stage in leaderstats and teleport them to their last checkpoint."}},
+   {t:{id:"Leaderstats (Skor/Koin)",en:"Leaderstats (Score/Coins)"},d:{id:"Buat folder 'leaderstats' di dalam player saat PlayerAdded, isi dengan IntValue (Coins, Stage). Otomatis tampil di leaderboard kanan atas. Lihat tutorial Leaderstats.",en:"Create a 'leaderstats' folder inside the player on PlayerAdded, fill it with IntValues (Coins, Stage). It shows automatically on the top-right leaderboard. See the Leaderstats tutorial."}},
+   {t:{id:"GUI: Tombol & Shop",en:"GUI: Buttons & Shop"},d:{id:"Buat ScreenGui di StarterGui, tambah TextButton. Pakai LocalScript + MouseButton1Click untuk aksi tombol. Gabungkan dengan RemoteEvent untuk shop yang aman.",en:"Create a ScreenGui in StarterGui, add a TextButton. Use a LocalScript + MouseButton1Click for button actions. Combine with a RemoteEvent for a secure shop."}},
+   {t:{id:"RemoteEvents (Client ↔ Server)",en:"RemoteEvents (Client ↔ Server)"},d:{id:"Client (LocalScript) dan server (Script) berbeda dunia! RemoteEvent di ReplicatedStorage jadi jembatan: FireServer() dari client, OnServerEvent di server. Wajib untuk shop, tombol beli, dll.",en:"Client (LocalScript) and server (Script) are separate worlds! A RemoteEvent in ReplicatedStorage bridges them: FireServer() from client, OnServerEvent on server. Required for shops, buy buttons, etc."}},
+   {t:{id:"DataStore (Simpan Data)",en:"DataStore (Saving Data)"},d:{id:"Simpan koin pemain supaya tidak hilang saat keluar. Pakai DataStoreService:GetDataStore, SetAsync saat PlayerRemoving, GetAsync saat PlayerAdded. Selalu bungkus dengan pcall! Lihat tutorial Save Data.",en:"Save player coins so they persist across sessions. Use DataStoreService:GetDataStore, SetAsync on PlayerRemoving, GetAsync on PlayerAdded. Always wrap in pcall! See the Save Data tutorial."}},
+   {t:{id:"Polish: Sound, Efek & Lighting",en:"Polish: Sound, FX & Lighting"},d:{id:"Tambahkan Sound di Workspace, ParticleEmitter di part, dan atur Lighting (Atmosphere, Bloom, ColorCorrection). Game yang feel-nya bagus = pemain betah.",en:"Add Sound in Workspace, ParticleEmitter in parts, and tune Lighting (Atmosphere, Bloom, ColorCorrection). A game that feels good = players stay longer."}},
+   {t:{id:"Publish & Bagikan",en:"Publish & Share"},d:{id:"File > Publish to Roblox As... > isi nama, deskripsi, icon menarik. Set ke Public di Game Settings. Bagikan link ke temanmu!",en:"File > Publish to Roblox As... > add a name, description, catchy icon. Set it to Public in Game Settings. Share the link with your friends!"}},
+   {t:{id:"Monetisasi (Robux 💰)",en:"Monetization (Robux 💰)"},d:{id:"Buat Game Pass (sekali beli) dan Developer Product (bisa beli berulang) lewat Creator Dashboard. Ada juga Premium Payouts dari waktu main pemain Premium.",en:"Create Game Passes (one-time purchase) and Developer Products (repeatable) via the Creator Dashboard. You also earn Premium Payouts from Premium players' playtime."}},
+   {t:{id:"Kembangkan & Update Rutin",en:"Grow & Update Regularly"},d:{id:"Game sukses = update konsisten. Dengarkan feedback pemain, tambah konten mingguan, promosikan di TikTok/YouTube/Discord. Belajar dari game populer tapi buat versi unikmu!",en:"Successful games = consistent updates. Listen to player feedback, add weekly content, promote on TikTok/YouTube/Discord. Learn from popular games but make your own unique version!"}}
+  ]},
+{ id:"unity", icon:"🟧", name:"Unity (C#)",
+  desc:{id:"Engine profesional untuk game mobile, PC & konsol. Bahasa: C#. Dipakai Among Us, Genshin-like indie, dll.", en:"Professional engine for mobile, PC & console games. Language: C#. Used by countless indie hits."},
+  steps:[
+   {t:{id:"Install Unity Hub & Editor",en:"Install Unity Hub & Editor"},d:{id:"Download Unity Hub (gratis versi Personal), install Unity Editor versi LTS, dan Visual Studio Community untuk nulis C#.",en:"Download Unity Hub (free Personal plan), install the LTS Unity Editor, plus Visual Studio Community for writing C#."}},
+   {t:{id:"Dasar C#",en:"C# Basics"},d:{id:"Variabel, tipe data, if/else, loop, class & method. Mirip konsep Lua tapi lebih ketat aturannya (typed language).",en:"Variables, data types, if/else, loops, classes & methods. Similar concepts to Lua but stricter rules (typed language)."}},
+   {t:{id:"Kenali Editor Unity",en:"Learn the Unity Editor"},d:{id:"Scene view, Game view, Hierarchy, Inspector, Project, Console. Pahami konsep GameObject + Component: semua objek adalah GameObject, perilakunya dari Component.",en:"Scene view, Game view, Hierarchy, Inspector, Project, Console. Understand GameObject + Component: every object is a GameObject, behavior comes from Components."}},
+   {t:{id:"Script Movement Pertama",en:"Your First Movement Script"},d:{id:"Buat C# script, pakai Input.GetAxis + transform.Translate atau Rigidbody di Update(). Lihat tutorial Roll-a-Ball di website ini.",en:"Create a C# script, use Input.GetAxis + transform.Translate or Rigidbody in Update(). See the Roll-a-Ball tutorial on this site."}},
+   {t:{id:"Physics, Collider & Prefab",en:"Physics, Colliders & Prefabs"},d:{id:"Rigidbody untuk gravitasi, Collider untuk tabrakan (OnCollisionEnter / OnTriggerEnter). Prefab = template objek yang bisa dipakai ulang (musuh, koin, peluru).",en:"Rigidbody for gravity, Colliders for collisions (OnCollisionEnter / OnTriggerEnter). Prefab = reusable object template (enemies, coins, bullets)."}},
+   {t:{id:"UI & Game Manager",en:"UI & Game Manager"},d:{id:"Canvas + Text (TMP) untuk skor, Button untuk menu. Buat GameManager dengan pola Singleton untuk mengatur state game (start, game over, restart).",en:"Canvas + Text (TMP) for score, Buttons for menus. Build a GameManager with the Singleton pattern to control game state (start, game over, restart)."}},
+   {t:{id:"Build & Publish",en:"Build & Publish"},d:{id:"File > Build Settings > pilih platform (Windows/Android/Web). Upload ke itch.io gratis, atau Google Play untuk mobile.",en:"File > Build Settings > pick a platform (Windows/Android/Web). Upload to itch.io for free, or Google Play for mobile."}}
+  ]},
+{ id:"godot", icon:"🤖", name:"Godot (GDScript)",
+  desc:{id:"Engine gratis & open source, ringan (±100MB), naik daun banget. Bahasa: GDScript (mirip Python).", en:"Free open-source engine, lightweight (~100MB), rising fast in popularity. Language: GDScript (Python-like)."},
+  steps:[
+   {t:{id:"Download Godot",en:"Download Godot"},d:{id:"Ambil gratis di godotengine.org — tanpa akun, tanpa instalasi rumit, langsung jalan. Pilih versi standard (bukan .NET) untuk GDScript.",en:"Get it free at godotengine.org — no account, no complex install, just run. Pick the standard version (not .NET) for GDScript."}},
+   {t:{id:"Pahami Node & Scene",en:"Understand Nodes & Scenes"},d:{id:"Konsep inti Godot: semua adalah Node, dan Scene = kumpulan Node. Karakter = CharacterBody2D + Sprite + CollisionShape. Scene bisa di-nest & dipakai ulang seperti prefab.",en:"Godot's core concept: everything is a Node, and a Scene = a tree of Nodes. A character = CharacterBody2D + Sprite + CollisionShape. Scenes can nest & be reused like prefabs."}},
+   {t:{id:"Dasar GDScript",en:"GDScript Basics"},d:{id:"Mirip Python: tanpa kurung kurawal, pakai indentasi. Fungsi utama: _ready() (jalan sekali) dan _process(delta) / _physics_process(delta) (jalan tiap frame).",en:"Python-like: no curly braces, uses indentation. Key functions: _ready() (runs once) and _process(delta) / _physics_process(delta) (run every frame)."}},
+   {t:{id:"Gerakkan Karakter",en:"Move a Character"},d:{id:"Pakai Input.get_axis + move_and_slide() di CharacterBody2D. Lihat tutorial 2D Platformer di website ini untuk kode lengkapnya.",en:"Use Input.get_axis + move_and_slide() on a CharacterBody2D. See the 2D Platformer tutorial on this site for complete code."}},
+   {t:{id:"Signals & UI",en:"Signals & UI"},d:{id:"Signal = event-nya Godot (mirip Touched di Roblox). Hubungkan signal 'pressed' dari Button ke fungsi. UI pakai Control nodes: Label, Button, VBoxContainer.",en:"Signals = Godot's events (like Touched in Roblox). Connect a Button's 'pressed' signal to a function. UI uses Control nodes: Label, Button, VBoxContainer."}},
+   {t:{id:"Export Game",en:"Export Your Game"},d:{id:"Project > Export > tambah preset Windows/Linux/Web/Android. Upload hasilnya ke itch.io — gratis dan komunitasnya ramah pemula.",en:"Project > Export > add a preset for Windows/Linux/Web/Android. Upload the result to itch.io — free and beginner-friendly community."}}
+  ]},
+{ id:"unreal", icon:"🟥", name:"Unreal Engine",
+  desc:{id:"Engine AAA dengan grafis terbaik (Fortnite dibuat dengan ini!). Bisa tanpa coding pakai Blueprints.", en:"AAA engine with top-tier graphics (Fortnite is built with it!). Can be used without code via Blueprints."},
+  steps:[
+   {t:{id:"Install Unreal Engine",en:"Install Unreal Engine"},d:{id:"Download Epic Games Launcher > tab Unreal Engine > Install. Butuh PC yang cukup kuat (RAM 16GB disarankan, SSD). Gratis sampai revenue $1 juta.",en:"Download the Epic Games Launcher > Unreal Engine tab > Install. Needs a fairly strong PC (16GB RAM recommended, SSD). Free until $1M revenue."}},
+   {t:{id:"Kenali Editor & Viewport",en:"Learn the Editor & Viewport"},d:{id:"Viewport (navigasi WASD + mouse), Content Browser (asset), Outliner (objek di level), Details (properties). Coba template Third Person untuk langsung main.",en:"Viewport (navigate with WASD + mouse), Content Browser (assets), Outliner (level objects), Details (properties). Try the Third Person template to play instantly."}},
+   {t:{id:"Blueprints (Visual Scripting)",en:"Blueprints (Visual Scripting)"},d:{id:"Tarik node, sambungkan garis = logika game tanpa ngetik kode! Contoh: Event BeginPlay > Print String. Cocok untuk yang belum bisa coding.",en:"Drag nodes, connect wires = game logic without typing code! Example: Event BeginPlay > Print String. Great if you cannot code yet."}},
+   {t:{id:"Bangun Level Pertama",en:"Build Your First Level"},d:{id:"Drag & drop asset dari Content Browser, atur lighting (Directional Light + Sky Atmosphere), tambah Post Process Volume. Lihat tutorial Unreal di website ini.",en:"Drag & drop assets from the Content Browser, set lighting (Directional Light + Sky Atmosphere), add a Post Process Volume. See the Unreal tutorial on this site."}},
+   {t:{id:"Package & Share",en:"Package & Share"},d:{id:"Platforms > Windows > Package Project. Upload ke itch.io. Untuk grafis gratis berkualitas, cek Fab (Epic marketplace) dan Quixel Megascans.",en:"Platforms > Windows > Package Project. Upload to itch.io. For free quality graphics, check Fab (Epic marketplace) and Quixel Megascans."}}
+  ]},
+{ id:"web", icon:"🌐", name:"Web Games (JS)",
+  desc:{id:"Game yang jalan di browser pakai HTML + JavaScript. Paling gampang dibagikan — tinggal kirim link!", en:"Games that run in the browser with HTML + JavaScript. Easiest to share — just send a link!"},
+  steps:[
+   {t:{id:"HTML & CSS Dasar",en:"HTML & CSS Basics"},d:{id:"HTML = kerangka halaman (button, canvas, div), CSS = tampilannya (warna, posisi, animasi). Cukup dasar-dasarnya saja untuk mulai bikin game.",en:"HTML = page structure (button, canvas, div), CSS = the look (colors, layout, animation). Only the basics are needed to start making games."}},
+   {t:{id:"JavaScript Dasar",en:"JavaScript Basics"},d:{id:"Variabel (let/const), function, if/else, event listener (click, keyboard). Konsepnya mirip Lua — kalau sudah bisa Lua, JS terasa familiar.",en:"Variables (let/const), functions, if/else, event listeners (click, keyboard). Concepts are similar to Lua — if you know Lua, JS feels familiar."}},
+   {t:{id:"Game Clicker Pertama",en:"Your First Clicker Game"},d:{id:"Tombol + counter + upgrade. Game clicker mengajarkan state (variabel), update UI, dan logika beli. Lihat tutorial Clicker Game di website ini!",en:"A button + counter + upgrades. Clicker games teach state (variables), UI updates, and buy logic. See the Clicker Game tutorial on this site!"}},
+   {t:{id:"Canvas & Game Loop",en:"Canvas & Game Loop"},d:{id:"Elemen <canvas> + requestAnimationFrame = game loop 60fps. Gambar kotak, gerakkan dengan keyboard, deteksi tabrakan sederhana (AABB).",en:"The <canvas> element + requestAnimationFrame = a 60fps game loop. Draw boxes, move them with the keyboard, detect simple collisions (AABB)."}},
+   {t:{id:"Publish Gratis",en:"Publish for Free"},d:{id:"Upload ke itch.io atau GitHub Pages atau Netlify — semua gratis dan game-mu langsung bisa dimainkan siapa saja lewat link.",en:"Upload to itch.io, GitHub Pages or Netlify — all free, and anyone can play your game instantly via a link."}}
+  ]}
+];
+/* ================= LUA BASICS ================= */
+const LUA_LESSONS = [
+{t:{id:"1. Variabel & print",en:"1. Variables & print"},d:{id:"Variabel = kotak penyimpan data. Pakai kata kunci 'local'. print() menampilkan isi ke Output — sahabat terbaik untuk debugging.",en:"A variable = a box that stores data. Use the 'local' keyword. print() shows values in the Output — your best debugging friend."},code:`local nama = "YN"      -- teks (string)
+local umur = 15        -- angka (number)
+local isPro = true     -- benar/salah (boolean)
+
+print(nama)            -- YN
+print("Halo " .. nama) -- gabung teks pakai ..
+print(umur + 1)        -- 16`},
+{t:{id:"2. Tipe Data",en:"2. Data Types"},d:{id:"5 tipe utama: string (teks), number (angka), boolean (true/false), nil (kosong), table (kumpulan data). Cek tipe dengan type().",en:"5 main types: string (text), number, boolean (true/false), nil (empty), table (data collection). Check types with type()."},code:`local a = "halo"     -- string
+local b = 3.14       -- number
+local c = false      -- boolean
+local d = nil        -- kosong / belum diisi
+
+print(type(a))  -- string
+print(type(b))  -- number
+print(type(d))  -- nil`},
+{t:{id:"3. If / Else (Percabangan)",en:"3. If / Else (Conditions)"},d:{id:"Logika 'jika... maka...'. Operator: == sama dengan, ~= tidak sama, > < >= <=, and, or, not.",en:"'If... then...' logic. Operators: == equals, ~= not equal, > < >= <=, and, or, not."},code:`local coins = 100
+
+if coins >= 50 then
+    print("Bisa beli item!")
+elseif coins > 0 then
+    print("Koin kurang, farming dulu")
+else
+    print("Koin habis 😢")
+end
+
+-- JANGAN pakai = untuk membandingkan!
+-- == untuk banding, = untuk isi nilai`},
+{t:{id:"4. Loop (Perulangan)",en:"4. Loops"},d:{id:"Ulangi kode berkali-kali. for = jumlah pasti, while = selama kondisi benar. Hati-hati infinite loop — selalu pakai task.wait() di while!",en:"Repeat code many times. for = fixed count, while = as long as a condition is true. Beware infinite loops — always use task.wait() in while loops!"},code:`-- for loop: hitung 1 sampai 5
+for i = 1, 5 do
+    print("Hitungan: " .. i)
+end
+
+-- while loop: WAJIB ada wait!
+while true do
+    task.wait(1)  -- tanpa ini game FREEZE!
+    print("Tiap detik")
+end`},
+{t:{id:"5. Function",en:"5. Functions"},d:{id:"Function = blok kode yang bisa dipanggil berulang kali. Bisa menerima input (parameter) dan mengembalikan hasil (return).",en:"A function = a reusable block of code. It can accept input (parameters) and give back results (return)."},code:`local function tambah(a, b)
+    return a + b
+end
+
+local function sapa(nama)
+    print("Halo, " .. nama .. "!")
+end
+
+print(tambah(5, 3))  -- 8
+sapa("Developer YN") -- Halo, Developer YN!`},
+{t:{id:"6. Table (Array & Dictionary)",en:"6. Tables (Arrays & Dictionaries)"},d:{id:"Table = struktur data paling penting di Lua. Array pakai ipairs, dictionary (kunci-nilai) pakai pairs.",en:"Tables = Lua's most important data structure. Arrays loop with ipairs, dictionaries (key-value) loop with pairs."},code:`-- Array (daftar berurutan)
+local senjata = {"Pedang", "Busur", "Tongkat"}
+print(senjata[1])  -- Pedang (mulai dari 1!)
+for i, nama in ipairs(senjata) do
+    print(i, nama)
+end
+
+-- Dictionary (kunci: nilai)
+local player = {nama = "YN", coins = 100}
+print(player.coins)       -- 100
+for kunci, nilai in pairs(player) do
+    print(kunci, nilai)
+end`},
+{t:{id:"7. Instance (Objek Roblox)",en:"7. Instances (Roblox Objects)"},d:{id:"Semua objek di Roblox = Instance. Buat dari script dengan Instance.new, atur property, lalu 'Parent'-kan ke Workspace supaya muncul di game.",en:"Every object in Roblox = an Instance. Create from script with Instance.new, set properties, then set its 'Parent' to Workspace so it appears in game."},code:`local part = Instance.new("Part")
+part.Name = "PartKu"
+part.Size = Vector3.new(4, 1, 4)
+part.Position = Vector3.new(0, 10, 0)
+part.BrickColor = BrickColor.new("Bright red")
+part.Anchored = true
+part.Parent = workspace  -- SELALU terakhir!
+
+-- Mengakses objek yang sudah ada:
+local spawn = workspace.SpawnLocation
+spawn.Transparency = 0.5`},
+{t:{id:"8. Events & Connect",en:"8. Events & Connect"},d:{id:"Event = kejadian di game (disentuh, pemain join, tombol diklik). Pakai :Connect(function) untuk menjalankan kode saat event terjadi.",en:"An event = something happening in game (touched, player joined, button clicked). Use :Connect(function) to run code when the event fires."},code:`-- Jalan saat pemain join
+game.Players.PlayerAdded:Connect(function(player)
+    print(player.Name .. " bergabung!")
+end)
+
+-- Jalan saat part disentuh
+local part = workspace.LavaPart
+part.Touched:Connect(function(hit)
+    local humanoid = hit.Parent:FindFirstChild("Humanoid")
+    if humanoid then
+        humanoid.Health = 0
+    end
+end)`}
+];
+/* ================= TUTORIALS ================= */
+const TUTORIALS = [
+{id:"obby", path:"roblox", lvl:"beg", mins:30, icon:"🧱",
+ t:{id:"Build Your First Obby (Rintangan Lava)",en:"Build Your First Obby (Lava Obstacle Course)"},
+ d:{id:"Game obby lengkap: platform, lava mematikan, spawn point, sampai publish. Proyek pertama paling pas untuk pemula!",en:"A complete obby game: platforms, deadly lava, spawn points, all the way to publishing. The perfect first project!"},
+ steps:[
+  {h:{id:"Buat project baru",en:"Create a new project"},p:{id:"Buka Roblox Studio > pilih template 'Baseplate'. Simpan dulu: File > Publish to Roblox As > beri nama 'Obby Pertamaku'.",en:"Open Roblox Studio > choose the 'Baseplate' template. Save first: File > Publish to Roblox As > name it 'My First Obby'."}},
+  {h:{id:"Susun platform",en:"Build the platforms"},p:{id:"Klik + di Explorer > Workspace > Part. Duplikat dengan Ctrl+D dan susun jadi jalur rintangan makin tinggi. WAJIB: pilih semua part, centang 'Anchored' di Properties supaya tidak jatuh!",en:"Click + in Explorer > Workspace > Part. Duplicate with Ctrl+D and arrange an obstacle path that gets higher. MUST: select all parts, tick 'Anchored' in Properties so they don't fall!"}},
+  {h:{id:"Buat lava mematikan",en:"Create deadly lava"},p:{id:"Insert Part baru, warna merah/oranye, Material = Neon atau CrackedLava, Anchored. Lalu klik kanan part itu > Insert Object > Script, dan isi kode ini:",en:"Insert a new Part, color it red/orange, Material = Neon or CrackedLava, Anchored. Then right-click that part > Insert Object > Script, and fill in this code:"},
+   code:`local lava = script.Parent
+
+local function onTouched(hit)
+    -- hit = objek yang menyentuh lava
+    local humanoid = hit.Parent:FindFirstChild("Humanoid")
+    if humanoid then
+        humanoid.Health = 0  -- pemain mati
+    end
+end
+
+lava.Touched:Connect(onTouched)`},
+  {h:{id:"Atur SpawnLocation",en:"Set up SpawnLocation"},p:{id:"Insert > SpawnLocation di awal rintangan. Hapus centang 'Neutral' kalau mau pakai sistem team. Pemain akan respawn di sini setelah kena lava.",en:"Insert > SpawnLocation at the start of the course. Players will respawn here after touching lava."}},
+  {h:{id:"Tambah garis finish",en:"Add a finish line"},p:{id:"Buat part emas di ujung (Material = Neon, warna kuning). Nanti bisa dikembangkan jadi pemberi koin pakai tutorial Leaderstats!",en:"Make a gold part at the end (Material = Neon, yellow). Later you can upgrade it to award coins using the Leaderstats tutorial!"}},
+  {h:{id:"Test & Publish",en:"Test & Publish"},p:{id:"Tekan Play (F5) untuk test. Sudah seru? File > Publish to Roblox, buka Game Settings (icon gear di home) > ubah jadi Public. Bagikan link ke teman-temanmu! 🎉",en:"Press Play (F5) to test. Fun already? File > Publish to Roblox, open Game Settings (gear icon) > set to Public. Share the link with your friends! 🎉"}}
+ ]},
+{id:"leaderstats", path:"roblox", lvl:"beg", mins:20, icon:"🏆",
+ t:{id:"Sistem Leaderstats: Koin & Skor",en:"Leaderstats System: Coins & Score"},
+ d:{id:"Tampilkan koin pemain di leaderboard kanan atas, dan cara menambah koin saat menyentuh part.",en:"Show player coins on the top-right leaderboard, plus how to add coins when touching a part."},
+ steps:[
+  {h:{id:"Konsep leaderstats",en:"The leaderstats concept"},p:{id:"Roblox otomatis menampilkan isi folder bernama PERSIS 'leaderstats' yang ada di dalam object Player. Isinya harus IntValue (angka bulat) atau StringValue (teks).",en:"Roblox automatically displays the contents of a folder named EXACTLY 'leaderstats' inside the Player object. It must contain IntValues (whole numbers) or StringValues (text)."}},
+  {h:{id:"Script leaderstats",en:"The leaderstats script"},p:{id:"Klik kanan ServerScriptService > Insert Object > Script. Hapus isinya, paste kode ini:",en:"Right-click ServerScriptService > Insert Object > Script. Delete its contents, paste this code:"},
+   code:`local Players = game:GetService("Players")
+
+Players.PlayerAdded:Connect(function(player)
+    -- Buat folder leaderstats (nama HARUS persis!)
+    local leaderstats = Instance.new("Folder")
+    leaderstats.Name = "leaderstats"
+    leaderstats.Parent = player
+
+    local coins = Instance.new("IntValue")
+    coins.Name = "Coins"   -- ini yang tampil di leaderboard
+    coins.Value = 0
+    coins.Parent = leaderstats
+
+    local stage = Instance.new("IntValue")
+    stage.Name = "Stage"
+    stage.Value = 1
+    stage.Parent = leaderstats
+end)`},
+  {h:{id:"Part pemberi koin",en:"Coin-giving part"},p:{id:"Buat part koin (bentuk bola/kuning, Anchored). Insert Script di dalamnya:",en:"Create a coin part (ball shape/yellow, Anchored). Insert a Script inside it:"},
+   code:`local coin = script.Parent
+local canCollect = true
+
+coin.Touched:Connect(function(hit)
+    local player = game.Players:GetPlayerFromCharacter(hit.Parent)
+    if player and canCollect then
+        canCollect = false  -- anti spam (debounce)
+        player.leaderstats.Coins.Value += 10
+        coin.Transparency = 1
+        coin.CanCollide = false
+        task.wait(5)  -- muncul lagi setelah 5 detik
+        coin.Transparency = 0
+        coin.CanCollide = true
+        canCollect = true
+    end
+end)`},
+  {h:{id:"Test",en:"Test"},p:{id:"Tekan Play. Lihat leaderboard kanan atas — ada Coins & Stage! Sentuh koin, nilainya bertambah. Debounce (canCollect) penting supaya Touched tidak ter-trigger berkali-kali dalam sekejap.",en:"Press Play. Check the top-right leaderboard — Coins & Stage appear! Touch the coin, the value increases. The debounce (canCollect) is important so Touched doesn't fire many times at once."}}
+ ]},
+{id:"shop", path:"roblox", lvl:"int", mins:45, icon:"🛒",
+ t:{id:"Shop GUI + RemoteEvent (Beli Item)",en:"Shop GUI + RemoteEvent (Buying Items)"},
+ d:{id:"Buat tombol shop yang aman: GUI di client, pengecekan koin di server pakai RemoteEvent. Anti-cheat sejak dini!",en:"Build a secure shop button: GUI on the client, coin-checking on the server via RemoteEvent. Anti-cheat from day one!"},
+ steps:[
+  {h:{id:"Kenapa butuh RemoteEvent?",en:"Why do we need a RemoteEvent?"},p:{id:"Koin diubah di SERVER (Script), tapi tombol diklik di CLIENT (LocalScript). Mereka tidak bisa ngobrol langsung — RemoteEvent jadi jembatannya. Aturan emas: JANGAN PERNAH percaya client, selalu cek koin di server!",en:"Coins change on the SERVER (Script), but buttons are clicked on the CLIENT (LocalScript). They can't talk directly — a RemoteEvent bridges them. Golden rule: NEVER trust the client, always check coins on the server!"}},
+  {h:{id:"Buat RemoteEvent",en:"Create the RemoteEvent"},p:{id:"Klik kanan ReplicatedStorage > Insert Object > RemoteEvent. Rename jadi 'BuyEvent'.",en:"Right-click ReplicatedStorage > Insert Object > RemoteEvent. Rename it 'BuyEvent'."}},
+  {h:{id:"Buat GUI tombol",en:"Create the GUI button"},p:{id:"Klik kanan StarterGui > Insert Object > ScreenGui. Di dalamnya insert TextButton. Atur Size, Position, Text = 'Beli Speed (50 Coins)'. Lalu insert LocalScript ke dalam tombol itu:",en:"Right-click StarterGui > Insert Object > ScreenGui. Insert a TextButton inside. Set Size, Position, Text = 'Buy Speed (50 Coins)'. Then insert a LocalScript into the button:"},
+   code:`-- LOCALSCRIPT di dalam TextButton
+local button = script.Parent
+local buyEvent = game.ReplicatedStorage:WaitForChild("BuyEvent")
+
+button.MouseButton1Click:Connect(function()
+    buyEvent:FireServer("Speed")  -- kirim permintaan ke server
+end)`},
+  {h:{id:"Script server (penjaga koin)",en:"Server script (the coin guard)"},p:{id:"Insert Script di ServerScriptService:",en:"Insert a Script in ServerScriptService:"},
+   code:`-- SCRIPT di ServerScriptService
+local buyEvent = game.ReplicatedStorage:WaitForChild("BuyEvent")
+local HARGA_SPEED = 50
+
+buyEvent.OnServerEvent:Connect(function(player, item)
+    -- player otomatis terkirim sebagai argumen pertama
+    local coins = player.leaderstats.Coins
+    if item == "Speed" then
+        if coins.Value >= HARGA_SPEED then
+            coins.Value -= HARGA_SPEED  -- potong koin
+            local humanoid = player.Character and
+                player.Character:FindFirstChild("Humanoid")
+            if humanoid then
+                humanoid.WalkSpeed = 32  -- hadiah: jalan 2x cepat
+            end
+        end
+    end
+end)`},
+  {h:{id:"Test keamanannya",en:"Test the security"},p:{id:"Coba klik tombol saat koin kurang dari 50 — tidak terjadi apa-apa karena server menolak. Inilah pola yang dipakai semua game besar: validasi SELALU di server.",en:"Try clicking the button with less than 50 coins — nothing happens because the server refuses. This is the pattern all big games use: validation ALWAYS on the server."}}
+ ]},
+{id:"datastore", path:"roblox", lvl:"int", mins:40, icon:"💾",
+ t:{id:"Save Data dengan DataStore",en:"Saving Data with DataStore"},
+ d:{id:"Simpan koin pemain secara permanen — data tetap ada walau pemain keluar game. Tutorial paling dicari developer Roblox!",en:"Save player coins permanently — data survives even after players leave. The most searched Roblox dev tutorial!"},
+ steps:[
+  {h:{id:"Aktifkan API akses",en:"Enable API access"},p:{id:"PENTING: Buka Home > Game Settings > Security > nyalakan 'Enable Studio Access to API Services'. Tanpa ini, test di Studio akan error.",en:"IMPORTANT: Open Home > Game Settings > Security > turn on 'Enable Studio Access to API Services'. Without this, testing in Studio will error."}},
+  {h:{id:"Apa itu pcall?",en:"What is pcall?"},p:{id:"DataStore kadang gagal (internet down, limit Roblox). pcall (protected call) menjalankan kode dengan aman: kalau error, game tidak crash dan kita bisa tangani dengan elegan.",en:"DataStores sometimes fail (internet issues, Roblox limits). pcall (protected call) runs code safely: if it errors, the game doesn't crash and we can handle it gracefully."}},
+  {h:{id:"Script save & load lengkap",en:"Complete save & load script"},p:{id:"Insert Script di ServerScriptService (butuh leaderstats dari tutorial sebelumnya):",en:"Insert a Script in ServerScriptService (requires leaderstats from the previous tutorial):"},
+   code:`local Players = game:GetService("Players")
+local DSS = game:GetService("DataStoreService")
+local coinStore = DSS:GetDataStore("Coins_v1")
+
+Players.PlayerAdded:Connect(function(player)
+    local leaderstats = Instance.new("Folder")
+    leaderstats.Name = "leaderstats"
+    leaderstats.Parent = player
+
+    local coins = Instance.new("IntValue")
+    coins.Name = "Coins"
+    coins.Value = 0
+    coins.Parent = leaderstats
+
+    -- LOAD data
+    local key = "player_" .. player.UserId
+    local sukses, data = pcall(function()
+        return coinStore:GetAsync(key)
+    end)
+    if sukses and data then
+        coins.Value = data
+        print("Data dimuat:", data)
+    else
+        warn("Gagal load data, mulai dari 0")
+    end
+end)
+
+Players.PlayerRemoving:Connect(function(player)
+    local key = "player_" .. player.UserId
+    local sukses, err = pcall(function()
+        coinStore:SetAsync(key, player.leaderstats.Coins.Value)
+    end)
+    if not sukses then
+        warn("Gagal save: " .. tostring(err))
+    end
+end)`},
+  {h:{id:"Test datanya",en:"Test the data"},p:{id:"Play > kumpulkan koin > Stop > Play lagi. Koinmu harusnya masih ada! Kalau tidak, cek Output untuk pesan error dan pastikan API access sudah aktif.",en:"Play > collect coins > Stop > Play again. Your coins should still be there! If not, check Output for errors and make sure API access is enabled."}},
+  {h:{id:"Tips penting",en:"Important tips"},p:{id:"1) Selalu pakai UserId sebagai key (unik & tidak berubah). 2) Kasih versi di nama DataStore (Coins_v1) supaya gampang migrasi. 3) Untuk game publik, tambah juga auto-save tiap 2-3 menit dan handler game:BindToClose().",en:"1) Always use UserId as the key (unique & never changes). 2) Version your DataStore name (Coins_v1) for easy migration. 3) For public games, also add auto-save every 2-3 minutes and a game:BindToClose() handler."}}
+ ]},
+{id:"stages", path:"roblox", lvl:"int", mins:35, icon:"🚩",
+ t:{id:"Sistem Stage & Checkpoint Obby",en:"Obby Stage & Checkpoint System"},
+ d:{id:"Sistem checkpoint profesional: pemain respawn di stage terakhir mereka, bukan dari awal. Standar semua obby populer!",en:"A professional checkpoint system: players respawn at their last stage, not the beginning. The standard in every popular obby!"},
+ steps:[
+  {h:{id:"Siapkan checkpoint",en:"Set up the checkpoints"},p:{id:"Buat beberapa part checkpoint, masukkan semua ke folder 'Checkpoints' di Workspace. Beri nomor lewat Attribute: pilih part > Properties > Attributes > + > Number, nama 'Stage', isi 1, 2, 3, dst.",en:"Create several checkpoint parts, put them all in a 'Checkpoints' folder in Workspace. Number them via Attributes: select a part > Properties > Attributes > + > Number, name it 'Stage', fill in 1, 2, 3, etc."}},
+  {h:{id:"Script sistem stage",en:"The stage system script"},p:{id:"Insert Script di ServerScriptService:",en:"Insert a Script in ServerScriptService:"},
+   code:`local Players = game:GetService("Players")
+local checkpoints = workspace:WaitForChild("Checkpoints")
+
+Players.PlayerAdded:Connect(function(player)
+    local leaderstats = Instance.new("Folder")
+    leaderstats.Name = "leaderstats"
+    leaderstats.Parent = player
+    local stage = Instance.new("IntValue")
+    stage.Name = "Stage"
+    stage.Value = 1
+    stage.Parent = leaderstats
+
+    -- Respawn di checkpoint sesuai stage
+    player.CharacterAdded:Connect(function(char)
+        task.wait(0.1)
+        for _, cp in checkpoints:GetChildren() do
+            if cp:GetAttribute("Stage") == stage.Value then
+                char:PivotTo(cp.CFrame + Vector3.new(0, 4, 0))
+            end
+        end
+    end)
+end)
+
+-- Naik stage saat sentuh checkpoint berikutnya
+for _, cp in checkpoints:GetChildren() do
+    cp.Touched:Connect(function(hit)
+        local player = Players:GetPlayerFromCharacter(hit.Parent)
+        if player then
+            local s = cp:GetAttribute("Stage")
+            if s and s == player.leaderstats.Stage.Value + 1 then
+                player.leaderstats.Stage.Value = s
+            end
+        end
+    end)
+end`},
+  {h:{id:"Cara kerjanya",en:"How it works"},p:{id:"Pemain hanya naik ke stage N+1 (tidak bisa loncat curang). Saat mati, CharacterAdded teleport mereka ke checkpoint sesuai stage. Gabungkan dengan DataStore untuk menyimpan stage permanen!",en:"Players can only advance to stage N+1 (no cheating by skipping). When they die, CharacterAdded teleports them to the checkpoint matching their stage. Combine with DataStore to save stages permanently!"}},
+ ]},
+{id:"unity-ball", path:"unity", lvl:"beg", mins:40, icon:"⚽",
+ t:{id:"Unity: Roll-a-Ball 3D Pertamamu",en:"Unity: Your First 3D Roll-a-Ball"},
+ d:{id:"Gerakkan bola dengan keyboard, kumpulkan koin yang berputar. Fondasi semua game Unity: input, physics, collision.",en:"Move a ball with the keyboard, collect spinning coins. The foundation of all Unity games: input, physics, collision."},
+ steps:[
+  {h:{id:"Buat project",en:"Create the project"},p:{id:"Unity Hub > New Project > template '3D (URP)' atau '3D Core' > nama 'RollABall'. Tunggu project terbuka.",en:"Unity Hub > New Project > '3D (URP)' or '3D Core' template > name it 'RollABall'. Wait for the project to open."}},
+  {h:{id:"Buat arena & bola",en:"Build the arena & ball"},p:{id:"Hierarchy > klik kanan > 3D Object > Plane (lantai, scale 2,1,2). Lagi: 3D Object > Sphere, posisi Y = 0.5, rename 'Player', Add Component > Rigidbody.",en:"Hierarchy > right-click > 3D Object > Plane (floor, scale 2,1,2). Again: 3D Object > Sphere, Y position = 0.5, rename 'Player', Add Component > Rigidbody."}},
+  {h:{id:"Script gerak (C#)",en:"Movement script (C#)"},p:{id:"Pilih Player > Add Component > New Script > nama 'PlayerController'. Double-click, ganti isinya:",en:"Select Player > Add Component > New Script > name it 'PlayerController'. Double-click it, replace the contents:"},
+   code:`using UnityEngine;
+
+public class PlayerController : MonoBehaviour
+{
+    public float speed = 10f;
+    private Rigidbody rb;
+
+    void Start()
+    {
+        rb = GetComponent<Rigidbody>();
+    }
+
+    void FixedUpdate()
+    {
+        float moveX = Input.GetAxis("Horizontal");
+        float moveZ = Input.GetAxis("Vertical");
+        Vector3 movement = new Vector3(moveX, 0, moveZ);
+        rb.AddForce(movement * speed);
+    }
+
+    void OnTriggerEnter(Collider other)
+    {
+        if (other.gameObject.CompareTag("Coin"))
+        {
+            other.gameObject.SetActive(false);
+            Debug.Log("Koin diambil!");
+        }
+    }
+}`},
+  {h:{id:"Buat koin berputar",en:"Create spinning coins"},p:{id:"3D Object > Cube, scale (0.5, 0.5, 0.1), centang 'Is Trigger' di Box Collider, buat Tag baru 'Coin' dan pasang. Tambah script 'Rotator': transform.Rotate(new Vector3(15,30,45) * Time.deltaTime); di Update(). Duplikat jadi banyak. Jadikan Prefab!",en:"3D Object > Cube, scale (0.5, 0.5, 0.1), tick 'Is Trigger' on the Box Collider, create a new Tag 'Coin' and apply it. Add a 'Rotator' script: transform.Rotate(new Vector3(15,30,45) * Time.deltaTime); in Update(). Duplicate it many times. Turn it into a Prefab!"}},
+  {h:{id:"Build & share",en:"Build & share"},p:{id:"File > Build Settings > Add Open Scenes > Build. Upload folder hasil build ke itch.io dan bagikan ke dunia!",en:"File > Build Settings > Add Open Scenes > Build. Upload the build folder to itch.io and share it with the world!"}}
+ ]},
+{id:"godot-platformer", path:"godot", lvl:"beg", mins:35, icon:"🦘",
+ t:{id:"Godot: Platformer 2D Pertamamu",en:"Godot: Your First 2D Platformer"},
+ d:{id:"Karakter yang bisa lari & lompat dengan gravitasi — pakai GDScript yang mirip Python. Cepat dan menyenangkan!",en:"A character that runs & jumps with gravity — using Python-like GDScript. Fast and fun!"},
+ steps:[
+  {h:{id:"Project baru & scene player",en:"New project & player scene"},p:{id:"Buka Godot > New Project. Scene > New Scene > root node: CharacterBody2D, rename 'Player'. Tambahkan child: Sprite2D (isi texture icon.svg bawaan) dan CollisionShape2D (bentuk Rectangle).",en:"Open Godot > New Project. Scene > New Scene > root node: CharacterBody2D, rename 'Player'. Add children: Sprite2D (use the default icon.svg texture) and CollisionShape2D (Rectangle shape)."}},
+  {h:{id:"Script gerak (GDScript)",en:"Movement script (GDScript)"},p:{id:"Pilih Player > ikon scroll (Attach Script) > isi:",en:"Select Player > scroll icon (Attach Script) > fill in:"},
+   code:`extends CharacterBody2D
+
+const SPEED = 300.0
+const JUMP = -450.0
+var gravity = 980.0
+
+func _physics_process(delta):
+    # Gravitasi
+    if not is_on_floor():
+        velocity.y += gravity * delta
+
+    # Lompat
+    if Input.is_action_just_pressed("ui_accept") and is_on_floor():
+        velocity.y = JUMP
+
+    # Kiri / kanan
+    var arah = Input.get_axis("ui_left", "ui_right")
+    velocity.x = arah * SPEED
+
+    move_and_slide()`},
+  {h:{id:"Buat lantai & level",en:"Build the floor & level"},p:{id:"Scene baru > Node2D sebagai root 'Main'. Tambahkan StaticBody2D + CollisionShape2D + ColorRect sebagai lantai. Drag scene Player ke dalam Main. Tekan F5, pilih Main sebagai main scene. Karaktermu sudah bisa lari & lompat dengan panah keyboard!",en:"New scene > Node2D as root named 'Main'. Add StaticBody2D + CollisionShape2D + ColorRect as the floor. Drag the Player scene into Main. Press F5, pick Main as the main scene. Your character can now run & jump with the arrow keys!"}},
+  {h:{id:"Langkah lanjutan",en:"Next steps"},p:{id:"Tambahkan koin (Area2D + signal body_entered), kamera (Camera2D sebagai child Player), dan tilemap untuk level besar. Dokumentasi resmi Godot (docs.godotengine.org) sangat lengkap.",en:"Add coins (Area2D + body_entered signal), a camera (Camera2D as a child of Player), and tilemaps for big levels. The official Godot docs (docs.godotengine.org) are excellent."}}
+ ]},
+{id:"web-clicker", path:"web", lvl:"beg", mins:25, icon:"🖱️",
+ t:{id:"Web: Clicker Game dengan JavaScript",en:"Web: Clicker Game with JavaScript"},
+ d:{id:"Game clicker lengkap (klik, koin, upgrade auto-klik) dalam 1 file HTML. Bisa langsung dibagikan lewat link!",en:"A complete clicker game (click, coins, auto-click upgrades) in 1 HTML file. Instantly shareable via a link!"},
+ steps:[
+  {h:{id:"Struktur HTML",en:"HTML structure"},p:{id:"Buat file index.html. Ini kerangka + tampilan game-nya:",en:"Create an index.html file. This is the game's structure + look:"},
+   code:`<!DOCTYPE html>
+<html>
+<head>
+<style>
+  body { font-family: Arial; text-align: center;
+         background: #1a1a2e; color: white; }
+  #coinBtn { font-size: 60px; cursor: pointer;
+    background: none; border: none; transition: 0.1s; }
+  #coinBtn:active { transform: scale(0.9); }
+  button { padding: 10px 20px; font-size: 16px;
+    cursor: pointer; border-radius: 8px; }
+</style>
+</head>
+<body>
+  <h1>🪙 Coin Clicker YN</h1>
+  <h2>Koin: <span id="coins">0</span></h2>
+  <button id="coinBtn">🪙</button>
+  <p>Per klik: <span id="perClick">1</span> |
+     Auto/detik: <span id="perSec">0</span></p>
+  <button id="upClick">⬆️ Klik+1 (50 koin)</button>
+  <button id="upAuto">🤖 Auto+1 (100 koin)</button>
+</body>
+</html>`},
+  {h:{id:"Logika JavaScript",en:"JavaScript logic"},p:{id:"Tambahkan sebelum penutup </body>. Ini otak game-nya: state, klik, upgrade, dan auto-income:",en:"Add this before the closing </body>. This is the game's brain: state, clicking, upgrades, and auto-income:"},
+   code:`<script>
+let coins = 0;
+let perClick = 1;
+let perSec = 0;
+let hargaKlik = 50;
+let hargaAuto = 100;
+
+const coinsEl = document.getElementById("coins");
+
+function update() {
+  coinsEl.textContent = coins;
+  document.getElementById("perClick").textContent = perClick;
+  document.getElementById("perSec").textContent = perSec;
+}
+
+document.getElementById("coinBtn").onclick = function() {
+  coins += perClick;
+  update();
+};
+
+document.getElementById("upClick").onclick = function() {
+  if (coins >= hargaKlik) {
+    coins -= hargaKlik;
+    perClick += 1;
+    hargaKlik = Math.floor(hargaKlik * 1.5);
+    this.textContent = "⬆️ Klik+1 (" + hargaKlik + " koin)";
+    update();
+  }
+};
+
+document.getElementById("upAuto").onclick = function() {
+  if (coins >= hargaAuto) {
+    coins -= hargaAuto;
+    perSec += 1;
+    hargaAuto = Math.floor(hargaAuto * 1.5);
+    this.textContent = "🤖 Auto+1 (" + hargaAuto + " koin)";
+    update();
+  }
+};
+
+// Game loop: jalan tiap 1 detik
+setInterval(function() {
+  coins += perSec;
+  update();
+}, 1000);
+<\/script>`},
+  {h:{id:"Jalankan & kembangkan",en:"Run & expand it"},p:{id:"Double-click index.html — game jalan di browser! Ide pengembangan: simpan progress di localStorage, tambah efek suara, achievement, dan prestige system. Upload ke itch.io/Netlify untuk dibagikan.",en:"Double-click index.html — the game runs in your browser! Expansion ideas: save progress in localStorage, add sound effects, achievements, and a prestige system. Upload to itch.io/Netlify to share."}}
+ ]},
+{id:"unreal-level", path:"unreal", lvl:"beg", mins:45, icon:"🏰",
+ t:{id:"Unreal: Level 3D Pertama + Blueprint",en:"Unreal: First 3D Level + Blueprint"},
+ d:{id:"Bangun level dengan template Third Person, tambah platform bergerak pakai Blueprint — tanpa coding!",en:"Build a level with the Third Person template, add a moving platform with Blueprints — no coding!"},
+ steps:[
+  {h:{id:"Project dari template",en:"Project from a template"},p:{id:"Epic Games Launcher > Unreal Engine > New Project > Games > Third Person > nama 'LevelPertama'. Project terbuka dengan karakter yang sudah bisa lari & lompat — tinggal bangun dunianya!",en:"Epic Games Launcher > Unreal Engine > New Project > Games > Third Person > name it 'FirstLevel'. The project opens with a character that can already run & jump — just build the world!"}},
+  {h:{id:"Bangun level",en:"Build the level"},p:{id:"Dari panel Place Actors, drag Cube ke viewport, atur Scale di Details untuk membuat platform. Duplikat dengan Alt+drag. Susun jadi rintangan melayang.",en:"From the Place Actors panel, drag a Cube into the viewport, adjust Scale in Details to make platforms. Duplicate with Alt+drag. Arrange them into floating obstacles."}},
+  {h:{id:"Blueprint platform bergerak",en:"Moving platform Blueprint"},p:{id:"Klik kanan di Content Browser > Blueprint Class > Actor > nama 'MovingPlatform'. Double-click > Add Component > Static Mesh (isi Cube). Di Event Graph, sambungkan node seperti ini:",en:"Right-click in Content Browser > Blueprint Class > Actor > name it 'MovingPlatform'. Double-click > Add Component > Static Mesh (set to Cube). In the Event Graph, connect nodes like this:"},
+   code:`Event Tick
+   └─> Add Actor World Offset
+        ├─ Delta Location: (0, 0, Sin) * 5
+        └─ (gunakan Get Game Time in Seconds
+            > Sin > Multiply 5 sebagai input Z)
+
+-- Logika: posisi Z naik-turun mengikuti
+-- gelombang sinus = platform melayang halus!`},
+  {h:{id:"Finish & package",en:"Finish & package"},p:{id:"Tambahkan Directional Light + Sky Atmosphere untuk langit realistis, dan Post Process Volume (centang Infinite Extent) untuk warna sinematik. Terakhir: Platforms > Windows > Package Project.",en:"Add a Directional Light + Sky Atmosphere for a realistic sky, and a Post Process Volume (tick Infinite Extent) for cinematic colors. Finally: Platforms > Windows > Package Project."}}
+ ]}
+];
+/* ================= QUIZ ================= */
+const QUIZ = [
+{q:{id:"Kata kunci untuk membuat variabel lokal di Lua adalah...",en:"The keyword to create a local variable in Lua is..."},
+ o:[{id:"var",en:"var"},{id:"local",en:"local"},{id:"let",en:"let"},{id:"dim",en:"dim"}],c:1,
+ why:{id:"Lua memakai 'local' (contoh: local coins = 10). 'var' itu JavaScript lama, 'let' itu JavaScript modern.",en:"Lua uses 'local' (e.g. local coins = 10). 'var' is old JavaScript, 'let' is modern JavaScript."}},
+{q:{id:"Script Roblox untuk SERVER harus ditaruh di...",en:"A Roblox SERVER script should be placed in..."},
+ o:[{id:"StarterGui",en:"StarterGui"},{id:"StarterPack",en:"StarterPack"},{id:"ServerScriptService",en:"ServerScriptService"},{id:"ReplicatedFirst",en:"ReplicatedFirst"}],c:2,
+ why:{id:"ServerScriptService adalah tempat standar Script server. StarterGui & StarterPlayer untuk LocalScript (client).",en:"ServerScriptService is the standard place for server Scripts. StarterGui & StarterPlayer are for LocalScripts (client)."}},
+{q:{id:"Event yang ter-trigger saat pemain menyentuh part adalah...",en:"The event that fires when a player touches a part is..."},
+ o:[{id:"Clicked",en:"Clicked"},{id:"Touched",en:"Touched"},{id:"Stepped",en:"Stepped"},{id:"Hit",en:"Hit"}],c:1,
+ why:{id:"part.Touched:Connect(function(hit) ... end) — 'hit' adalah objek yang menyentuh part.",en:"part.Touched:Connect(function(hit) ... end) — 'hit' is the object that touched the part."}},
+{q:{id:"Cara MENGGABUNGKAN teks di Lua...",en:"How do you CONCATENATE text in Lua?"},
+ o:[{id:'"a" + "b"',en:'"a" + "b"'},{id:'"a" & "b"',en:'"a" & "b"'},{id:'"a" .. "b"',en:'"a" .. "b"'},{id:'"a" , "b"',en:'"a" , "b"'}],c:2,
+ why:{id:"Lua pakai dua titik (..) untuk menggabungkan string. Tanda + hanya untuk angka.",en:"Lua uses two dots (..) to join strings. The + sign is only for numbers."}},
+{q:{id:"Kenapa while loop di Roblox WAJIB ada task.wait()?",en:"Why MUST a while loop in Roblox contain task.wait()?"},
+ o:[{id:"Supaya lebih cepat",en:"To make it faster"},{id:"Tanpa wait, game freeze/crash",en:"Without wait, the game freezes/crashes"},{id:"Supaya hemat memori",en:"To save memory"},{id:"Tidak wajib, cuma saran",en:"Not required, just a suggestion"}],c:1,
+ why:{id:"While loop tanpa wait berjalan jutaan kali per detik dan membuat Studio hang. task.wait() memberi jeda tiap iterasi.",en:"A while loop without wait runs millions of times per second and hangs Studio. task.wait() gives each iteration a pause."}},
+{q:{id:"Folder apa yang HARUS bernama persis agar muncul di leaderboard?",en:"Which folder must be named EXACTLY right to appear on the leaderboard?"},
+ o:[{id:"scores",en:"scores"},{id:"stats",en:"stats"},{id:"leaderstats",en:"leaderstats"},{id:"data",en:"data"}],c:2,
+ why:{id:"Roblox mencari folder bernama 'leaderstats' (huruf kecil semua) di dalam Player. Salah eja = tidak muncul.",en:"Roblox looks for a folder named 'leaderstats' (all lowercase) inside the Player. A typo = it won't show."}},
+{q:{id:"RemoteEvent digunakan untuk...",en:"A RemoteEvent is used to..."},
+ o:[{id:"Menyimpan data",en:"Save data"},{id:"Komunikasi client ↔ server",en:"Client ↔ server communication"},{id:"Membuat part",en:"Create parts"},{id:"Memutar suara",en:"Play sounds"}],c:1,
+ why:{id:"Client (LocalScript) memanggil FireServer(), server menerima lewat OnServerEvent. Jembatan dua dunia!",en:"The client (LocalScript) calls FireServer(), the server receives via OnServerEvent. A bridge between two worlds!"}},
+{q:{id:"Fungsi pcall saat memakai DataStore adalah untuk...",en:"The purpose of pcall when using DataStore is to..."},
+ o:[{id:"Mempercepat save",en:"Speed up saving"},{id:"Menangkap error supaya game tidak crash",en:"Catch errors so the game doesn't crash"},{id:"Mengenkripsi data",en:"Encrypt data"},{id:"Menghapus data lama",en:"Delete old data"}],c:1,
+ why:{id:"pcall = protected call. Kalau DataStore gagal (internet/limit), error tertangkap dan bisa ditangani dengan aman.",en:"pcall = protected call. If the DataStore fails (internet/limits), the error is caught and can be handled safely."}}
+];
+/* ================= RESOURCES ================= */
+const RESOURCES = [
+{icon:"📘",t:{id:"Roblox Creator Hub",en:"Roblox Creator Hub"},d:{id:"Dokumentasi resmi Roblox: API lengkap, tutorial, dan template. create.roblox.com/docs",en:"Official Roblox docs: full API reference, tutorials, and templates. create.roblox.com/docs"},url:"https://create.roblox.com/docs"},
+{icon:"🌙",t:{id:"Lua.org — Dokumentasi Lua",en:"Lua.org — Lua Docs"},d:{id:"Referensi resmi bahasa Lua. Ringkas dan langsung ke inti. lua.org/manual",en:"Official Lua language reference. Concise and straight to the point. lua.org/manual"},url:"https://www.lua.org/manual/5.4/"},
+{icon:"🎓",t:{id:"Unity Learn",en:"Unity Learn"},d:{id:"Kursus resmi Unity gratis dari pemula sampai mahir, lengkap dengan proyek latihan. learn.unity.com",en:"Official free Unity courses from beginner to advanced, with practice projects. learn.unity.com"},url:"https://learn.unity.com"},
+{icon:"🤖",t:{id:"Godot Docs",en:"Godot Docs"},d:{id:"Dokumentasi Godot yang terkenal ramah pemula + tutorial 'Your first 2D game'. docs.godotengine.org",en:"Godot's famously beginner-friendly docs + 'Your first 2D game' tutorial. docs.godotengine.org"},url:"https://docs.godotengine.org"},
+{icon:"🏰",t:{id:"Unreal Engine Learning",en:"Unreal Engine Learning"},d:{id:"Portal belajar resmi Unreal: video course Blueprint, C++, sampai cinematics. dev.epicgames.com",en:"Unreal's official learning portal: video courses on Blueprints, C++, up to cinematics. dev.epicgames.com"},url:"https://dev.epicgames.com/community/unreal-engine/learning"},
+{icon:"📺",t:{id:"YouTube: TheDevKing, GnomeCode, AlvinBlox",en:"YouTube: TheDevKing, GnomeCode, AlvinBlox"},d:{id:"Channel terbaik untuk belajar Roblox scripting visual step-by-step. Untuk Unity: Brackeys (legendaris!).",en:"Best channels for learning Roblox scripting visually, step by step. For Unity: Brackeys (legendary!)."},url:"https://www.youtube.com/results?search_query=roblox+studio+tutorial+pemula"},
+{icon:"🎨",t:{id:"Kenney.nl — Asset Gratis",en:"Kenney.nl — Free Assets"},d:{id:"Ribuan asset game 2D/3D, suara & UI — 100% gratis bahkan untuk proyek komersial (CC0).",en:"Thousands of 2D/3D game assets, sounds & UI — 100% free even for commercial projects (CC0)."},url:"https://kenney.nl"},
+{icon:"🕹️",t:{id:"itch.io — Publish Gratis",en:"itch.io — Free Publishing"},d:{id:"Platform publish game indie paling ramah. Gratis, tanpa review lama, cocok untuk game pertama.",en:"The friendliest indie game publishing platform. Free, no long review, perfect for your first game."},url:"https://itch.io"},
+{icon:"🖼️",t:{id:"Roblox Toolbox (Hati-hati!)",en:"Roblox Toolbox (Be Careful!)"},d:{id:"Asset gratis di dalam Studio. TAPI waspada: cek dulu isi script-nya, banyak free model berisi virus/backdoor!",en:"Free assets inside Studio. BUT beware: always check their scripts first — many free models contain viruses/backdoors!"},url:"https://create.roblox.com/docs/studio/toolbox"}
+];
+/* ================= FAQ ================= */
+const FAQ = [
+{q:{id:"Apakah saya harus bisa coding dulu untuk mulai?",en:"Do I need to know coding before starting?"},a:{id:"Tidak! Semua jalur di sini dimulai dari nol. Roblox bahkan bisa dimulai dengan susun-susun part dulu, belajar Lua sedikit-sedikit sambil praktik. Unreal malah punya Blueprints yang tanpa kode sama sekali.",en:"No! Every path here starts from zero. With Roblox you can even start by building with parts first, learning Lua bit by bit while practicing. Unreal even has Blueprints which need no code at all."}},
+{q:{id:"Umur berapa bisa mulai belajar bikin game?",en:"At what age can someone start learning game dev?"},a:{id:"Tidak ada batas! Banyak developer Roblox sukses mulai umur 10-13 tahun. Yang penting: kemauan belajar, konsisten, dan tidak takut error. Error = guru terbaik.",en:"There's no limit! Many successful Roblox developers started at 10-13 years old. What matters: willingness to learn, consistency, and not fearing errors. Errors = the best teacher."}},
+{q:{id:"Butuh laptop/PC spek seperti apa?",en:"What laptop/PC specs do I need?"},a:{id:"Roblox Studio & Godot: laptop kentang pun bisa (RAM 4GB cukup untuk mulai). Unity: disarankan RAM 8GB. Unreal Engine: butuh spek tinggi (RAM 16GB+, GPU bagus, SSD). Tidak bisa di HP — coding butuh keyboard!",en:"Roblox Studio & Godot: even a potato laptop works (4GB RAM is enough to start). Unity: 8GB RAM recommended. Unreal Engine: needs high specs (16GB+ RAM, good GPU, SSD). Not on phones — coding needs a keyboard!"}},
+{q:{id:"Berapa lama sampai bisa bikin game sendiri?",en:"How long until I can make my own game?"},a:{id:"Obby sederhana: 1-2 hari ikut tutorial di sini. Game kecil yang layak publish: 2-4 minggu. Game yang menghasilkan Robux/uang: biasanya 3-12 bulan konsisten belajar & update. Kuncinya: mulai kecil, selesaikan, publish!",en:"Simple obby: 1-2 days following tutorials here. A small publishable game: 2-4 weeks. A game that earns Robux/money: usually 3-12 months of consistent learning & updates. The key: start small, finish it, publish!"}},
+{q:{id:"Apakah harus jago matematika?",en:"Do I need to be good at math?"},a:{id:"Untuk game 2D/obby/tycoon: cukup tambah-kurang-kali-bagi. Matematika lanjutan (vektor, trigonometri) baru berguna untuk game 3D kompleks — dan itu bisa dipelajari sambil jalan.",en:"For 2D games/obbies/tycoons: basic arithmetic is enough. Advanced math (vectors, trigonometry) only matters for complex 3D games — and you can learn that along the way."}},
+{q:{id:"Harus bisa bahasa Inggris?",en:"Do I need to know English?"},a:{id:"Tidak wajib untuk mulai (website ini bilingual!). Tapi sangat membantu: dokumentasi & tutorial terbaik kebanyakan bahasa Inggris. Anggap belajar game dev = bonus belajar English 😄",en:"Not required to start (this site is bilingual!). But it helps a lot: the best docs & tutorials are mostly in English. Think of learning game dev = bonus English practice 😄"}},
+{q:{id:"Bisakah menghasilkan uang dari game?",en:"Can I earn money from games?"},a:{id:"Bisa! Roblox: Game Pass, Developer Products, Premium Payouts (Robux bisa dicairkan via DevEx kalau syarat terpenuhi). Unity/Godot/Web: jual di Steam/Play Store/itch.io, iklan, atau in-app purchase. Tapi ingat: fokus bikin game SERU dulu, uang mengikuti.",en:"Yes! Roblox: Game Passes, Developer Products, Premium Payouts (Robux can be cashed out via DevEx if you meet the requirements). Unity/Godot/Web: sell on Steam/Play Store/itch.io, ads, or in-app purchases. But remember: focus on making a FUN game first, money follows."}},
+{q:{id:"Saya kena error yang tidak ada di sini, gimana?",en:"I hit an error that isn't covered here, what do I do?"},a:{id:"1) Baca pesan error di Output — dia memberi tahu baris & masalahnya. 2) Tanya YN AI Helper (tombol 🤖). 3) Copy pesan error ke Google. 4) Tanya di forum: DevForum Roblox (devforum.roblox.com) sangat aktif dan membantu.",en:"1) Read the error message in Output — it tells you the line & problem. 2) Ask the YN AI Helper (🤖 button). 3) Paste the error into Google. 4) Ask on forums: the Roblox DevForum (devforum.roblox.com) is very active and helpful."}}
+];
+/* ================= AI HELPER KNOWLEDGE BASE ================= */
+const KB = [
+{keys:["halo","hello","hi","hai","hei","selamat pagi","selamat siang","selamat malam","hey"],
+ a:{id:"Halo! 👋 Aku YN AI Helper, siap membantumu jadi game developer. Kamu bisa tanya apa saja: cara mulai, error Lua, cara save data, cara dapat Robux, pilih engine, dan banyak lagi. Coba klik chip pertanyaan di bawah atau ketik langsung!",
+    en:"Hello! 👋 I'm the YN AI Helper, ready to help you become a game developer. Ask me anything: how to start, Lua errors, saving data, earning Robux, choosing an engine, and more. Try the question chips below or just type!"}},
+{keys:["mulai","start","begin","awal","dari nol","from zero","pertama kali","newbie","pemula banget"],
+ a:{id:"Cara mulai paling gampang:\n1️⃣ Download Roblox Studio (gratis di roblox.com/create)\n2️⃣ Ikuti roadmap 'Roblox (Lua)' di bagian Learning Paths — mulai langkah 1\n3️⃣ Kerjakan tutorial 'Build Your First Obby' (30 menit)\n4️⃣ Centang tiap langkah yang selesai biar progresmu tersimpan!\n\nDalam 1-2 hari kamu sudah punya game pertama. Semangat! 🔥",
+    en:"Easiest way to start:\n1️⃣ Download Roblox Studio (free at roblox.com/create)\n2️⃣ Follow the 'Roblox (Lua)' roadmap in Learning Paths — start at step 1\n3️⃣ Do the 'Build Your First Obby' tutorial (30 min)\n4️⃣ Check off each finished step so your progress is saved!\n\nIn 1-2 days you'll have your first game. Let's go! 🔥"}},
+{keys:["install","download","unduh","pasang","studio"],
+ a:{id:"Install Roblox Studio:\n1. Buka roblox.com/create\n2. Klik 'Start Creating' > download Studio\n3. Install & login pakai akun Roblox (buat gratis kalau belum punya)\n4. Buka template 'Baseplate' > selamat, kamu siap bikin game!\n\nButuh PC/laptop Windows atau Mac. Di HP tidak bisa (HP cuma untuk main).",
+    en:"Install Roblox Studio:\n1. Go to roblox.com/create\n2. Click 'Start Creating' > download Studio\n3. Install & log in with your Roblox account (create one free if needed)\n4. Open the 'Baseplate' template > you're ready to build!\n\nRequires a Windows PC or Mac. Phones can't run Studio (phones are for playing only)."}},
+{keys:["lua","belajar lua","learn lua","bahasa lua"],
+ a:{id:"Lua itu bahasa yang dipakai Roblox — dan salah satu bahasa termudah untuk pemula! 🌙\n\nMulai dari bagian 'Dasar Lua' di website ini: ada 8 konsep inti dengan contoh kode copy-paste. Urutan belajarnya: variabel → tipe data → if/else → loop → function → table → Instance → Events.\n\nTips: langsung praktik di Command Bar Studio (View > Command Bar) atau di Script kosong. 15 menit praktik > 1 jam baca teori!",
+    en:"Lua is Roblox's language — and one of the easiest languages for beginners! 🌙\n\nStart from the 'Lua Basics' section on this site: 8 core concepts with copy-paste code. Learning order: variables → data types → if/else → loops → functions → tables → Instances → Events.\n\nTip: practice directly in Studio's Command Bar (View > Command Bar) or in an empty Script. 15 minutes of practice beats 1 hour of theory!"}},
+{keys:["script vs localscript","beda script","local script","localscript","modulescript","module script","jenis script"],
+ a:{id:"3 jenis script di Roblox:\n\n📄 SCRIPT (server) — jalan di server, mengatur semua pemain. Untuk: koin, save data, logika game. Taruh di ServerScriptService.\n\n📱 LOCALSCRIPT (client) — jalan di HP/PC tiap pemain. Untuk: GUI, kamera, input tombol. Taruh di StarterGui / StarterPlayerScripts.\n\n📦 MODULESCRIPT — kode yang bisa dipakai ulang script lain via require(). Untuk: data item, fungsi bersama.\n\n⚠️ Aturan emas: hal penting (koin, damage, pembelian) HARUS di server. Client bisa di-hack, server tidak!",
+    en:"3 script types in Roblox:\n\n📄 SCRIPT (server) — runs on the server, manages all players. For: coins, saving data, game logic. Place in ServerScriptService.\n\n📱 LOCALSCRIPT (client) — runs on each player's device. For: GUI, camera, button input. Place in StarterGui / StarterPlayerScripts.\n\n📦 MODULESCRIPT — reusable code other scripts load via require(). For: item data, shared functions.\n\n⚠️ Golden rule: important things (coins, damage, purchases) MUST be on the server. Clients can be hacked, servers can't!"}},
+{keys:["touched","tidak jalan","not working","ga jalan","gak jalan","tidak bekerja"],
+ a:{id:"Touched event tidak jalan? Cek ini satu per satu: 🔍\n\n1. Part harus punya CanCollide atau setidaknya disentuh fisik (kalau Anchored + pemain jalan ke sana, pastikan benar-benar menyentuh)\n2. Script ada DI DALAM part-nya? script.Parent harus mengarah ke part\n3. Cek hit.Parent:FindFirstChild('Humanoid') — tanpa cek ini, script error saat part lain menyentuh\n4. Pakai debounce (variabel boolean) supaya tidak spam\n5. Lihat Output (View > Output) — ada pesan error merah?\n\nLihat tutorial Leaderstats untuk contoh debounce yang benar!",
+    en:"Touched event not firing? Check these one by one: 🔍\n\n1. The part needs CanCollide or actual physical contact\n2. Is the script INSIDE the part? script.Parent must point to the part\n3. Check hit.Parent:FindFirstChild('Humanoid') — without this check, the script errors when other parts touch it\n4. Use a debounce (boolean variable) to prevent spam\n5. Check Output (View > Output) — any red error messages?\n\nSee the Leaderstats tutorial for a proper debounce example!"}},
+{keys:["lava","kill","bunuh","mati","kill brick","damage"],
+ a:{id:"Cara buat part lava mematikan: 🌋\n\n1. Insert Part > warna merah, Material Neon, Anchored ✔\n2. Klik kanan part > Insert Object > Script\n3. Isi:\n\nlocal lava = script.Parent\nlava.Touched:Connect(function(hit)\n    local h = hit.Parent:FindFirstChild('Humanoid')\n    if h then h.Health = 0 end\nend)\n\nVariasi: ganti Health = 0 jadi h:TakeDamage(25) untuk damage 25 saja (tidak langsung mati).",
+    en:"How to make a deadly lava part: 🌋\n\n1. Insert Part > red color, Neon material, Anchored ✔\n2. Right-click the part > Insert Object > Script\n3. Fill in:\n\nlocal lava = script.Parent\nlava.Touched:Connect(function(hit)\n    local h = hit.Parent:FindFirstChild('Humanoid')\n    if h then h.Health = 0 end\nend)\n\nVariation: change Health = 0 to h:TakeDamage(25) for just 25 damage (not instant kill)."}},
+{keys:["leaderstats","leaderboard","papan skor","skor","coins","koin"],
+ a:{id:"Leaderstats = angka yang tampil di leaderboard kanan atas. Kuncinya: folder bernama PERSIS 'leaderstats' di dalam Player. 🏆\n\nScript di ServerScriptService:\n\ngame.Players.PlayerAdded:Connect(function(player)\n    local ls = Instance.new('Folder')\n    ls.Name = 'leaderstats'\n    ls.Parent = player\n    local coins = Instance.new('IntValue')\n    coins.Name = 'Coins'\n    coins.Parent = ls\nend)\n\nUbah nilai: player.leaderstats.Coins.Value += 10\n\nTutorial lengkapnya ada di bagian Tutorials ya! Kesalahan #1: salah ketik 'leaderstats' (harus huruf kecil semua).",
+    en:"Leaderstats = numbers shown on the top-right leaderboard. The key: a folder named EXACTLY 'leaderstats' inside the Player. 🏆\n\nScript in ServerScriptService:\n\ngame.Players.PlayerAdded:Connect(function(player)\n    local ls = Instance.new('Folder')\n    ls.Name = 'leaderstats'\n    ls.Parent = player\n    local coins = Instance.new('IntValue')\n    coins.Name = 'Coins'\n    coins.Parent = ls\nend)\n\nChange values: player.leaderstats.Coins.Value += 10\n\nFull tutorial is in the Tutorials section! Mistake #1: misspelling 'leaderstats' (must be all lowercase)."}},
+{keys:["gui","tombol","button","shop","toko","beli"],
+ a:{id:"Membuat GUI tombol beli: 🛒\n\n1. StarterGui > Insert ScreenGui > TextButton\n2. LocalScript di tombol: button.MouseButton1Click:Connect(function() ... end)\n3. JANGAN ubah koin dari LocalScript (bisa di-hack!). Kirim RemoteEvent ke server, server yang cek & potong koin.\n\nTutorial 'Shop GUI + RemoteEvent' di bagian Tutorials punya kode lengkap langkah demi langkah — tinggal ikuti!",
+    en:"Creating a buy button GUI: 🛒\n\n1. StarterGui > Insert ScreenGui > TextButton\n2. LocalScript in the button: button.MouseButton1Click:Connect(function() ... end)\n3. DON'T change coins from a LocalScript (hackable!). Send a RemoteEvent to the server; the server checks & deducts coins.\n\nThe 'Shop GUI + RemoteEvent' tutorial in the Tutorials section has complete step-by-step code!"}},
+{keys:["remote","remoteevent","fireserver","onserverevent"],
+ a:{id:"RemoteEvent = jembatan client ↔ server. 🌉\n\nAlurnya:\n1. Buat RemoteEvent di ReplicatedStorage (nama: BuyEvent)\n2. CLIENT (LocalScript): game.ReplicatedStorage.BuyEvent:FireServer('Speed')\n3. SERVER (Script): BuyEvent.OnServerEvent:Connect(function(player, item) ... end)\n\n⚠️ Argumen pertama di server SELALU 'player' (otomatis), jangan ditulis saat FireServer!\n⚠️ Selalu validasi di server: cek koin cukup atau tidak, jangan percaya harga dari client.",
+    en:"RemoteEvent = the bridge between client ↔ server. 🌉\n\nThe flow:\n1. Create a RemoteEvent in ReplicatedStorage (name: BuyEvent)\n2. CLIENT (LocalScript): game.ReplicatedStorage.BuyEvent:FireServer('Speed')\n3. SERVER (Script): BuyEvent.OnServerEvent:Connect(function(player, item) ... end)\n\n⚠️ The first server argument is ALWAYS 'player' (automatic) — don't pass it in FireServer!\n⚠️ Always validate on the server: check the player has enough coins; never trust prices from the client."}},
+{keys:["datastore","save","simpan","data hilang","penyimpanan"],
+ a:{id:"Menyimpan data pakai DataStoreService: 💾\n\n1. Aktifkan: Game Settings > Security > Enable Studio Access to API Services\n2. local store = DataStoreService:GetDataStore('Coins_v1')\n3. Load: store:GetAsync('player_'..player.UserId) saat PlayerAdded\n4. Save: store:SetAsync(key, nilai) saat PlayerRemoving\n5. WAJIB bungkus pcall — DataStore bisa gagal!\n\nTutorial 'Save Data dengan DataStore' di bagian Tutorials punya script lengkap siap copy, plus tips auto-save & versioning.",
+    en:"Saving data with DataStoreService: 💾\n\n1. Enable: Game Settings > Security > Enable Studio Access to API Services\n2. local store = DataStoreService:GetDataStore('Coins_v1')\n3. Load: store:GetAsync('player_'..player.UserId) on PlayerAdded\n4. Save: store:SetAsync(key, value) on PlayerRemoving\n5. ALWAYS wrap in pcall — DataStores can fail!\n\nThe 'Saving Data with DataStore' tutorial in the Tutorials section has a complete copy-ready script, plus auto-save & versioning tips."}},
+{keys:["nil","index nil","attempt to index","error nil"],
+ a:{id:"Error 'attempt to index nil' = kamu mengakses sesuatu yang TIDAK ADA. 🐛\n\nPenyebab umum:\n1. Salah nama: workspace.Part padahal nama part-nya 'part' (huruf besar/kecil beda!)\n2. Objek belum ada saat script jalan → pakai WaitForChild: workspace:WaitForChild('Part')\n3. hit.Parent.Humanoid padahal yang menyentuh bukan pemain → selalu pakai FindFirstChild + if\n\nCara debug: print() tiap langkah untuk cari baris mana yang nil. Baca nomor baris di pesan error!",
+    en:"The 'attempt to index nil' error = you're accessing something that DOESN'T EXIST. 🐛\n\nCommon causes:\n1. Wrong name: workspace.Part when the part is named 'part' (capitalization matters!)\n2. Object doesn't exist yet when the script runs → use WaitForChild: workspace:WaitForChild('Part')\n3. hit.Parent.Humanoid when the toucher isn't a player → always use FindFirstChild + if\n\nDebug tip: print() each step to find which line is nil. Read the line number in the error message!"}},
+{keys:["end","expected","syntax","error end","eof"],
+ a:{id:"Error 'expected end' / 'end expected' = ada blok yang belum ditutup. Setiap if, for, while, function HARUS ditutup 'end'. 📏\n\nTips: rapikan indentasi! Setiap buka blok, langsung tulis penutupnya dulu, baru isi tengahnya. Hitung: jumlah if/for/while/function = jumlah end (+1 untuk function di dalam connect).",
+    en:"The 'expected end' error = a block isn't closed. Every if, for, while, function MUST be closed with 'end'. 📏\n\nTip: keep indentation tidy! Every time you open a block, write its closing 'end' first, then fill in the middle. Count: number of if/for/while/function = number of ends (+1 for functions inside connects)."}},
+{keys:["virus","free model","backdoor","model jahat"],
+ a:{id:"⚠️ Waspada free model dari Toolbox! Banyak yang berisi script jahat (backdoor) yang bisa merusak gamemu.\n\nCara aman pakai free model:\n1. Setelah insert, buka semua objeknya di Explorer\n2. HAPUS semua Script/LocalScript mencurigakan di dalamnya (terutama yang isinya kode aneh/acak atau require(id))\n3. Lebih aman: pakai model dari creator terverifikasi (ada tanda centang)\n4. Paling aman: buat sendiri! 😄",
+    en:"⚠️ Beware of Toolbox free models! Many contain malicious scripts (backdoors) that can break your game.\n\nSafe way to use free models:\n1. After inserting, open all its objects in Explorer\n2. DELETE all suspicious Scripts/LocalScripts inside (especially ones with weird/random code or require(id))\n3. Safer: use models from verified creators (checkmark badge)\n4. Safest: build your own! 😄"}},
+{keys:["publish","terbit","upload","share","bagikan","public"],
+ a:{id:"Cara publish game Roblox: 🚀\n\n1. File > Publish to Roblox As > isi nama & deskripsi menarik\n2. Home > Game Settings (ikon gear) > Permissions > ubah ke Public\n3. Buat icon menarik (512x512) — ini sangat mempengaruhi klik!\n4. Bagikan link game ke teman, TikTok, Discord\n\nTips: judul pakai kata yang dicari orang (Obby, Tycoon, Simulator) + emoji menarik perhatian!",
+    en:"How to publish a Roblox game: 🚀\n\n1. File > Publish to Roblox As > add a catchy name & description\n2. Home > Game Settings (gear icon) > Permissions > set to Public\n3. Make an attractive icon (512x512) — it hugely affects clicks!\n4. Share your game link with friends, TikTok, Discord\n\nTip: use searchable words in the title (Obby, Tycoon, Simulator) + an eye-catching emoji!"}},
+{keys:["robux","uang","money","monetisasi","monetize","gamepass","game pass","developer product","devex","cuan"],
+ a:{id:"Cara dapat Robux dari game: 💰\n\n1. GAME PASS — beli sekali, benefit permanen (VIP, x2 coins). Buat di Creator Dashboard > Monetization\n2. DEVELOPER PRODUCT — bisa dibeli berulang (beli 100 koin, revive)\n3. PREMIUM PAYOUTS — dapat Robux dari waktu main pemain Premium\n4. PAID ACCESS — game berbayar\n\nRobux bisa jadi uang asli lewat DevEx (syarat: min 30.000 Robux earned, akun verified, 13+). Ingat: game seru dulu, uang kemudian! 🎮",
+    en:"Ways to earn Robux from your game: 💰\n\n1. GAME PASS — one-time buy, permanent benefit (VIP, x2 coins). Create in Creator Dashboard > Monetization\n2. DEVELOPER PRODUCT — repeatable purchases (buy 100 coins, revives)\n3. PREMIUM PAYOUTS — earn from Premium players' playtime\n4. PAID ACCESS — charge for game entry\n\nRobux converts to real money via DevEx (requirements: min 30,000 earned Robux, verified account, 13+). Remember: fun game first, money follows! 🎮"}},
+{keys:["player","ramai","populer","viral","pengunjung","visits","sepi"],
+ a:{id:"Cara membuat game ramai: 📈\n\n1. ICON & JUDUL menarik — 80% keputusan klik dari ini!\n2. Update rutin (pemain kembali kalau ada konten baru)\n3. Promosi: TikTok/YouTube Shorts gameplay itu gratis & powerful\n4. Buat loop yang bikin nagih: reward tiap beberapa menit, upgrade yang terasa\n5. Minta teman main dulu supaya tidak 0 players (game kosong dihindari orang)\n6. Perbaiki dari data: lihat berapa lama orang main, di mana mereka berhenti",
+    en:"How to get players: 📈\n\n1. ATTRACTIVE ICON & TITLE — 80% of the click decision comes from these!\n2. Update regularly (players return for new content)\n3. Promote: TikTok/YouTube Shorts gameplay is free & powerful\n4. Build an addictive loop: rewards every few minutes, upgrades that feel good\n5. Ask friends to play first so it isn't at 0 players (empty games get skipped)\n6. Improve from data: check session times, where players quit"}},
+{keys:["unity","c#"],
+ a:{id:"Unity = engine profesional untuk mobile/PC/konsol, bahasanya C#. 🟧\n\nMulai: download Unity Hub (gratis Personal) > install Editor LTS > ikuti roadmap 'Unity (C#)' di Learning Paths + tutorial 'Roll-a-Ball' di bagian Tutorials.\n\nButuh spek lebih tinggi dari Roblox Studio (RAM 8GB disarankan). Channel terbaik: Brackeys (YouTube).",
+    en:"Unity = a professional engine for mobile/PC/console, using C#. 🟧\n\nStart: download Unity Hub (free Personal) > install the LTS Editor > follow the 'Unity (C#)' roadmap in Learning Paths + the 'Roll-a-Ball' tutorial in Tutorials.\n\nNeeds higher specs than Roblox Studio (8GB RAM recommended). Best channel: Brackeys (YouTube)."}},
+{keys:["godot"],
+ a:{id:"Godot = engine gratis & open source yang sedang naik daun. Ringan (±100MB), tanpa akun, tanpa royalti! 🤖\n\nBahasanya GDScript — mirip Python, gampang banget. Ikuti roadmap 'Godot' di Learning Paths + tutorial '2D Platformer' di Tutorials.\n\nCocok untuk: game 2D, pixel art, dan indie. Download di godotengine.org",
+    en:"Godot = a free, open-source engine that's rising fast. Lightweight (~100MB), no account, no royalties! 🤖\n\nIts language is GDScript — Python-like and super easy. Follow the 'Godot' roadmap in Learning Paths + the '2D Platformer' tutorial.\n\nGreat for: 2D games, pixel art, indie titles. Download at godotengine.org"}},
+{keys:["unreal","blueprint","fortnite"],
+ a:{id:"Unreal Engine = engine AAA (Fortnite dibuat dengannya!) dengan grafis terbaik. 🏰\n\nKabar baiknya: bisa TANPA coding pakai Blueprints (visual scripting drag & drop node). Kabar buruknya: butuh PC kuat (RAM 16GB+, SSD, GPU bagus).\n\nIkuti roadmap 'Unreal Engine' + tutorial 'Level 3D Pertama' di website ini. Gratis sampai revenue $1 juta!",
+    en:"Unreal Engine = an AAA engine (Fortnite is built with it!) with top-tier graphics. 🏰\n\nGood news: works WITHOUT code via Blueprints (visual drag & drop nodes). Bad news: needs a strong PC (16GB+ RAM, SSD, good GPU).\n\nFollow the 'Unreal Engine' roadmap + 'First 3D Level' tutorial on this site. Free until $1M revenue!"}},
+{keys:["web","javascript","js","html","browser","clicker"],
+ a:{id:"Game web = HTML + CSS + JavaScript, jalan di browser, paling gampang dibagikan (kirim link!). 🌐\n\nCoba tutorial 'Clicker Game' di bagian Tutorials — 1 file HTML langsung jadi game. Publish gratis di itch.io, Netlify, atau GitHub Pages.\n\nKalau sudah bisa Lua, JavaScript terasa familiar (konsepnya sama, beda tulisan saja).",
+    en:"Web games = HTML + CSS + JavaScript, running in the browser, easiest to share (just send a link!). 🌐\n\nTry the 'Clicker Game' tutorial in Tutorials — one HTML file becomes a complete game. Publish free on itch.io, Netlify, or GitHub Pages.\n\nIf you already know Lua, JavaScript feels familiar (same concepts, different spelling)."}},
+{keys:["umur","age","tahun","tua","muda","kecil"],
+ a:{id:"Tidak ada batasan umur! 🎂 Banyak developer Roblox sukses mulai umur 10-13 tahun, ada juga yang baru mulai umur 30+.\n\nYang menentukan bukan umur, tapi: konsisten praktik, tidak takut error, dan menyelesaikan proyek kecil sampai tuntas. Game pertama jelek itu NORMAL — semua developer hebat mulai dari situ!",
+    en:"There's no age limit! 🎂 Many successful Roblox developers started at 10-13, others started at 30+.\n\nWhat matters isn't age, but: consistent practice, not fearing errors, and finishing small projects completely. A bad first game is NORMAL — every great developer started there!"}},
+{keys:["laptop","pc","spek","spec","komputer","ram","kentang"],
+ a:{id:"Spek minimal per engine: 💻\n\n🟦 Roblox Studio: RAM 4GB cukup (laptop kentang OK)\n🤖 Godot: paling ringan, hampir semua laptop bisa\n🟧 Unity: RAM 8GB disarankan\n🟥 Unreal: RAM 16GB+, SSD, GPU bagus\n🌐 Web: apa saja bisa, cukup browser + notepad!\n\nTidak punya PC kuat? Mulai dari Roblox/Godot/Web dulu, upgrade nanti.",
+    en:"Minimum specs per engine: 💻\n\n🟦 Roblox Studio: 4GB RAM works (potato laptop OK)\n🤖 Godot: lightest, runs on almost anything\n🟧 Unity: 8GB RAM recommended\n🟥 Unreal: 16GB+ RAM, SSD, good GPU\n🌐 Web: anything works, just a browser + notepad!\n\nNo strong PC? Start with Roblox/Godot/Web first, upgrade later."}},
+{keys:["hp","android","mobile","handphone","tablet"],
+ a:{id:"Bikin game (coding) tidak bisa di HP — butuh keyboard & mouse. 📱❌\n\nTAPI kamu bisa:\n✅ Main & test game-mu di HP (Roblox mobile app)\n✅ Riset ide game lewat HP\n✅ Belajar teori & baca tutorial ini di HP\n✅ Kalau mau bikin game UNTUK HP: pakai Unity/Godot (di PC), export ke Android",
+    en:"Making games (coding) can't be done on a phone — you need a keyboard & mouse. 📱❌\n\nBUT you can:\n✅ Play & test your games on mobile (Roblox mobile app)\n✅ Research game ideas on your phone\n✅ Study theory & read these tutorials on mobile\n✅ If you want to make games FOR phones: use Unity/Godot (on PC), export to Android"}},
+{keys:["matematika","math","hitung","kalkulus"],
+ a:{id:"Kabar baik: untuk mulai, matematika SD cukup! ➕\n\n🟦 Obby/tycoon/simulator: tambah, kurang, kali, bagi — itu saja\n🟧 Game 3D advanced: vektor & trigonometri berguna, tapi bisa dipelajari sambil jalan\n\nBanyak developer 'benci matematika' yang jadi suka karena di game matematika terlihat HASILNYA (lompatan, kecepatan, physics). Belajar sambil praktik itu kuncinya!",
+    en:"Good news: elementary math is enough to start! ➕\n\n🟦 Obbies/tycoons/simulators: add, subtract, multiply, divide — that's it\n🟧 Advanced 3D games: vectors & trigonometry help, but you learn them as you go\n\nMany 'math-hating' developers end up liking math because in games you SEE the results (jumps, speed, physics). Learning by doing is the key!"}},
+{keys:["berapa lama","how long","waktu","lama belajar"],
+ a:{id:"Estimasi realistis (latihan 1 jam/hari): ⏰\n\n📅 Hari 1-2: obby sederhana jadi (ikuti tutorial di sini)\n📅 Minggu 1-2: paham Lua dasar + bisa modifikasi kode orang\n📅 Bulan 1-2: game kecil original pertamamu publish\n📅 Bulan 3-6: game dengan shop, save data, & monetisasi\n📅 Bulan 6-12: game yang berpotensi viral & menghasilkan\n\nKunci: konsisten > pintar. 30 menit tiap hari mengalahkan 5 jam sekali seminggu!",
+    en:"Realistic estimates (1 hour practice/day): ⏰\n\n📅 Day 1-2: simple obby done (follow tutorials here)\n📅 Week 1-2: understand Lua basics + modify others' code\n📅 Month 1-2: your first original small game published\n📅 Month 3-6: a game with shop, data saving & monetization\n📅 Month 6-12: a game with viral & earning potential\n\nKey: consistency > talent. 30 minutes daily beats 5 hours once a week!"}},
+{keys:["inggris","english","bahasa"],
+ a:{id:"Tidak wajib lancar Inggris untuk mulai — website ini bilingual! 🇮🇩🇬🇧\n\nTapi Inggris dasar sangat membantu karena: dokumentasi resmi, pesan error, dan tutorial terbaik kebanyakan Inggris. Kabar baiknya: belajar game dev otomatis melatih Inggrismu (istilahnya berulang: script, player, value...). Dua skill sekali jalan! 😄\n\nKlik tombol 🌐 di pojok kanan atas untuk ganti bahasa website.",
+    en:"You don't need fluent English to start — this site is bilingual! 🇮🇩🇬🇧\n\nBut basic English helps a lot: official docs, error messages, and the best tutorials are mostly in English. Good news: learning game dev automatically trains your English (terms repeat: script, player, value...). Two skills at once! 😄\n\nClick the 🌐 button in the top-right to switch site language."}},
+{keys:["ide","idea","ide game","game apa","bikin apa","mau bikin"],
+ a:{id:"Cari ide game? Ini formula yang terbukti: 💡\n\n1. MULAI DARI YANG ADA: ambil genre populer (obby, tycoon, simulator) + tambah twist unikmu. Contoh: 'Obby tapi gravitasinya aneh'\n2. LIHAT TREN: cek halaman Charts Roblox, apa yang ramai minggu ini?\n3. IDE PRIBADI: hal yang kamu suka (mancing? masak? horor?) + mekanik sederhana\n4. 5 IDE CEPAT: 🏃 Obby bertema sekolah • 🍕 Tycoon restoran • 🐾 Simulator peliharaan • 🏰 Tower defense mini • 👻 Horror 1-map\n\nIngat: game sederhana yang SELESAI > game keren yang tidak pernah jadi!",
+    en:"Looking for game ideas? Here's a proven formula: 💡\n\n1. START FROM WHAT EXISTS: take a popular genre (obby, tycoon, simulator) + add your unique twist. Example: 'Obby but gravity is weird'\n2. WATCH TRENDS: check the Roblox Charts page, what's hot this week?\n3. PERSONAL IDEAS: things you love (fishing? cooking? horror?) + simple mechanics\n4. 5 QUICK IDEAS: 🏃 School-themed obby • 🍕 Restaurant tycoon • 🐾 Pet simulator • 🏰 Mini tower defense • 👻 1-map horror\n\nRemember: a simple game that's FINISHED > an awesome game that never ships!"}},
+{keys:["obby","tycoon","simulator","genre"],
+ a:{id:"3 genre paling ramah pemula di Roblox: 🎮\n\n🧱 OBBY (obstacle course) — paling gampang: part + lava + checkpoint. Tutorial lengkapnya ada di sini!\n💰 TYCOON — beli tombol untuk bangun bisnis. Butuh: leaderstats + tombol beli + save data\n🐾 SIMULATOR — klik/kumpul untuk dapat koin, beli upgrade & pet. Genre paling viral tapi lebih kompleks\n\nSaran: kuasai obby dulu (1-2 hari), baru naik ke tycoon (2-4 minggu), lalu simulator.",
+    en:"The 3 most beginner-friendly Roblox genres: 🎮\n\n🧱 OBBY (obstacle course) — easiest: parts + lava + checkpoints. Full tutorial on this site!\n💰 TYCOON — buy buttons to build a business. Needs: leaderstats + buy buttons + data saving\n🐾 SIMULATOR — click/collect for coins, buy upgrades & pets. The most viral genre but more complex\n\nAdvice: master obbies first (1-2 days), then tycoons (2-4 weeks), then simulators."}},
+{keys:["lag","lemot","laggy","fps","performa","optimize","optimasi","berat"],
+ a:{id:"Game lag? Ini penyebab & solusinya: ⚡\n\n1. TERLALU BANYAK PART — gabungkan (union) atau kurangi. Ribuan part lepas = berat\n2. WHILE LOOP TANPA WAIT — selalu task.wait()!\n3. FREE MODEL BER-VIRUS — cek script mencurigakan\n4. TEXTURE/MESH TERLALU BESAR — kompres ukurannya\n5. SCRIPT SPAM — gunakan debounce di event Touched\n\nCek performa: View > Stats saat Play Test, lihat bar 'Heartbeat'.",
+    en:"Game lagging? Causes & fixes: ⚡\n\n1. TOO MANY PARTS — union them or reduce. Thousands of loose parts = heavy\n2. WHILE LOOP WITHOUT WAIT — always task.wait()!\n3. INFECTED FREE MODELS — check for suspicious scripts\n4. OVERSIZED TEXTURES/MESHES — compress them\n5. SCRIPT SPAM — use debounces on Touched events\n\nCheck performance: View > Stats during Play Test, watch the 'Heartbeat' bar."}},
+{keys:["exploit","cheat","hack","cheater"],
+ a:{id:"Melindungi game dari cheater: 🛡️\n\n1. ATURAN EMAS: jangan pernah percaya client! Koin, damage, pembelian — semua dicek & diubah di SERVER\n2. Validasi RemoteEvent: cek jarak pemain, cek koin cukup, batasi seberapa sering fire\n3. Jangan simpan data penting di client (LocalScript bisa dibaca & diubah cheater)\n4. Anti speed/teleport: cek kecepatan pemain di server, kick kalau tidak masuk akal\n\nTidak ada game yang 100% anti-cheat, tapi validasi server menutup 95% celah!",
+    en:"Protecting your game from cheaters: 🛡️\n\n1. GOLDEN RULE: never trust the client! Coins, damage, purchases — all checked & changed on the SERVER\n2. Validate RemoteEvents: check player distance, sufficient coins, limit fire rate\n3. Don't store important data on the client (LocalScripts can be read & edited by cheaters)\n4. Anti speed/teleport: check player speed on the server, kick if unrealistic\n\nNo game is 100% cheat-proof, but server validation closes 95% of holes!"}},
+{keys:["tim","team","teman","bareng","kolaborasi","collab","bersama"],
+ a:{id:"Bikin game bareng teman? Pakai Team Create! 👥\n\n1. Home > View > Team Create > Turn On\n2. Publish game dulu, lalu undang teman via Game Settings > Permissions > Collaborators\n3. Kalian bisa edit game yang sama secara real-time, kayak Google Docs!\n\nPembagian peran ideal tim kecil: Builder (bangun map), Scripter (coding), UI/Art (tampilan). Satu orang boleh rangkap 😄",
+    en:"Making games with friends? Use Team Create! 👥\n\n1. Home > View > Team Create > Turn On\n2. Publish the game first, then invite friends via Game Settings > Permissions > Collaborators\n3. You can edit the same game in real-time, like Google Docs!\n\nIdeal roles for a small team: Builder (maps), Scripter (code), UI/Art (visuals). One person can hold multiple roles 😄"}},
+{keys:["suara","sound","musik","music","audio"],
+ a:{id:"Menambahkan suara & musik: 🔊\n\n1. Toolbox > kategori Audio > cari sound (semua gratis di Toolbox sekarang)\n2. Insert Sound ke Workspace (musik latar) atau ke dalam part (suara lokasi)\n3. sound:Play() dari script, atau centang 'Playing' di Properties\n\nTips: musik latar volume 0.3-0.5, efek suara 0.5-1. Sound yang tepat membuat game terasa 2x lebih bagus!",
+    en:"Adding sound & music: 🔊\n\n1. Toolbox > Audio category > search for sounds (all Toolbox audio is free now)\n2. Insert a Sound into Workspace (background music) or into a part (positional sound)\n3. sound:Play() from a script, or tick 'Playing' in Properties\n\nTips: background music at 0.3-0.5 volume, sound effects at 0.5-1. The right audio makes a game feel 2x better!"}},
+{keys:["animasi","animation","animate","gerak"],
+ a:{id:"Animasi di Roblox: 🏃\n\n1. Plugins > Animation Editor (bawaan Studio)\n2. Pilih rig (R15), gerakkan sendi-sendi, simpan sebagai animasi\n3. Dapatkan AnimationId setelah publish\n4. Mainkan dari script:\n\nlocal anim = Instance.new('Animation')\nanim.AnimationId = 'rbxassetid://ID_KAMU'\nlocal track = humanoid.Animator:LoadAnimation(anim)\ntrack:Play()\n\nUntuk pemula, coba dulu animasi sederhana: wave, dance, atau idle!",
+    en:"Animation in Roblox: 🏃\n\n1. Plugins > Animation Editor (built into Studio)\n2. Pick a rig (R15), move the joints, save as an animation\n3. Get the AnimationId after publishing\n4. Play it from a script:\n\nlocal anim = Instance.new('Animation')\nanim.AnimationId = 'rbxassetid://YOUR_ID'\nlocal track = humanoid.Animator:LoadAnimation(anim)\ntrack:Play()\n\nFor beginners, start with simple animations: wave, dance, or idle!"}},
+{keys:["siapa kamu","who are you","kamu siapa","yn","ai apa","robot"],
+ a:{id:"Aku YN AI Helper 🤖 — asisten virtual di website New Developer YN. Tugasku: menjawab pertanyaanmu tentang game development (Roblox, Lua, Unity, Godot, Unreal, web) dalam bahasa Indonesia & Inggris, 24 jam nonstop!\n\nAku menjawab berdasarkan knowledge base yang disusun tim New Developer YN. Kalau ada yang tidak kumengerti, coba kata kunci lain atau cek bagian Tutorials & FAQ ya!",
+    en:"I'm the YN AI Helper 🤖 — the virtual assistant of the New Developer YN website. My job: answering your game development questions (Roblox, Lua, Unity, Godot, Unreal, web) in Indonesian & English, 24/7!\n\nI answer from a knowledge base curated by the New Developer YN team. If I don't understand something, try different keywords or check the Tutorials & FAQ sections!"}},
+{keys:["terima kasih","makasih","thanks","thank you","thx","tq","makasih ya"],
+ a:{id:"Sama-sama! 🙌 Senang bisa membantu. Ingat: setiap developer hebat pernah jadi pemula yang bingung. Terus praktik, jangan menyerah di error pertama. Sampai jumpa di leaderboard! 🚀",
+    en:"You're welcome! 🙌 Happy to help. Remember: every great developer was once a confused beginner. Keep practicing, don't give up at the first error. See you on the leaderboard! 🚀"}},
+{keys:["youtube","channel","video","nonton","belajar dari"],
+ a:{id:"Channel YouTube terbaik untuk game dev: 📺\n\n🟦 Roblox: TheDevKing, GnomeCode, AlvinBlox, RoBuilder\n🟧 Unity: Brackeys (legendaris!), Code Monkey\n🤖 Godot: HeartBeast, GDQuest\n🟥 Unreal: Unreal Sensei, Mathew Wadstein\n🇮🇩 Indonesia: cari 'tutorial roblox studio pemula' — banyak creator lokal!\n\nTips: tonton 1 video → langsung praktik. Jangan nonton 10 video tanpa praktik (tutorial hell)!",
+    en:"Best YouTube channels for game dev: 📺\n\n🟦 Roblox: TheDevKing, GnomeCode, AlvinBlox, RoBuilder\n🟧 Unity: Brackeys (legendary!), Code Monkey\n🤖 Godot: HeartBeast, GDQuest\n🟥 Unreal: Unreal Sensei, Mathew Wadstein\n\nTip: watch 1 video → practice immediately. Don't watch 10 videos without practicing (tutorial hell)!"}},
+{keys:["spawn","respawn","checkpoint","stage"],
+ a:{id:"Sistem spawn & checkpoint: 🚩\n\n1. SpawnLocation = titik pemain muncul (Insert > SpawnLocation)\n2. Sistem stage: simpan nomor stage di leaderstats, teleport pemain ke checkpoint sesuai stage saat respawn (CharacterAdded)\n3. Naik stage: checkpoint mendeteksi Touched, naikkan stage kalau urutannya benar (anti loncat curang)\n\nTutorial lengkap 'Sistem Stage & Checkpoint Obby' ada di bagian Tutorials dengan kode siap copy!",
+    en:"Spawn & checkpoint systems: 🚩\n\n1. SpawnLocation = where players appear (Insert > SpawnLocation)\n2. Stage system: store the stage number in leaderstats, teleport players to their checkpoint on respawn (CharacterAdded)\n3. Stage up: checkpoints detect Touched, advance the stage if it's the next in order (anti-skip)\n\nThe full 'Obby Stage & Checkpoint System' tutorial is in the Tutorials section with copy-ready code!"}},
+{keys:["warna","color","brickcolor","material"],
+ a:{id:"Mengatur warna & material part: 🎨\n\nCara cepat: pilih part > Properties > BrickColor / Color / Material.\n\nDari script:\npart.BrickColor = BrickColor.new('Bright red')\npart.Color = Color3.fromRGB(255, 100, 50)\npart.Material = Enum.Material.Neon  -- menyala!\npart.Transparency = 0.5  -- setengah transparan\n\nMaterial favorit untuk obby: Neon (lava/finish), Grass (lantai), Glass (jebakan)!",
+    en:"Setting part colors & materials: 🎨\n\nQuick way: select a part > Properties > BrickColor / Color / Material.\n\nFrom a script:\npart.BrickColor = BrickColor.new('Bright red')\npart.Color = Color3.fromRGB(255, 100, 50)\npart.Material = Enum.Material.Neon  -- glows!\npart.Transparency = 0.5  -- half transparent\n\nFavorite obby materials: Neon (lava/finish), Grass (floors), Glass (traps)!"}},
+{keys:["lighting","cahaya","gelap","terang","atmosphere","grafis"],
+ a:{id:"Mempercantik lighting game: ✨\n\n1. Explorer > Lighting > tambahkan: Atmosphere, Bloom, ColorCorrection, SunRays (klik + di Lighting)\n2. Atur Lighting.ClockTime untuk jam siang/malam (0-24)\n3. Lighting.Ambient & OutdoorAmbient untuk warna bayangan\n4. Technology: coba 'Future' untuk bayangan realistis (butuh PC kuat)\n\nLighting yang bagus = game biasa terasa premium. Coba Lighting.ClockTime = 0 + Atmosphere gelap untuk map horor! 👻",
+    en:"Making game lighting beautiful: ✨\n\n1. Explorer > Lighting > add: Atmosphere, Bloom, ColorCorrection, SunRays (click + on Lighting)\n2. Set Lighting.ClockTime for day/night time (0-24)\n3. Lighting.Ambient & OutdoorAmbient for shadow colors\n4. Technology: try 'Future' for realistic shadows (needs a strong PC)\n\nGood lighting = an ordinary game feels premium. Try ClockTime = 0 + dark Atmosphere for a horror map! 👻"}},
+{keys:["loop","while","for","perulangan","repeat"],
+ a:{id:"Perulangan (loop) di Lua: 🔁\n\nfor i = 1, 10 do print(i) end  -- hitung 1-10\n\nwhile kondisi do ... end  -- selama benar\n\nrepeat ... until kondisi  -- jalan dulu, cek belakangan\n\n⚠️ Di Roblox, while/repeat TANPA task.wait() = game freeze! Selalu kasih jeda:\n\nwhile true do\n    task.wait(1)  -- jeda 1 detik\n    print('tik')\nend",
+    en:"Loops in Lua: 🔁\n\nfor i = 1, 10 do print(i) end  -- counts 1-10\n\nwhile condition do ... end  -- while true\n\nrepeat ... until condition  -- runs first, checks after\n\n⚠️ In Roblox, while/repeat WITHOUT task.wait() = game freeze! Always add a pause:\n\nwhile true do\n    task.wait(1)  -- 1 second pause\n    print('tick')\nend"}},
+{keys:["function","fungsi","parameter","return"],
+ a:{id:"Function = blok kode yang bisa dipanggil kapan saja: ⚙️\n\nlocal function hitungDiskon(harga, persen)\n    local potongan = harga * persen / 100\n    return harga - potongan  -- kembalikan hasil\nend\n\nlocal hargaAkhir = hitungDiskon(100, 20)\nprint(hargaAkhir)  -- 80\n\nKonsep penting:\n• parameter = input (harga, persen)\n• return = output yang dikembalikan\n• local function = hanya bisa dipakai di file itu (praktik terbaik!)",
+    en:"A function = a code block you can call anytime: ⚙️\n\nlocal function calcDiscount(price, percent)\n    local cut = price * percent / 100\n    return price - cut  -- return the result\nend\n\nlocal finalPrice = calcDiscount(100, 20)\nprint(finalPrice)  -- 80\n\nKey concepts:\n• parameters = inputs (price, percent)\n• return = the output given back\n• local function = only usable in that file (best practice!)"}},
+{keys:["table","array","dictionary","tabel"],
+ a:{id:"Table = struktur data serbaguna Lua (satu-satunya, tapi powerful!): 📊\n\nArray (daftar): local items = {'Pedang', 'Perisai', 'Ramuan'}\n• items[1] = 'Pedang' (Lua mulai dari 1, bukan 0!)\n• #items = 3 (panjang)\n• table.insert(items, 'Busur') — tambah\n• for i, v in ipairs(items) — loop array\n\nDictionary (kunci:nilai): local player = {nama='YN', level=5}\n• player.level → 5\n• for k, v in pairs(player) — loop dictionary",
+    en:"Tables = Lua's versatile (and only) data structure: 📊\n\nArray (list): local items = {'Sword', 'Shield', 'Potion'}\n• items[1] = 'Sword' (Lua starts at 1, not 0!)\n• #items = 3 (length)\n• table.insert(items, 'Bow') — add\n• for i, v in ipairs(items) — loop arrays\n\nDictionary (key:value): local player = {name='YN', level=5}\n• player.level → 5\n• for k, v in pairs(player) — loop dictionaries"}},
+{keys:["instance","instance.new","buat part","spawn part","clone"],
+ a:{id:"Membuat objek dari script: 🧊\n\nlocal part = Instance.new('Part')\npart.Size = Vector3.new(4,1,4)\npart.Position = Vector3.new(0,10,0)\npart.Anchored = true\npart.Parent = workspace  -- SELALU set terakhir (lebih cepat)\n\nUntuk menduplikat objek yang sudah ada:\nlocal copy = template:Clone()\ncopy.Parent = workspace\n\nTips: simpan template di ServerStorage/ReplicatedStorage, lalu Clone() saat dibutuhkan — lebih rapi daripada Instance.new berkali-kali!",
+    en:"Creating objects from a script: 🧊\n\nlocal part = Instance.new('Part')\npart.Size = Vector3.new(4,1,4)\npart.Position = Vector3.new(0,10,0)\npart.Anchored = true\npart.Parent = workspace  -- ALWAYS set last (faster)\n\nTo duplicate an existing object:\nlocal copy = template:Clone()\ncopy.Parent = workspace\n\nTip: keep templates in ServerStorage/ReplicatedStorage, then Clone() when needed — cleaner than repeated Instance.new calls!"}},
+{keys:["tween","gerak halus","smooth","animasi part"],
+ a:{id:"TweenService = menggerakkan objek dengan halus: 🎢\n\nlocal TweenService = game:GetService('TweenService')\nlocal info = TweenInfo.new(2)  -- durasi 2 detik\nlocal goal = {Position = Vector3.new(0, 50, 0)}\nlocal tween = TweenService:Create(part, info, goal)\ntween:Play()\n\nCocok untuk: pintu otomatis, lift, platform bergerak, UI yang meluncur masuk. Jauh lebih halus daripada mengubah Position manual dalam loop!",
+    en:"TweenService = moving objects smoothly: 🎢\n\nlocal TweenService = game:GetService('TweenService')\nlocal info = TweenInfo.new(2)  -- 2 second duration\nlocal goal = {Position = Vector3.new(0, 50, 0)}\nlocal tween = TweenService:Create(part, info, goal)\ntween:Play()\n\nGreat for: automatic doors, elevators, moving platforms, sliding UI. Much smoother than changing Position manually in a loop!"}},
+{keys:["error","bug","debug","masalah","kenapa"],
+ a:{id:"Strategi membasmi error seperti pro: 🐛🔫\n\n1. BACA pesan error di Output: ada nama script + nomor baris + masalahnya\n2. print() di mana-mana — lacak sampai baris mana kode masih jalan\n3. Error umum:\n   • 'attempt to index nil' → objek tidak ada (cek ejaan!)\n   • 'expected end' → kurang penutup blok\n   • 'X is not a valid member' → nama salah/tidak ada\n4. Tidak ketemu? Tanya aku dengan kata kunci errornya, atau copy error ke DevForum/Google\n\nDeveloper pro bukan yang tidak pernah error — tapi yang cepat menemukan errornya!",
+    en:"Debug errors like a pro: 🐛🔫\n\n1. READ the error in Output: it shows the script name + line number + the problem\n2. print() everywhere — trace which line the code reaches\n3. Common errors:\n   • 'attempt to index nil' → object doesn't exist (check spelling!)\n   • 'expected end' → missing block closer\n   • 'X is not a valid member' → wrong/missing name\n4. Still stuck? Ask me with the error keywords, or paste it into DevForum/Google\n\nPro developers aren't error-free — they just find errors faster!"}},
+];
+/* ================= APP LOGIC ================= */
+let LANG = localStorage.getItem("ndy_lang") || "id";
+let curPath = "roblox";
+let quizState = {i:0, score:0, answered:false};
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const getProg = () => { try{return JSON.parse(localStorage.getItem("ndy_prog")||"{}")}catch(e){return{}} };
+const saveProg = p => localStorage.setItem("ndy_prog", JSON.stringify(p));
+
+function codeHTML(code){
+ return `<div class="codebox"><button class="copy">${T[LANG].copy}</button><pre><code>${esc(code)}</code></pre></div>`;
+}
+
+function applyStatic(){
+ document.documentElement.lang = LANG;
+ $$("[data-t]").forEach(el=>{const k=el.getAttribute("data-t"); if(T[LANG][k]) el.textContent=T[LANG][k];});
+ $$("[data-t-ph]").forEach(el=>{const k=el.getAttribute("data-t-ph"); el.placeholder=T[LANG][k]||"";});
+ $("#langLbl").textContent = LANG==="id" ? "EN" : "ID";
+}
+
+function renderStats(){
+ const steps = PATHS.reduce((a,p)=>a+p.steps.length,0);
+ const data = [
+  [PATHS.length, T[LANG].nav_paths],
+  [steps+"+", LANG==="id"?"Langkah Terpandu":"Guided Steps"],
+  [TUTORIALS.length, LANG==="id"?"Tutorial Lengkap":"Full Tutorials"],
+  ["24/7","AI Helper 🤖"]
+ ];
+ $("#statsRow").innerHTML = data.map(d=>`<div class="stat"><b>${d[0]}</b><span>${d[1]}</span></div>`).join("");
+}
+
+function renderTabs(){
+ $("#pathTabs").innerHTML = PATHS.map(p=>
+  `<button class="tab ${p.id===curPath?"active":""}" data-path="${p.id}">${p.icon} ${p.name}</button>`).join("");
+ $$("#pathTabs .tab").forEach(b=>b.onclick=()=>{curPath=b.dataset.path; renderTabs(); renderTimeline();});
+}
+
+function renderTimeline(){
+ const p = PATHS.find(x=>x.id===curPath);
+ const prog = getProg(); const arr = prog[curPath]||[];
+ $("#timeline").innerHTML = p.steps.map((s,i)=>`
+  <div class="step ${arr[i]?"done":""}" data-i="${i}">
+   <div class="dot">${arr[i]?"✓":i+1}</div>
+   <h4><input type="checkbox" ${arr[i]?"checked":""} data-chk="${i}"> ${s.t[LANG]} <span class="tog">▾</span></h4>
+   <div class="body">${s.d[LANG]}</div>
+  </div>`).join("");
+ $$("#timeline .step").forEach(st=>{
+  st.addEventListener("click", e=>{
+   if(e.target.matches("input")) return;
+   st.classList.toggle("open");
+  });
+ });
+ $$("#timeline input[data-chk]").forEach(chk=>{
+  chk.addEventListener("change", ()=>{
+   const pr = getProg(); if(!pr[curPath]) pr[curPath]=[];
+   pr[curPath][+chk.dataset.chk] = chk.checked; saveProg(pr); renderTimeline();
+  });
+ });
+ const done = arr.filter(Boolean).length;
+ const pct = Math.round(done/p.steps.length*100);
+ $("#progFill").style.width = pct+"%";
+ $("#progTxt").textContent = pct+"%";
+}
+
+function renderLua(){
+ $("#luaGrid").innerHTML = LUA_LESSONS.map(l=>`
+  <div class="card"><h3>${l.t[LANG]}</h3><p>${l.d[LANG]}</p>${codeHTML(l.code)}</div>`).join("");
+}
+
+function renderTuts(filter){
+ const f = (filter||"").toLowerCase();
+ const list = TUTORIALS.filter(t=> !f || t.t[LANG].toLowerCase().includes(f) || t.d[LANG].toLowerCase().includes(f));
+ $("#tutGrid").innerHTML = list.map(t=>{
+  const pname = PATHS.find(p=>p.id===t.path).name;
+  return `<div class="card" data-tut="${t.id}" style="cursor:pointer">
+   <span class="tag ${t.lvl}">${t.lvl==="beg"?T[LANG].lvl_beg:T[LANG].lvl_int}</span>
+   <span class="tag path">${pname}</span>
+   <span class="tag time">⏱️ ${t.mins} ${T[LANG].min}</span>
+   <h3>${t.icon} ${t.t[LANG]}</h3><p>${t.d[LANG]}</p>
+   <p style="margin-top:10px"><b style="color:var(--acc2)">${T[LANG].open} →</b></p>
+  </div>`;
+ }).join("") || `<p style="color:var(--mut);text-align:center;grid-column:1/-1">😕 ${LANG==="id"?"Tidak ditemukan. Coba kata kunci lain.":"No results. Try another keyword."}</p>`;
+ $$("#tutGrid .card").forEach(c=>c.onclick=()=>openTutorial(c.dataset.tut));
+}
+
+function openTutorial(id){
+ const t = TUTORIALS.find(x=>x.id===id);
+ $("#modalBox").innerHTML = `
+  <button class="x" id="modalX">✕</button>
+  <span class="tag ${t.lvl}">${t.lvl==="beg"?T[LANG].lvl_beg:T[LANG].lvl_int}</span>
+  <span class="tag time">⏱️ ${t.mins} ${T[LANG].min}</span>
+  <h2 style="margin-top:8px">${t.icon} ${t.t[LANG]}</h2>
+  <p style="color:var(--mut)">${t.d[LANG]}</p>
+  ${t.steps.map((s,i)=>`<div class="tstep"><h4>${T[LANG].step} ${i+1}: ${s.h[LANG]}</h4><p>${s.p[LANG]}</p>${s.code?codeHTML(s.code):""}</div>`).join("")}
+  <p style="text-align:center;margin-top:14px;color:var(--mut)">🎉 ${LANG==="id"?"Selamat! Centang langkah terkait di roadmap ya.":"Congrats! Check off the related steps in the roadmap."}</p>`;
+ $("#modalOv").classList.add("show");
+ document.body.style.overflow="hidden";
+ $("#modalX").onclick = closeModal;
+}
+function closeModal(){ $("#modalOv").classList.remove("show"); document.body.style.overflow=""; }
+$("#modalOv").addEventListener("click", e=>{ if(e.target.id==="modalOv") closeModal(); });
+
+function renderQuiz(){
+ const box = $("#quizBox");
+ if(quizState.i >= QUIZ.length){
+  const pct = Math.round(quizState.score/QUIZ.length*100);
+  const msg = pct>=80 ? (LANG==="id"?"Luar biasa! Kamu siap jadi developer! 🚀":"Amazing! You're ready to be a developer! 🚀")
+   : pct>=50 ? (LANG==="id"?"Bagus! Review lagi materi yang salah ya. 💪":"Good! Review the ones you missed. 💪")
+   : (LANG==="id"?"Tidak apa-apa! Pelajari lagi bagian Dasar Lua, lalu coba lagi. 📚":"No worries! Review the Lua Basics section, then try again. 📚");
+  box.innerHTML = `<div style="text-align:center"><div style="font-size:3rem">${pct>=80?"🏆":pct>=50?"🎯":"📚"}</div>
+   <h3>${T[LANG].q_score}: ${quizState.score}/${QUIZ.length} (${pct}%)</h3>
+   <p style="color:var(--mut);margin:10px 0 18px">${msg}</p>
+   <button class="btn btn-main" id="qRestart">${T[LANG].q_restart}</button></div>`;
+  $("#qRestart").onclick = ()=>{quizState={i:0,score:0,answered:false}; renderQuiz();};
+  return;
+ }
+ const q = QUIZ[quizState.i];
+ box.innerHTML = `<div class="q-prog">${LANG==="id"?"Soal":"Question"} ${quizState.i+1}/${QUIZ.length} • ${T[LANG].q_score}: ${quizState.score}</div>
+  <h3 style="margin-bottom:14px">${q.q[LANG]}</h3>
+  ${q.o.map((o,idx)=>`<button class="q-opt" data-i="${idx}">${o[LANG]}</button>`).join("")}
+  <div class="q-why" id="qWhy">${q.why[LANG]}</div>
+  <button class="btn btn-main" id="qNext" style="display:none;margin-top:14px">${T[LANG].q_next}</button>`;
+ $$("#quizBox .q-opt").forEach(btn=>btn.onclick=()=>{
+  if(quizState.answered) return;
+  quizState.answered = true;
+  const pick = +btn.dataset.i;
+  if(pick===q.c){ btn.classList.add("correct"); quizState.score++; }
+  else { btn.classList.add("wrong"); $$("#quizBox .q-opt")[q.c].classList.add("correct"); }
+  $("#qWhy").classList.add("show");
+  $("#qNext").style.display="inline-block";
+ });
+ $("#qNext").onclick = ()=>{ quizState.i++; quizState.answered=false; renderQuiz(); };
+}
+
+function renderRes(){
+ $("#resGrid").innerHTML = RESOURCES.map(r=>`
+  <a class="card" href="${r.url}" target="_blank" rel="noopener" style="display:block;color:inherit">
+   <h3>${r.icon} ${r.t[LANG]}</h3><p>${r.d[LANG]}</p>
+   <p style="margin-top:8px;color:var(--acc2);font-weight:700;font-size:.85rem">${r.url.replace("https://","").split("/")[0]} ↗</p>
+  </a>`).join("");
+}
+
+function renderFaq(){
+ $("#faqList").innerHTML = FAQ.map((f,i)=>`
+  <div class="faq-item"><button class="faq-q" data-f="${i}">${f.q[LANG]}<span>▾</span></button>
+  <div class="faq-a">${f.a[LANG]}</div></div>`).join("");
+ $$(".faq-q").forEach(b=>b.onclick=()=>b.parentElement.classList.toggle("open"));
+}
+
+/* ---------- AI CHAT ---------- */
+const CHIPS = {
+ id:["Gimana cara mulai? 🚀","Fix: attempt to index nil 🐛","Cara save data? 💾","Cara dapat Robux? 💰","Kasih ide game dong 💡","Script vs LocalScript?"],
+ en:["How do I start? 🚀","Fix: attempt to index nil 🐛","How to save data? 💾","How to earn Robux? 💰","Give me game ideas 💡","Script vs LocalScript?"]
+};
+const GREET = {id:"Halo! 👋 Aku YN AI Helper. Tanyakan apa saja tentang game dev — cara mulai, error Lua, save data, Robux, pilih engine... Aku siap 24/7!",
+ en:"Hello! 👋 I'm the YN AI Helper. Ask me anything about game dev — how to start, Lua errors, saving data, Robux, choosing an engine... I'm here 24/7!"};
+const FALLBACK = {id:"Hmm, aku belum menemukan jawaban yang pas 😅 Coba pakai kata kunci lain, misalnya: mulai, lua, touched, error, save, robux, gui, obby, unity, godot, ide game, lag... atau cek bagian Tutorials & FAQ di website ini!",
+ en:"Hmm, I couldn't find a matching answer 😅 Try different keywords, like: start, lua, touched, error, save, robux, gui, obby, unity, godot, game ideas, lag... or check the Tutorials & FAQ sections on this site!"};
+let chatOpened = false;
+
+function addMsg(text, who){
+ const d = document.createElement("div");
+ d.className = "msg "+who; d.textContent = text;
+ $("#chatM").appendChild(d);
+ $("#chatM").scrollTop = $("#chatM").scrollHeight;
+}
+function renderChips(){
+ $("#chatChips").innerHTML = CHIPS[LANG].map(c=>`<button class="chip">${c}</button>`).join("");
+ $$("#chatChips .chip").forEach(c=>c.onclick=()=>{ $("#chatInput").value=c.textContent.replace(/ [\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu,"").trim(); sendChat(); });
+}
+function botAnswer(input){
+ const txt = " "+input.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu," ")+" ";
+ let best=null, bestScore=0;
+ for(const e of KB){
+  let s=0;
+  for(const k of e.keys){ if(txt.includes(k)) s += k.length; }
+  if(s>bestScore){ bestScore=s; best=e; }
+ }
+ return best ? best.a[LANG] : FALLBACK[LANG];
+}
+function sendChat(){
+ const inp = $("#chatInput"); const v = inp.value.trim();
+ if(!v) return;
+ addMsg(v,"user"); inp.value="";
+ const tp = document.createElement("div");
+ tp.className="typing"; tp.textContent = LANG==="id"?"YN AI sedang mengetik...":"YN AI is typing...";
+ $("#chatM").appendChild(tp); $("#chatM").scrollTop = $("#chatM").scrollHeight;
+ setTimeout(()=>{ tp.remove(); addMsg(botAnswer(v),"bot"); }, 600+Math.random()*600);
+}
+function openChat(){
+ $("#chatPanel").classList.add("show");
+ if(!chatOpened){ chatOpened=true; setTimeout(()=>addMsg(GREET[LANG],"bot"),300); renderChips(); }
+ $("#chatInput").focus();
+}
+$("#fabBtn").onclick = ()=> $("#chatPanel").classList.contains("show") ? $("#chatPanel").classList.remove("show") : openChat();
+$("#navAiBtn").onclick = openChat;
+$("#heroAiBtn").onclick = openChat;
+$("#chatSend").onclick = sendChat;
+$("#chatInput").addEventListener("keydown", e=>{ if(e.key==="Enter") sendChat(); });
+
+/* ---------- COPY (event delegation) ---------- */
+document.addEventListener("click", e=>{
+ const btn = e.target.closest(".copy"); if(!btn) return;
+ const code = btn.parentElement.querySelector("code").textContent;
+ const done = ()=>{ btn.textContent=T[LANG].copied; setTimeout(()=>btn.textContent=T[LANG].copy,1500); };
+ if(navigator.clipboard && navigator.clipboard.writeText){
+  navigator.clipboard.writeText(code).then(done).catch(()=>{fallbackCopy(code); done();});
+ } else { fallbackCopy(code); done(); }
+});
+function fallbackCopy(text){
+ const ta=document.createElement("textarea"); ta.value=text; document.body.appendChild(ta);
+ ta.select(); try{document.execCommand("copy")}catch(e){} ta.remove();
+}
+
+/* ---------- SEARCH ---------- */
+$("#searchBox").addEventListener("input", e=>renderTuts(e.target.value));
+
+/* ---------- LANGUAGE ---------- */
+$("#langBtn").onclick = ()=>{
+ LANG = LANG==="id" ? "en" : "id";
+ localStorage.setItem("ndy_lang", LANG);
+ renderAll();
+ if(chatOpened) renderChips();
+};
+
+function renderAll(){
+ applyStatic(); renderStats(); renderTabs(); renderTimeline();
+ renderLua(); renderTuts($("#searchBox").value); renderQuiz(); renderRes(); renderFaq();
+}
+renderAll();
+</script>
+</body>
+</html>
