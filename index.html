@@ -241,7 +241,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;text-align:center;color:v
  <div class="wrap">
   <b>🎮 New Developer YN</b> — <span data-t="footer_tag"></span><br>
   <span data-t="footer_note"></span><br>
-  <span style="display:inline-block;margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 18px">👀 <span data-t="visitors"></span>: <b id="visitCount" class="grad">...</b></span>
+  <img src="https://hits.sh/new-developer-yn.netlify.app.svg?label=%F0%9F%91%80%20Kunjungan&color=7c6cff&style=flat-square" alt="Total kunjungan" style="margin-top:14px;height:22px;border-radius:6px">
  </div>
 </footer>
 
@@ -1415,12 +1415,6 @@ function renderAll(){
  renderLua(); renderTuts($("#searchBox").value); renderIdeas(); renderQuiz(); renderRes(); renderFaq();
 }
 renderAll();
-
-/* ---------- VISITOR COUNTER (gratis, tanpa akun) ---------- */
-fetch("https://api.counterapi.dev/v1/new-developer-yn/visits/up")
- .then(r=>r.json())
- .then(d=>{ if(d && d.count!=null){ const el=$("#visitCount"); if(el) el.textContent=Number(d.count).toLocaleString(LANG==="id"?"id-ID":"en-US"); } })
- .catch(()=>{ const el=$("#visitCount"); if(el) el.textContent="-"; });
 </script>
 </body>
 </html>
