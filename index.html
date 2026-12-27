@@ -102,6 +102,9 @@ section{padding:64px 0}
 .tstep{margin:18px 0;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:12px}
 .tstep h4{margin-bottom:6px}
 .tstep p{color:var(--mut);font-size:.93rem}
+.timg{margin:10px 0}
+.timg svg{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line)}
+.step .body .timg{margin-top:10px}
 /* XP & PROFIL */
 .xpbar-wrap{max-width:660px;margin:0 auto 26px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
 .xp-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;margin-bottom:9px;font-size:.92rem;flex-wrap:wrap}
@@ -404,7 +407,7 @@ const PATHS = [
   desc:{id:"Buat obby, tycoon & simulator dengan Lua di Roblox Studio — jalur paling populer untuk pemula.", en:"Build obbies, tycoons & simulators with Lua in Roblox Studio — the most popular beginner path."},
   steps:[
    {t:{id:"Install Roblox Studio",en:"Install Roblox Studio"},d:{id:"Gratis! Buka roblox.com/create, download Roblox Studio, login dengan akun Roblox-mu, lalu buka template 'Baseplate'. Di sinilah semua game Roblox dimulai.",en:"It's free! Go to roblox.com/create, download Roblox Studio, log in with your Roblox account, then open the 'Baseplate' template. Every Roblox game starts here."}},
-   {t:{id:"Kenali Interface Studio",en:"Learn the Studio Interface"},d:{id:"Pelajari 4 panel penting: Explorer (struktur game), Properties (pengaturan objek), Toolbox (asset), dan Output (hasil print & error). Coba juga tombol Play (F5) untuk test game.",en:"Learn the 4 key panels: Explorer (game structure), Properties (object settings), Toolbox (assets), and Output (print & error logs). Try the Play button (F5) to test your game."}},
+   {t:{id:"Kenali Interface Studio",en:"Learn the Studio Interface"},d:{id:"Pelajari 4 panel penting: Explorer (struktur game), Properties (pengaturan objek), Toolbox (asset), dan Output (hasil print & error). Coba juga tombol Play (F5) untuk test game.",en:"Learn the 4 key panels: Explorer (game structure), Properties (object settings), Toolbox (assets), and Output (print & error logs). Try the Play button (F5) to test your game."},img:"studio"},
    {t:{id:"Dasar Lua",en:"Lua Basics"},d:{id:"Pelajari variabel, tipe data, if/else, loop, dan function (lihat bagian 'Dasar Lua' di website ini). Latihan cepat lewat View > Command Bar.",en:"Learn variables, data types, if/else, loops, and functions (see the 'Lua Basics' section on this site). Practice quickly via View > Command Bar."}},
    {t:{id:"Script Pertamamu",en:"Your First Script"},d:{id:"Klik kanan ServerScriptService > Insert Object > Script. Ketik print('Halo dunia!') lalu tekan Play dan lihat panel Output. Selamat, kamu resmi jadi scripter!",en:"Right-click ServerScriptService > Insert Object > Script. Type print('Hello world!') then press Play and watch the Output panel. Congrats, you are officially a scripter!"}},
    {t:{id:"Parts & Properties",en:"Parts & Properties"},d:{id:"Insert Part lewat tombol +. Ubah Color, Material, Size di Properties. PENTING: centang 'Anchored' supaya part tidak jatuh. Part adalah blok bangunan semua game Roblox.",en:"Insert a Part with the + button. Change Color, Material, Size in Properties. IMPORTANT: tick 'Anchored' so the part does not fall. Parts are the building blocks of every Roblox game."}},
@@ -416,7 +419,7 @@ const PATHS = [
    {t:{id:"RemoteEvents (Client ↔ Server)",en:"RemoteEvents (Client ↔ Server)"},d:{id:"Client (LocalScript) dan server (Script) berbeda dunia! RemoteEvent di ReplicatedStorage jadi jembatan: FireServer() dari client, OnServerEvent di server. Wajib untuk shop, tombol beli, dll.",en:"Client (LocalScript) and server (Script) are separate worlds! A RemoteEvent in ReplicatedStorage bridges them: FireServer() from client, OnServerEvent on server. Required for shops, buy buttons, etc."}},
    {t:{id:"DataStore (Simpan Data)",en:"DataStore (Saving Data)"},d:{id:"Simpan koin pemain supaya tidak hilang saat keluar. Pakai DataStoreService:GetDataStore, SetAsync saat PlayerRemoving, GetAsync saat PlayerAdded. Selalu bungkus dengan pcall! Lihat tutorial Save Data.",en:"Save player coins so they persist across sessions. Use DataStoreService:GetDataStore, SetAsync on PlayerRemoving, GetAsync on PlayerAdded. Always wrap in pcall! See the Save Data tutorial."}},
    {t:{id:"Polish: Sound, Efek & Lighting",en:"Polish: Sound, FX & Lighting"},d:{id:"Tambahkan Sound di Workspace, ParticleEmitter di part, dan atur Lighting (Atmosphere, Bloom, ColorCorrection). Game yang feel-nya bagus = pemain betah.",en:"Add Sound in Workspace, ParticleEmitter in parts, and tune Lighting (Atmosphere, Bloom, ColorCorrection). A game that feels good = players stay longer."}},
-   {t:{id:"Publish & Bagikan",en:"Publish & Share"},d:{id:"File > Publish to Roblox As... > isi nama, deskripsi, icon menarik. Set ke Public di Game Settings. Bagikan link ke temanmu!",en:"File > Publish to Roblox As... > add a name, description, catchy icon. Set it to Public in Game Settings. Share the link with your friends!"}},
+   {t:{id:"Publish & Bagikan",en:"Publish & Share"},d:{id:"File > Publish to Roblox As... > isi nama, deskripsi, icon menarik. Set ke Public di Game Settings. Bagikan link ke temanmu!",en:"File > Publish to Roblox As... > add a name, description, catchy icon. Set it to Public in Game Settings. Share the link with your friends!"},img:"publish"},
    {t:{id:"Monetisasi (Robux 💰)",en:"Monetization (Robux 💰)"},d:{id:"Buat Game Pass (sekali beli) dan Developer Product (bisa beli berulang) lewat Creator Dashboard. Ada juga Premium Payouts dari waktu main pemain Premium.",en:"Create Game Passes (one-time purchase) and Developer Products (repeatable) via the Creator Dashboard. You also earn Premium Payouts from Premium players' playtime."}},
    {t:{id:"Kembangkan & Update Rutin",en:"Grow & Update Regularly"},d:{id:"Game sukses = update konsisten. Dengarkan feedback pemain, tambah konten mingguan, promosikan di TikTok/YouTube/Discord. Belajar dari game populer tapi buat versi unikmu!",en:"Successful games = consistent updates. Listen to player feedback, add weekly content, promote on TikTok/YouTube/Discord. Learn from popular games but make your own unique version!"}}
   ]},
@@ -553,9 +556,9 @@ const TUTORIALS = [
  t:{id:"Build Your First Obby (Rintangan Lava)",en:"Build Your First Obby (Lava Obstacle Course)"},
  d:{id:"Game obby lengkap: platform, lava mematikan, spawn point, sampai publish. Proyek pertama paling pas untuk pemula!",en:"A complete obby game: platforms, deadly lava, spawn points, all the way to publishing. The perfect first project!"},
  steps:[
-  {h:{id:"Buat project baru",en:"Create a new project"},p:{id:"Buka Roblox Studio > pilih template 'Baseplate'. Simpan dulu: File > Publish to Roblox As > beri nama 'Obby Pertamaku'.",en:"Open Roblox Studio > choose the 'Baseplate' template. Save first: File > Publish to Roblox As > name it 'My First Obby'."}},
-  {h:{id:"Susun platform",en:"Build the platforms"},p:{id:"Klik + di Explorer > Workspace > Part. Duplikat dengan Ctrl+D dan susun jadi jalur rintangan makin tinggi. WAJIB: pilih semua part, centang 'Anchored' di Properties supaya tidak jatuh!",en:"Click + in Explorer > Workspace > Part. Duplicate with Ctrl+D and arrange an obstacle path that gets higher. MUST: select all parts, tick 'Anchored' in Properties so they don't fall!"}},
-  {h:{id:"Buat lava mematikan",en:"Create deadly lava"},p:{id:"Insert Part baru, warna merah/oranye, Material = Neon atau CrackedLava, Anchored. Lalu klik kanan part itu > Insert Object > Script, dan isi kode ini:",en:"Insert a new Part, color it red/orange, Material = Neon or CrackedLava, Anchored. Then right-click that part > Insert Object > Script, and fill in this code:"},
+  {h:{id:"Buat project baru",en:"Create a new project"},p:{id:"Buka Roblox Studio > pilih template 'Baseplate'. Kenali dulu layar Studio lewat peta di bawah, lalu simpan: File > Publish to Roblox As > beri nama 'Obby Pertamaku'.",en:"Open Roblox Studio > choose the 'Baseplate' template. Get familiar with the Studio screen via the map below, then save: File > Publish to Roblox As > name it 'My First Obby'."},img:"studio"},
+  {h:{id:"Susun platform",en:"Build the platforms"},p:{id:"Klik + di Explorer > Workspace > Part. Duplikat dengan Ctrl+D dan susun jadi jalur rintangan makin tinggi. WAJIB: pilih semua part, centang 'Anchored' di Properties supaya tidak jatuh!",en:"Click + in Explorer > Workspace > Part. Duplicate with Ctrl+D and arrange an obstacle path that gets higher. MUST: select all parts, tick 'Anchored' in Properties so they don't fall!"},img:"insertPart"},
+  {h:{id:"Buat lava mematikan",en:"Create deadly lava"},p:{id:"Insert Part baru, warna merah/oranye, Material = Neon atau CrackedLava, Anchored. Lalu klik kanan part itu > Insert Object > Script, dan isi kode ini:",en:"Insert a new Part, color it red/orange, Material = Neon or CrackedLava, Anchored. Then right-click that part > Insert Object > Script, and fill in this code:"},img:"anchored",
    code:`local lava = script.Parent
 
 local function onTouched(hit)
@@ -1053,8 +1056,8 @@ end)`},
  t:{id:"Horror 1-Map: Rumah Berhantu",en:"1-Map Horror: The Haunted House"},
  d:{id:"Game horor mini yang menegangkan: rumah gelap, cari kunci, dan jumpscare! Genre favorit yang gampang viral.",en:"A tense mini horror game: dark house, key hunting, and jumpscares! A favorite genre that goes viral easily."},
  steps:[
-  {h:{id:"Ciptakan suasana gelap",en:"Create the dark mood"},p:{id:"Ini 90% dari game horor! Di Lighting: atur Ambient = hitam, Brightness = 0, tambah Atmosphere (Density 0.4). Bangun rumah kecil dari part-part gelap. Tambahkan Sound ambience loop (cari 'creepy ambience' di Toolbox, centang Looped & Playing).",en:"This is 90% of a horror game! In Lighting: set Ambient = black, Brightness = 0, add Atmosphere (Density 0.4). Build a small house from dark parts. Add looping ambience Sound (search 'creepy ambience' in Toolbox, tick Looped & Playing)."}},
-  {h:{id:"Kunci untuk membuka pintu",en:"A key to unlock the door"},p:{id:"Sembunyikan part 'Kunci' kecil di rumah. Pintu hanya terbuka untuk pemegang kunci:",en:"Hide a small 'Key' part in the house. The door only opens for the key holder:"},
+  {h:{id:"Ciptakan suasana gelap",en:"Create the dark mood"},p:{id:"Ini 90% dari game horor! Di Lighting: atur Ambient = hitam, Brightness = 0, tambah Atmosphere (Density 0.4). Bangun rumah kecil dari part-part gelap. Tambahkan Sound ambience loop (cari 'creepy ambience' di Toolbox, centang Looped & Playing).",en:"This is 90% of a horror game! In Lighting: set Ambient = black, Brightness = 0, add Atmosphere (Density 0.4). Build a small house from dark parts. Add looping ambience Sound (search 'creepy ambience' in Toolbox, tick Looped & Playing)."},img:"lighting"},
+  {h:{id:"Kunci untuk membuka pintu",en:"A key to unlock the door"},p:{id:"Sembunyikan part 'Kunci' kecil di rumah. Pintu hanya terbuka untuk pemegang kunci:",en:"Hide a small 'Key' part in the house. The door only opens for the key holder:"},img:"insertScript",
    code:`-- Script di dalam part KUNCI:
 local kunci = script.Parent
 kunci.Touched:Connect(function(hit)
@@ -1197,6 +1200,144 @@ end`},
   {h:{id:"Sistem wave & uang",en:"Wave & money system"},p:{id:"Beri pemain uang tiap musuh mati (leaderstats Cash seperti tutorial Tycoon), lalu tombol untuk membeli tower tambahan. Wave makin lama makin banyak musuhnya = pemain ketagihan naik level!",en:"Give players cash for each enemy killed (leaderstats Cash like the Tycoon tutorial), then a button to buy extra towers. More enemies each wave = players get hooked leveling up!"}}
  ]}
 ];
+/* ================= DIAGRAM VISUAL (SVG digambar langsung, akurat & ringan) ================= */
+const DIAGRAMS = {
+studio:`<svg viewBox="0 0 400 252" xmlns="http://www.w3.org/2000/svg" font-family="inherit">
+<rect width="400" height="252" rx="10" fill="#0d1526"/>
+<rect x="0" y="0" width="400" height="26" rx="10" fill="#101a2e"/>
+<text x="12" y="17" fill="#93a3c0" font-size="10">☰  File   Edit   View   Plugins</text>
+<rect x="330" y="4" width="58" height="18" rx="5" fill="#22c55e"/>
+<text x="346" y="17" fill="#fff" font-size="10" font-weight="bold">▶ Play</text>
+<circle cx="376" cy="40" r="9" fill="#00d4ff"/><text x="372.5" y="44" fill="#070b14" font-size="10" font-weight="bold">4</text>
+<rect x="8" y="34" width="104" height="150" rx="6" fill="#101a2e" stroke="#1e2c47"/>
+<text x="16" y="50" fill="#e8eefb" font-size="9" font-weight="bold">EXPLORER</text>
+<text x="16" y="68" fill="#93a3c0" font-size="9">🌐 Workspace</text>
+<text x="24" y="82" fill="#93a3c0" font-size="9">├ Baseplate</text>
+<text x="24" y="96" fill="#93a3c0" font-size="9">└ SpawnLocation</text>
+<text x="16" y="114" fill="#93a3c0" font-size="9">👥 Players</text>
+<text x="16" y="128" fill="#93a3c0" font-size="9">💡 Lighting</text>
+<circle cx="100" cy="46" r="9" fill="#00d4ff"/><text x="97" y="50" fill="#070b14" font-size="10" font-weight="bold">1</text>
+<rect x="120" y="34" width="158" height="150" rx="6" fill="#0a1220" stroke="#1e2c47"/>
+<text x="130" y="50" fill="#e8eefb" font-size="9" font-weight="bold">VIEWPORT (dunia 3D)</text>
+<rect x="130" y="60" width="138" height="60" rx="4" fill="#12203a"/>
+<rect x="130" y="120" width="138" height="30" rx="2" fill="#1b3a2a"/>
+<line x1="130" y1="120" x2="268" y2="120" stroke="#2c5c43"/>
+<rect x="188" y="108" width="22" height="12" rx="2" fill="#6c5ce7"/>
+<text x="176" y="168" fill="#93a3c0" font-size="8">kamu membangun di sini</text>
+<circle cx="266" cy="46" r="9" fill="#00d4ff"/><text x="263" y="50" fill="#070b14" font-size="10" font-weight="bold">2</text>
+<rect x="286" y="34" width="106" height="150" rx="6" fill="#101a2e" stroke="#1e2c47"/>
+<text x="294" y="50" fill="#e8eefb" font-size="9" font-weight="bold">PROPERTIES</text>
+<text x="294" y="68" fill="#93a3c0" font-size="9">Color</text>
+<rect x="330" y="60" width="24" height="10" rx="2" fill="#3b82f6"/>
+<text x="294" y="86" fill="#93a3c0" font-size="9">Anchored</text>
+<rect x="344" y="78" width="12" height="10" rx="2" fill="#22c55e"/>
+<text x="346" y="86" fill="#070b14" font-size="8" font-weight="bold">✓</text>
+<circle cx="380" cy="46" r="9" fill="#00d4ff"/><text x="377" y="50" fill="#070b14" font-size="10" font-weight="bold">3</text>
+<rect x="8" y="192" width="384" height="24" rx="6" fill="#101a2e" stroke="#1e2c47"/>
+<text x="16" y="208" fill="#93a3c0" font-size="9">OUTPUT — hasil print() dan pesan error muncul di sini</text>
+<text x="8" y="234" fill="#00d4ff" font-size="9">① daftar objek  ② duniamu  ③ pengaturan objek  ④ tombol uji coba game</text>
+</svg>`,
+insertPart:`<svg viewBox="0 0 400 190" xmlns="http://www.w3.org/2000/svg" font-family="inherit">
+<rect width="400" height="190" rx="10" fill="#0d1526"/>
+<rect x="8" y="10" width="200" height="140" rx="6" fill="#101a2e" stroke="#1e2c47"/>
+<text x="16" y="28" fill="#e8eefb" font-size="10" font-weight="bold">EXPLORER</text>
+<rect x="12" y="36" width="192" height="22" rx="4" fill="#1e2c47"/>
+<text x="20" y="51" fill="#e8eefb" font-size="10">🌐 Workspace</text>
+<circle cx="186" cy="47" r="9" fill="#6c5ce7"/><text x="182.5" y="51.5" fill="#fff" font-size="11" font-weight="bold">+</text>
+<circle cx="186" cy="24" r="9" fill="#00d4ff"/><text x="183" y="28" fill="#070b14" font-size="10" font-weight="bold">1</text>
+<text x="24" y="76" fill="#93a3c0" font-size="9">├ Baseplate</text>
+<text x="24" y="90" fill="#93a3c0" font-size="9">└ SpawnLocation</text>
+<rect x="120" y="58" width="120" height="86" rx="6" fill="#0a1220" stroke="#6c5ce7"/>
+<text x="130" y="76" fill="#93a3c0" font-size="9">Model</text>
+<rect x="124" y="82" width="112" height="20" rx="4" fill="#6c5ce7"/>
+<text x="134" y="96" fill="#fff" font-size="10" font-weight="bold">🧱 Part</text>
+<text x="130" y="118" fill="#93a3c0" font-size="9">SpawnLocation</text>
+<text x="130" y="134" fill="#93a3c0" font-size="9">Folder</text>
+<circle cx="240" cy="70" r="9" fill="#00d4ff"/><text x="237" y="74" fill="#070b14" font-size="10" font-weight="bold">2</text>
+<text x="8" y="172" fill="#00d4ff" font-size="10">① Klik tombol ⊕ di samping "Workspace"  →  ② pilih "Part" = balok baru muncul!</text>
+</svg>`,
+insertScript:`<svg viewBox="0 0 400 190" xmlns="http://www.w3.org/2000/svg" font-family="inherit">
+<rect width="400" height="190" rx="10" fill="#0d1526"/>
+<rect x="8" y="10" width="230" height="140" rx="6" fill="#101a2e" stroke="#1e2c47"/>
+<text x="16" y="28" fill="#e8eefb" font-size="10" font-weight="bold">EXPLORER</text>
+<text x="16" y="48" fill="#93a3c0" font-size="9">🌐 Workspace</text>
+<rect x="12" y="56" width="222" height="22" rx="4" fill="#1e2c47"/>
+<text x="20" y="71" fill="#e8eefb" font-size="10">📜 ServerScriptService</text>
+<circle cx="216" cy="67" r="9" fill="#6c5ce7"/><text x="212.5" y="71.5" fill="#fff" font-size="11" font-weight="bold">+</text>
+<circle cx="216" cy="34" r="9" fill="#00d4ff"/><text x="213" y="38" fill="#070b14" font-size="10" font-weight="bold">1</text>
+<text x="16" y="96" fill="#93a3c0" font-size="9">👥 Players</text>
+<text x="16" y="110" fill="#93a3c0" font-size="9">💡 Lighting</text>
+<rect x="150" y="78" width="120" height="66" rx="6" fill="#0a1220" stroke="#6c5ce7"/>
+<rect x="154" y="82" width="112" height="20" rx="4" fill="#6c5ce7"/>
+<text x="164" y="96" fill="#fff" font-size="10" font-weight="bold">📜 Script</text>
+<text x="160" y="118" fill="#93a3c0" font-size="9">LocalScript</text>
+<text x="160" y="134" fill="#93a3c0" font-size="9">ModuleScript</text>
+<circle cx="270" cy="90" r="9" fill="#00d4ff"/><text x="267" y="94" fill="#070b14" font-size="10" font-weight="bold">2</text>
+<text x="8" y="166" fill="#00d4ff" font-size="10">① Klik ⊕ di "ServerScriptService" → ② pilih "Script"</text>
+<text x="8" y="182" fill="#93a3c0" font-size="9">Script untuk di dalam part: klik ⊕ di PART-nya, bukan di sini.</text>
+</svg>`,
+anchored:`<svg viewBox="0 0 400 175" xmlns="http://www.w3.org/2000/svg" font-family="inherit">
+<rect width="400" height="175" rx="10" fill="#0d1526"/>
+<rect x="70" y="10" width="260" height="120" rx="6" fill="#101a2e" stroke="#1e2c47"/>
+<text x="82" y="30" fill="#e8eefb" font-size="10" font-weight="bold">PROPERTIES — Part</text>
+<text x="82" y="52" fill="#93a3c0" font-size="9">Color</text>
+<rect x="180" y="44" width="26" height="11" rx="2" fill="#ef4444"/>
+<text x="82" y="70" fill="#93a3c0" font-size="9">Material</text>
+<rect x="180" y="62" width="60" height="11" rx="2" fill="#1e2c47"/>
+<rect x="76" y="78" width="248" height="24" rx="5" fill="#0a1220" stroke="#22c55e" stroke-width="2"/>
+<text x="84" y="94" fill="#e8eefb" font-size="10" font-weight="bold">Anchored</text>
+<rect x="292" y="83" width="14" height="14" rx="3" fill="#22c55e"/>
+<text x="295" y="94" fill="#070b14" font-size="10" font-weight="bold">✓</text>
+<circle cx="330" cy="90" r="9" fill="#00d4ff"/><text x="327" y="94" fill="#070b14" font-size="10" font-weight="bold">1</text>
+<text x="82" y="120" fill="#93a3c0" font-size="9">Transparency ........ 0</text>
+<text x="8" y="152" fill="#00d4ff" font-size="10">① WAJIB centang "Anchored" untuk semua part rintangan!</text>
+<text x="8" y="168" fill="#93a3c0" font-size="9">Tanpa ini, part jatuh dan hancur saat game dimulai 😱</text>
+</svg>`,
+publish:`<svg viewBox="0 0 400 185" xmlns="http://www.w3.org/2000/svg" font-family="inherit">
+<rect width="400" height="185" rx="10" fill="#0d1526"/>
+<rect x="0" y="0" width="400" height="26" rx="10" fill="#101a2e"/>
+<rect x="4" y="3" width="44" height="20" rx="4" fill="#1e2c47"/>
+<text x="16" y="17" fill="#e8eefb" font-size="10" font-weight="bold">File</text>
+<circle cx="52" cy="13" r="9" fill="#00d4ff"/><text x="49" y="17" fill="#070b14" font-size="10" font-weight="bold">1</text>
+<text x="70" y="17" fill="#93a3c0" font-size="10">Edit   View</text>
+<rect x="8" y="30" width="190" height="120" rx="6" fill="#0a1220" stroke="#6c5ce7"/>
+<text x="18" y="48" fill="#93a3c0" font-size="9">New</text>
+<text x="18" y="64" fill="#93a3c0" font-size="9">Open from Roblox...</text>
+<line x1="14" y1="72" x2="192" y2="72" stroke="#1e2c47"/>
+<rect x="12" y="78" width="182" height="20" rx="4" fill="#6c5ce7"/>
+<text x="22" y="92" fill="#fff" font-size="10" font-weight="bold">🚀 Publish to Roblox As...</text>
+<circle cx="200" cy="88" r="9" fill="#00d4ff"/><text x="197" y="92" fill="#070b14" font-size="10" font-weight="bold">2</text>
+<text x="18" y="116" fill="#93a3c0" font-size="9">Save to File</text>
+<text x="18" y="134" fill="#93a3c0" font-size="9">Game Settings...</text>
+<text x="8" y="168" fill="#00d4ff" font-size="10">① Menu File → ② "Publish to Roblox As..." → isi nama → gamemu ONLINE! 🌍</text>
+</svg>`,
+lighting:`<svg viewBox="0 0 400 175" xmlns="http://www.w3.org/2000/svg" font-family="inherit">
+<rect width="400" height="175" rx="10" fill="#0d1526"/>
+<rect x="8" y="10" width="180" height="130" rx="6" fill="#101a2e" stroke="#1e2c47"/>
+<text x="16" y="28" fill="#e8eefb" font-size="10" font-weight="bold">EXPLORER</text>
+<text x="16" y="46" fill="#93a3c0" font-size="9">🌐 Workspace</text>
+<text x="16" y="62" fill="#93a3c0" font-size="9">👥 Players</text>
+<rect x="12" y="68" width="172" height="20" rx="4" fill="#1e2c47"/>
+<text x="20" y="82" fill="#e8eefb" font-size="10" font-weight="bold">💡 Lighting</text>
+<circle cx="176" cy="60" r="9" fill="#00d4ff"/><text x="173" y="64" fill="#070b14" font-size="10" font-weight="bold">1</text>
+<text x="16" y="106" fill="#93a3c0" font-size="9">📦 ReplicatedStorage</text>
+<text x="16" y="122" fill="#93a3c0" font-size="9">📜 ServerScriptService</text>
+<rect x="200" y="10" width="192" height="130" rx="6" fill="#101a2e" stroke="#1e2c47"/>
+<text x="210" y="28" fill="#e8eefb" font-size="10" font-weight="bold">PROPERTIES — Lighting</text>
+<text x="210" y="50" fill="#93a3c0" font-size="9">Ambient</text>
+<rect x="280" y="42" width="16" height="11" rx="2" fill="#000" stroke="#1e2c47"/>
+<text x="210" y="68" fill="#93a3c0" font-size="9">Brightness</text>
+<rect x="280" y="60" width="30" height="11" rx="2" fill="#1e2c47"/><text x="286" y="69" fill="#e8eefb" font-size="8">0</text>
+<text x="210" y="86" fill="#93a3c0" font-size="9">ClockTime</text>
+<rect x="280" y="78" width="30" height="11" rx="2" fill="#1e2c47"/><text x="283" y="87" fill="#e8eefb" font-size="8">0.0</text>
+<circle cx="316" cy="47" r="9" fill="#00d4ff"/><text x="313" y="51" fill="#070b14" font-size="10" font-weight="bold">2</text>
+<text x="210" y="110" fill="#93a3c0" font-size="8">+ tambah "Atmosphere" (Density 0.4)</text>
+<text x="210" y="124" fill="#93a3c0" font-size="8">via tombol ⊕ di Lighting</text>
+<text x="8" y="156" fill="#00d4ff" font-size="10">① Pilih Lighting → ② Ambient hitam + Brightness 0 = dunia jadi gelap! 🌙</text>
+<text x="8" y="170" fill="#93a3c0" font-size="9">Tambah Atmosphere untuk kabut. 90% horor itu suasana!</text>
+</svg>`
+};
+
 /* ================= XP, LEVEL & ACHIEVEMENT ================= */
 const XP_KEY="ndy_xp", ACH_KEY="ndy_ach", NAME_KEY="ndy_name", TUTS_KEY="ndy_tuts", ASK_KEY="ndy_ask";
 let xp = +(localStorage.getItem(XP_KEY)||0);
@@ -1590,7 +1731,7 @@ function renderTimeline(){
   <div class="step ${arr[i]?"done":""}" data-i="${i}">
    <div class="dot">${arr[i]?"✓":i+1}</div>
    <h4><input type="checkbox" ${arr[i]?"checked":""} data-chk="${i}"> ${s.t[LANG]} <span class="tog">▾</span></h4>
-   <div class="body">${s.d[LANG]}</div>
+   <div class="body">${s.d[LANG]}${s.img&&DIAGRAMS[s.img]?`<div class="timg">${DIAGRAMS[s.img]}</div>`:""}</div>
   </div>`).join("");
  $$("#timeline .step").forEach(st=>{
   st.addEventListener("click", e=>{
@@ -1642,7 +1783,7 @@ function openTutorial(id){
   <span class="tag time">⏱️ ${t.mins} ${T[LANG].min}</span>
   <h2 style="margin-top:8px">${t.icon} ${t.t[LANG]}</h2>
   <p style="color:var(--mut)">${t.d[LANG]}</p>
-  ${t.steps.map((s,i)=>`<div class="tstep"><h4>${T[LANG].step} ${i+1}: ${s.h[LANG]}</h4><p>${s.p[LANG]}</p>${s.code?codeHTML(s.code):""}</div>`).join("")}
+  ${t.steps.map((s,i)=>`<div class="tstep"><h4>${T[LANG].step} ${i+1}: ${s.h[LANG]}</h4><p>${s.p[LANG]}</p>${s.img&&DIAGRAMS[s.img]?`<div class="timg">${DIAGRAMS[s.img]}</div>`:""}${s.code?codeHTML(s.code):""}</div>`).join("")}
   <p style="text-align:center;margin-top:14px;color:var(--mut)">🎉 ${LANG==="id"?"Selamat! Centang langkah terkait di roadmap ya.":"Congrats! Check off the related steps in the roadmap."}</p>
   <a class="btn btn-ghost" style="display:block;text-align:center;margin-top:4px" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent("roblox studio tutorial "+t.t.en)}">🎬 ${LANG==="id"?"Cari video terkait di YouTube":"Find related videos on YouTube"}</a>`;
  $("#modalOv").classList.add("show");
