@@ -102,6 +102,17 @@ section{padding:64px 0}
 .tstep{margin:18px 0;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:12px}
 .tstep h4{margin-bottom:6px}
 .tstep p{color:var(--mut);font-size:.93rem}
+/* XP & PROFIL */
+.xpbar-wrap{max-width:660px;margin:0 auto 26px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.xp-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;margin-bottom:9px;font-size:.92rem;flex-wrap:wrap}
+.xp-track{height:10px;background:var(--bg);border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.xp-fill{height:100%;background:var(--grad);border-radius:99px;transition:width .6s}
+.xp-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:.78rem;color:var(--mut)}
+.xp-edit{background:none;border:none;cursor:pointer;font-size:.85rem}
+#xpNameIn{background:var(--bg);border:1px solid var(--line);border-radius:10px;color:var(--txt);padding:6px 10px;font-size:.85rem;width:150px}
+#toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:var(--card);border:1px solid var(--acc);color:var(--txt);padding:12px 22px;border-radius:14px;z-index:300;display:none;font-weight:600;box-shadow:0 12px 40px rgba(0,0,0,.5);max-width:90vw;text-align:center}
+#toast.show{display:block;animation:tin .3s}
+@keyframes tin{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
 /* LOBBY */
 .lobby-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-bottom:26px}
 .lobby-card{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 18px;text-decoration:none;color:var(--txt);transition:all .2s;position:relative;overflow:hidden}
@@ -208,6 +219,11 @@ footer{border-top:1px solid var(--line);padding:34px 0;text-align:center;color:v
  <div class="wrap">
   <h2 class="sec-h" data-t="lobby_h"></h2>
   <p class="sec-p" data-t="lobby_p"></p>
+  <div class="xpbar-wrap">
+   <div class="xp-top"><span id="xpHello">👤</span><span id="xpLevel"></span></div>
+   <div class="xp-track"><div class="xp-fill" id="xpFill"></div></div>
+   <div class="xp-bottom"><span id="xpNum"></span><span id="xpBadges"></span></div>
+  </div>
   <div class="lobby-grid">
    <a href="#kurikulum" class="lobby-card"><span class="lb-ic">🎓</span><b data-t="lb1_t"></b><small data-t="lb1_d"></small></a>
    <a href="#tutorials" class="lobby-card"><span class="lb-ic">🎮</span><b data-t="lb2_t"></b><small data-t="lb2_d"></small></a>
@@ -302,6 +318,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;text-align:center;color:v
 
 <div class="modal-ov" id="modalOv"><div class="modal" id="modalBox"></div></div>
 
+<div id="toast"></div>
 <button class="fab" id="fabBtn">🤖</button>
 <div class="chat-panel" id="chatPanel">
  <div class="chat-h">🤖 <div>YN AI Helper<small data-t="chat_sub"></small></div><button class="chat-x" id="chatX">✕</button></div>
@@ -320,7 +337,7 @@ const T = {
   nav_paths:"Jalur Belajar",nav_lua:"Dasar Lua",nav_tut:"Tutorial",nav_quiz:"Kuis",nav_res:"Sumber Daya",nav_faq:"FAQ",nav_ai:"Tanya AI",nav_ideas:"💡 Ide Game",nav_curr:"🎓 Kurikulum",
   lobby_h:"🕹️ Lobby — Pilih Petualanganmu",lobby_p:"Seperti lobby di game favoritmu! Pilih mau ke mana, semua gratis:",
   lb1_t:"Mulai dari Nol",lb1_d:"Kurikulum 4 minggu, langkah demi langkah",
-  lb2_t:"13 Tutorial Game",lb2_d:"Obby, Tycoon, Horror, Pet Sim & lainnya",
+  lb2_t:"14 Tutorial Game",lb2_d:"Obby, Tycoon, Horror, Pet Sim & lainnya",
   lb3_t:"Cari Ide Game",lb3_d:"Generator ide acak + 20 ide terkurasi",
   lb4_t:"Uji Ilmumu",lb4_d:"Kuis interaktif untuk pemula",
   tip_label:"Tips hari ini",
@@ -352,7 +369,7 @@ const T = {
   nav_paths:"Learning Paths",nav_lua:"Lua Basics",nav_tut:"Tutorials",nav_quiz:"Quiz",nav_res:"Resources",nav_faq:"FAQ",nav_ai:"Ask AI",nav_ideas:"💡 Game Ideas",nav_curr:"🎓 Curriculum",
   lobby_h:"🕹️ Lobby — Choose Your Adventure",lobby_p:"Just like the lobby in your favorite game! Pick where to go — everything is free:",
   lb1_t:"Start from Zero",lb1_d:"A 4-week curriculum, step by step",
-  lb2_t:"13 Game Tutorials",lb2_d:"Obby, Tycoon, Horror, Pet Sim & more",
+  lb2_t:"14 Game Tutorials",lb2_d:"Obby, Tycoon, Horror, Pet Sim & more",
   lb3_t:"Find Game Ideas",lb3_d:"Random idea generator + 20 curated ideas",
   lb4_t:"Test Your Skills",lb4_d:"An interactive quiz for beginners",
   tip_label:"Tip of the day",
@@ -1180,6 +1197,40 @@ end`},
   {h:{id:"Sistem wave & uang",en:"Wave & money system"},p:{id:"Beri pemain uang tiap musuh mati (leaderstats Cash seperti tutorial Tycoon), lalu tombol untuk membeli tower tambahan. Wave makin lama makin banyak musuhnya = pemain ketagihan naik level!",en:"Give players cash for each enemy killed (leaderstats Cash like the Tycoon tutorial), then a button to buy extra towers. More enemies each wave = players get hooked leveling up!"}}
  ]}
 ];
+/* ================= XP, LEVEL & ACHIEVEMENT ================= */
+const XP_KEY="ndy_xp", ACH_KEY="ndy_ach", NAME_KEY="ndy_name", TUTS_KEY="ndy_tuts", ASK_KEY="ndy_ask";
+let xp = +(localStorage.getItem(XP_KEY)||0);
+let ach = []; try{ ach = JSON.parse(localStorage.getItem(ACH_KEY)||"[]"); }catch(e){ ach=[]; }
+const LEVELS=[[0,"🌱 Newbie Dev"],[50,"🧑‍💻 Junior Dev"],[150,"🎮 Game Dev"],[300,"🏆 Master Dev"],[600,"👑 Legend Dev"]];
+const ACHS=[
+ {id:"first-step",icon:"👣",t:{id:"Langkah Pertama",en:"First Step"},d:{id:"Centang 1 langkah roadmap",en:"Check 1 roadmap step"}},
+ {id:"explorer",icon:"🧭",t:{id:"Penjelajah",en:"Explorer"},d:{id:"Buka 5 tutorial berbeda",en:"Open 5 different tutorials"}},
+ {id:"curious",icon:"🤖",t:{id:"Penuh Tanya",en:"Curious Mind"},d:{id:"Tanya AI 5 kali",en:"Ask the AI 5 times"}},
+ {id:"quiz-win",icon:"🏆",t:{id:"Juara Kuis",en:"Quiz Champion"},d:{id:"Skor kuis minimal 80%",en:"Quiz score of 80%+"}},
+ {id:"xp-100",icon:"⚡",t:{id:"Kolektor 100 XP",en:"100 XP Collector"},d:{id:"Kumpulkan total 100 XP",en:"Collect 100 XP total"}}
+];
+function levelOf(x){ let l=LEVELS[0]; for(const lv of LEVELS){ if(x>=lv[0]) l=lv; } return l; }
+function nextLevel(x){ for(const lv of LEVELS){ if(x<lv[0]) return lv; } return null; }
+function toast(msg){ const t=$("#toast"); if(!t) return; t.textContent=msg; t.classList.add("show"); clearTimeout(t._tm); t._tm=setTimeout(()=>t.classList.remove("show"),2600); }
+function addXP(n,silent){ xp+=n; localStorage.setItem(XP_KEY,xp); renderXP(); if(!silent) toast("+"+n+" XP ✨"); if(xp>=100) unlock("xp-100"); }
+function unlock(id){ if(ach.includes(id)) return; const a=ACHS.find(x=>x.id===id); if(!a) return; ach.push(id); localStorage.setItem(ACH_KEY,JSON.stringify(ach)); toast(a.icon+" "+a.t[LANG]+"! 🎉"); addXP(15,true); }
+function renderXP(){
+ const hello=$("#xpHello"); if(!hello) return;
+ const name=localStorage.getItem(NAME_KEY)||"";
+ const lv=levelOf(xp), nx=nextLevel(xp);
+ if(name){
+  hello.innerHTML = "👋 "+(LANG==="id"?"Halo":"Hi")+", <b>"+name.replace(/</g,"&lt;")+"</b>! <button class='xp-edit' id='xpEdit' title='edit'>✏️</button>";
+  $("#xpEdit").onclick=()=>{ localStorage.removeItem(NAME_KEY); renderXP(); };
+ } else {
+  hello.innerHTML = "👤 <input id='xpNameIn' maxlength='20' placeholder='"+(LANG==="id"?"Siapa namamu?":"Your name?")+"'> <button class='btn btn-main' id='xpSave' style='padding:6px 14px;font-size:.78rem'>"+(LANG==="id"?"Simpan":"Save")+"</button>";
+  $("#xpSave").onclick=()=>{ const v=$("#xpNameIn").value.trim(); if(v){ localStorage.setItem(NAME_KEY,v.slice(0,20)); renderXP(); toast((LANG==="id"?"Selamat datang, ":"Welcome, ")+v+"! 🎉"); } };
+ }
+ $("#xpLevel").textContent = lv[1];
+ $("#xpFill").style.width = (nx ? Math.round((xp-lv[0])/(nx[0]-lv[0])*100) : 100)+"%";
+ $("#xpNum").textContent = xp+" XP"+(nx ? " → "+nx[1] : " • MAX");
+ $("#xpBadges").innerHTML = ACHS.map(a=>`<span title="${a.t[LANG]} — ${a.d[LANG]}" style="margin-left:3px;${ach.includes(a.id)?"":"filter:grayscale(1);opacity:.35"}">${a.icon}</span>`).join("");
+}
+
 /* ================= KURIKULUM & LOBBY ================= */
 const CURRICULUM = [
  {icon:"🌱", t:{id:"Minggu 1: Pemanasan",en:"Week 1: Warm-Up"}, items:[
@@ -1551,6 +1602,7 @@ function renderTimeline(){
   chk.addEventListener("change", ()=>{
    const pr = getProg(); if(!pr[curPath]) pr[curPath]=[];
    pr[curPath][+chk.dataset.chk] = chk.checked; saveProg(pr); renderTimeline();
+   if(chk.checked){ addXP(10); unlock("first-step"); }
   });
  });
  const done = arr.filter(Boolean).length;
@@ -1582,6 +1634,8 @@ function renderTuts(filter){
 
 function openTutorial(id){
  const t = TUTORIALS.find(x=>x.id===id);
+ let opened=[]; try{ opened=JSON.parse(localStorage.getItem(TUTS_KEY)||"[]"); }catch(e){ opened=[]; }
+ if(!opened.includes(id)){ opened.push(id); localStorage.setItem(TUTS_KEY,JSON.stringify(opened)); addXP(5); if(opened.length>=5) unlock("explorer"); }
  $("#modalBox").innerHTML = `
   <button class="x" id="modalX">✕</button>
   <span class="tag ${t.lvl}">${t.lvl==="beg"?T[LANG].lvl_beg:T[LANG].lvl_int}</span>
@@ -1589,7 +1643,8 @@ function openTutorial(id){
   <h2 style="margin-top:8px">${t.icon} ${t.t[LANG]}</h2>
   <p style="color:var(--mut)">${t.d[LANG]}</p>
   ${t.steps.map((s,i)=>`<div class="tstep"><h4>${T[LANG].step} ${i+1}: ${s.h[LANG]}</h4><p>${s.p[LANG]}</p>${s.code?codeHTML(s.code):""}</div>`).join("")}
-  <p style="text-align:center;margin-top:14px;color:var(--mut)">🎉 ${LANG==="id"?"Selamat! Centang langkah terkait di roadmap ya.":"Congrats! Check off the related steps in the roadmap."}</p>`;
+  <p style="text-align:center;margin-top:14px;color:var(--mut)">🎉 ${LANG==="id"?"Selamat! Centang langkah terkait di roadmap ya.":"Congrats! Check off the related steps in the roadmap."}</p>
+  <a class="btn btn-ghost" style="display:block;text-align:center;margin-top:4px" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent("roblox studio tutorial "+t.t.en)}">🎬 ${LANG==="id"?"Cari video terkait di YouTube":"Find related videos on YouTube"}</a>`;
  $("#modalOv").classList.add("show");
  document.body.style.overflow="hidden";
  $("#modalX").onclick = closeModal;
@@ -1626,7 +1681,9 @@ function renderQuiz(){
   $("#qWhy").classList.add("show");
   $("#qNext").style.display="inline-block";
  });
- $("#qNext").onclick = ()=>{ quizState.i++; quizState.answered=false; renderQuiz(); };
+ $("#qNext").onclick = ()=>{ quizState.i++; quizState.answered=false;
+  if(quizState.i>=QUIZ.length){ const pct=Math.round(quizState.score/QUIZ.length*100); addXP(pct>=80?25:10); if(pct>=80) unlock("quiz-win"); }
+  renderQuiz(); };
 }
 
 function renderRes(){
@@ -1693,6 +1750,7 @@ async function sendChat(){
  tp.innerHTML = (LANG==="id"?"YN AI berpikir":"YN AI is thinking")+' <span class="dot">●</span><span class="dot">●</span><span class="dot">●</span>';
  $("#chatM").appendChild(tp); $("#chatM").scrollTop = $("#chatM").scrollHeight;
  chatHist.push({role:"user", text:v});
+ const asked = +(localStorage.getItem(ASK_KEY)||0)+1; localStorage.setItem(ASK_KEY,asked); if(asked>=5) unlock("curious");
  let reply = null;
  try {
   const ctrl = new AbortController();
@@ -1748,7 +1806,7 @@ $("#langBtn").onclick = ()=>{
 
 function renderAll(){
  applyStatic(); renderStats(); renderTabs(); renderTimeline();
- renderLua(); renderTuts($("#searchBox").value); renderIdeas(); renderCurr(); rotateTip(); renderQuiz(); renderRes(); renderFaq();
+ renderLua(); renderTuts($("#searchBox").value); renderIdeas(); renderCurr(); rotateTip(); renderXP(); renderQuiz(); renderRes(); renderFaq();
 }
 renderAll();
 </script>
