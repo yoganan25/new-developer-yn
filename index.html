@@ -7,6 +7,10 @@
 <meta name="description" content="Belajar membuat game dari nol, langkah demi langkah! Tutorial Roblox Studio, Lua, Unity, Godot & Unreal untuk pemula. Gratis, dwibahasa ID/EN, dengan AI Helper, generator ide game & kuis interaktif.">
 <meta name="keywords" content="belajar bikin game, tutorial roblox studio pemula, cara membuat game roblox, belajar lua, script roblox, game development pemula, tutorial unity, godot, pet simulator tutorial, jadi game developer">
 <meta name="robots" content="index, follow">
+<meta name="theme-color" content="#6c5ce7">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="icon" href="assets/icon-192.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="🎮 New Developer YN — Belajar Bikin Game dari Nol">
 <meta property="og:description" content="Tutorial game dev langkah demi langkah untuk pemula: Roblox, Unity, Godot & lainnya. Gratis + AI Helper yang jawab pertanyaanmu 24/7!">
@@ -113,6 +117,16 @@ section{padding:64px 0}
 #toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:var(--card);border:1px solid var(--acc);color:var(--txt);padding:12px 22px;border-radius:14px;z-index:300;display:none;font-weight:600;box-shadow:0 12px 40px rgba(0,0,0,.5);max-width:90vw;text-align:center}
 #toast.show{display:block;animation:tin .3s}
 @keyframes tin{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
+/* SHARE & STREAK & MINI-GAME */
+.share-row{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;margin-bottom:26px;font-size:.9rem;color:var(--mut)}
+.shr{background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:99px;padding:8px 16px;text-decoration:none;font-size:.85rem;cursor:pointer;font-weight:600}
+.shr:hover{border-color:var(--acc)}
+.streak-chip{background:rgba(245,158,11,.15);border:1px solid var(--warn);color:var(--warn);border-radius:99px;padding:3px 12px;font-size:.78rem;font-weight:700}
+.tag.new{background:var(--bad);color:#fff}
+.mini-game{max-width:660px;margin:0 auto;text-align:center}
+.cg-arena{position:relative;height:180px;background:var(--bg);border:1px dashed var(--acc);border-radius:14px;margin:14px 0;overflow:hidden}
+#cgCoin{position:absolute;font-size:2rem;background:none;border:none;cursor:pointer;transition:top .2s,left .2s;left:45%;top:40%;display:none}
+.cg-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700;flex-wrap:wrap;justify-content:center}
 /* LOBBY */
 .lobby-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-bottom:26px}
 .lobby-card{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 18px;text-decoration:none;color:var(--txt);transition:all .2s;position:relative;overflow:hidden}
@@ -220,7 +234,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;text-align:center;color:v
   <h2 class="sec-h" data-t="lobby_h"></h2>
   <p class="sec-p" data-t="lobby_p"></p>
   <div class="xpbar-wrap">
-   <div class="xp-top"><span id="xpHello">👤</span><span id="xpLevel"></span></div>
+   <div class="xp-top"><span id="xpHello">👤</span><span id="streakChip" class="streak-chip"></span><span id="xpLevel"></span></div>
    <div class="xp-track"><div class="xp-fill" id="xpFill"></div></div>
    <div class="xp-bottom"><span id="xpNum"></span><span id="xpBadges"></span></div>
   </div>
@@ -231,6 +245,13 @@ footer{border-top:1px solid var(--line);padding:34px 0;text-align:center;color:v
    <a href="#quiz" class="lobby-card"><span class="lb-ic">🏆</span><b data-t="lb4_t"></b><small data-t="lb4_d"></small></a>
   </div>
   <div class="tip-box">💡 <span data-t="tip_label"></span>: <span id="tipText">...</span></div>
+  <div class="share-row" id="shareRow" style="margin-top:20px"></div>
+  <div class="card mini-game" id="coinGame">
+   <h3 id="cgTitle"></h3>
+   <p id="cgDesc" style="color:var(--mut);font-size:.88rem"></p>
+   <div class="cg-arena" id="cgArena"><button id="cgCoin">🪙</button></div>
+   <div class="cg-bottom"><span id="cgScore"></span><button class="btn btn-main" id="cgBtn" style="padding:9px 22px;font-size:.85rem"></button></div>
+  </div>
  </div>
 </section>
 
@@ -995,7 +1016,7 @@ setInterval(function() {
   {h:{id:"Finish & package",en:"Finish & package"},p:{id:"Tambahkan Directional Light + Sky Atmosphere untuk langit realistis, dan Post Process Volume (centang Infinite Extent) untuk warna sinematik. Terakhir: Platforms > Windows > Package Project.",en:"Add a Directional Light + Sky Atmosphere for a realistic sky, and a Post Process Volume (tick Infinite Extent) for cinematic colors. Finally: Platforms > Windows > Package Project."}}
  ]}
 ,
-{id:"tycoon", path:"roblox", lvl:"int", mins:50, icon:"💰",
+{id:"tycoon", isNew:1, path:"roblox", lvl:"int", mins:50, icon:"💰",
  t:{id:"Tycoon Mini: Pabrik Uang Sendiri",en:"Mini Tycoon: Your Own Money Factory"},
  d:{id:"Genre paling nagih di Roblox! Dropper menghasilkan uang, pemain beli upgrade, pabrik makin besar. Persis seperti tycoon viral!",en:"The most addictive genre on Roblox! Droppers generate money, players buy upgrades, the factory grows. Just like viral tycoons!"},
  steps:[
@@ -1049,7 +1070,7 @@ tombol.Touched:Connect(function(hit)
 end)`},
   {h:{id:"Kembangkan & publish",en:"Expand & publish"},p:{id:"Tambah lantai 2, dropper lebih cepat, harga makin mahal. Rahasia tycoon viral: TEMA yang unik — coba 'Pabrik Bakso' atau 'Tycoon YouTuber'! File > Publish to Roblox As.",en:"Add a 2nd floor, faster droppers, higher prices. The secret of viral tycoons: a unique THEME — try a 'Meatball Factory' or 'YouTuber Tycoon'! File > Publish to Roblox As."}}
  ]},
-{id:"horror", path:"roblox", lvl:"int", mins:45, icon:"👻",
+{id:"horror", isNew:1, path:"roblox", lvl:"int", mins:45, icon:"👻",
  t:{id:"Horror 1-Map: Rumah Berhantu",en:"1-Map Horror: The Haunted House"},
  d:{id:"Game horor mini yang menegangkan: rumah gelap, cari kunci, dan jumpscare! Genre favorit yang gampang viral.",en:"A tense mini horror game: dark house, key hunting, and jumpscares! A favorite genre that goes viral easily."},
  steps:[
@@ -1096,7 +1117,7 @@ pemicu.Touched:Connect(function(hit)
 end)`},
   {h:{id:"Publish & aturan horor",en:"Publish & horror rules"},p:{id:"Aturan emas horor pemula: jangan terlalu seram, fokus ke SUASANA (gelap + suara). 1 map kecil yang selesai > 10 map setengah jadi. Publish, lalu tantang temanmu menyelesaikannya!",en:"Golden rule for beginner horror: don't overdo it, focus on ATMOSPHERE (darkness + sound). 1 small finished map > 10 half-done maps. Publish, then challenge your friends to finish it!"}}
  ]},
-{id:"lava-floor", path:"roblox", lvl:"beg", mins:30, icon:"🌋",
+{id:"lava-floor", isNew:1, path:"roblox", lvl:"beg", mins:30, icon:"🌋",
  t:{id:"Minigame Viral: The Floor is Lava!",en:"Viral Minigame: The Floor is Lava!"},
  d:{id:"Konsep super simpel yang selalu ramai: tiap beberapa detik lantai jadi lava! Naik ke platform atau hangus. Cocok untuk proyek minigame pertamamu.",en:"A super simple concept that's always busy: every few seconds the floor turns to lava! Climb a platform or burn. Perfect for your first minigame project."},
  steps:[
@@ -1134,7 +1155,7 @@ for _, player in ipairs(game.Players:GetPlayers()) do
 end`},
   {h:{id:"Bikin makin seru",en:"Make it more exciting"},p:{id:"Ide variasi: lava makin cepat tiap ronde (kurangi task.wait pelan-pelan), tambah countdown di layar pakai GUI, platform yang jatuh setelah diinjak. Publish: File > Publish to Roblox As!",en:"Variation ideas: lava gets faster each round (slowly reduce task.wait), add an on-screen countdown GUI, platforms that fall after being stepped on. Publish: File > Publish to Roblox As!"}}
  ]},
-{id:"tower-defense", path:"roblox", lvl:"int", mins:55, icon:"🏰",
+{id:"tower-defense", isNew:1, path:"roblox", lvl:"int", mins:55, icon:"🏰",
  t:{id:"Tower Defense Mini: Jaga Bentengmu!",en:"Mini Tower Defense: Guard Your Fort!"},
  d:{id:"Musuh berjalan di jalur, tower-mu menembak otomatis. Genre strategi yang pemainnya setia banget!",en:"Enemies walk along a path, your towers shoot automatically. A strategy genre with super loyal players!"},
  steps:[
@@ -1229,6 +1250,79 @@ function renderXP(){
  $("#xpFill").style.width = (nx ? Math.round((xp-lv[0])/(nx[0]-lv[0])*100) : 100)+"%";
  $("#xpNum").textContent = xp+" XP"+(nx ? " → "+nx[1] : " • MAX");
  $("#xpBadges").innerHTML = ACHS.map(a=>`<span title="${a.t[LANG]} — ${a.d[LANG]}" style="margin-left:3px;${ach.includes(a.id)?"":"filter:grayscale(1);opacity:.35"}">${a.icon}</span>`).join("");
+}
+
+/* ================= STREAK, SHARE, SERTIFIKAT & MINI-GAME ================= */
+function updateStreak(){
+ const today=new Date().toDateString();
+ let s={count:0,last:""}; try{ s=JSON.parse(localStorage.getItem("ndy_streak"))||s; }catch(e){}
+ if(s.last!==today){
+  const y=new Date(Date.now()-864e5).toDateString();
+  s.count = (s.last===y) ? s.count+1 : 1;
+  s.last=today; localStorage.setItem("ndy_streak", JSON.stringify(s));
+ }
+ const chip=$("#streakChip"); if(chip) chip.textContent="🔥 "+s.count+" "+(LANG==="id"?"hari":"day");
+}
+function renderShare(){
+ const el=$("#shareRow"); if(!el) return;
+ const url="https://new-developer-yn.netlify.app";
+ const txt=LANG==="id"?"Coba website ini! Belajar bikin game dari nol — ada AI 24 jam, XP kayak RPG & 14 tutorial gratis 🎮":"Try this site! Learn game dev from zero — 24/7 AI, RPG-style XP & 14 free tutorials 🎮";
+ el.innerHTML=`<span>📣 ${LANG==="id"?"Suka websitenya? Bagikan!":"Like this site? Share it!"}</span>
+  <a class="shr" href="https://wa.me/?text=${encodeURIComponent(txt+" "+url)}" target="_blank" rel="noopener">🟢 WA</a>
+  <a class="shr" href="https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">🔵 TG</a>
+  <button class="shr" id="shrBtn">🔗 ${LANG==="id"?"Salin Link":"Copy Link"}</button>`;
+ $("#shrBtn").onclick=async()=>{
+  if(navigator.share){ try{ await navigator.share({title:"New Developer YN",text:txt,url}); return; }catch(e){} }
+  try{ await navigator.clipboard.writeText(url); toast(LANG==="id"?"🔗 Link tersalin!":"🔗 Link copied!"); }catch(e){ toast(url); }
+ };
+}
+function makeCertificate(pct){
+ const name=localStorage.getItem(NAME_KEY)||"";
+ if(!name){ toast(LANG==="id"?"✏️ Isi namamu dulu di Lobby ya!":"✏️ Set your name in the Lobby first!"); document.getElementById("lobby").scrollIntoView({behavior:"smooth"}); return; }
+ const c=document.createElement("canvas"); c.width=960; c.height=680; const x=c.getContext("2d");
+ const g=x.createLinearGradient(0,0,960,680); g.addColorStop(0,"#0b1220"); g.addColorStop(1,"#1a1140");
+ x.fillStyle=g; x.fillRect(0,0,960,680);
+ x.strokeStyle="#f5c542"; x.lineWidth=6; x.strokeRect(24,24,912,632);
+ x.strokeStyle="#6c5ce7"; x.lineWidth=2; x.strokeRect(38,38,884,604);
+ x.textAlign="center";
+ x.font="bold 54px system-ui"; x.fillStyle="#f5c542"; x.fillText("🏆 SERTIFIKAT",480,125);
+ x.font="20px system-ui"; x.fillStyle="#93a3c0"; x.fillText(LANG==="id"?"diberikan dengan bangga kepada":"proudly presented to",480,178);
+ x.font="bold 52px system-ui"; x.fillStyle="#ffffff"; x.fillText(name,480,258);
+ x.strokeStyle="#f5c542"; x.lineWidth=2; x.beginPath(); x.moveTo(230,278); x.lineTo(730,278); x.stroke();
+ x.font="24px system-ui"; x.fillStyle="#e8eefb";
+ x.fillText(LANG==="id"?"atas keberhasilan lulus Kuis Game Development":"for passing the Game Development Quiz",480,335);
+ x.fillText(LANG==="id"?"dengan skor "+pct+"% di New Developer YN":"with a score of "+pct+"% at New Developer YN",480,370);
+ const lv=levelOf(xp);
+ x.font="bold 26px system-ui"; x.fillStyle="#00d4ff"; x.fillText(lv[1]+" • "+xp+" XP",480,425);
+ x.font="18px system-ui"; x.fillStyle="#93a3c0";
+ x.fillText(new Date().toLocaleDateString(LANG==="id"?"id-ID":"en-US",{day:"numeric",month:"long",year:"numeric"}),480,485);
+ x.font="bold 22px system-ui"; x.fillText("🤖 YN AI Helper",480,545);
+ x.font="italic 16px system-ui"; x.fillText("new-developer-yn.netlify.app",480,615);
+ const a=document.createElement("a"); a.download="sertifikat-"+name.replace(/\s+/g,"-")+".png"; a.href=c.toDataURL("image/png"); a.click();
+ toast(LANG==="id"?"📜 Sertifikat terdownload! Posting di medsos ya 😄":"📜 Certificate downloaded! Post it on social media 😄");
+}
+function initCoinGame(){
+ const t=$("#cgTitle"),d=$("#cgDesc"),btn=$("#cgBtn"),sc=$("#cgScore"),coin=$("#cgCoin");
+ if(!t) return;
+ t.textContent=LANG==="id"?"🪙 Mini-Game: Tangkap Koin!":"🪙 Mini-Game: Catch the Coin!";
+ d.textContent=LANG==="id"?"Pemanasan sebelum belajar! Tangkap koin sebanyak mungkin dalam 15 detik — tiap koin = +1 XP (maks 10 XP).":"Warm up before learning! Catch as many coins as you can in 15 seconds — each coin = +1 XP (max 10 XP).";
+ btn.textContent=LANG==="id"?"▶ Mulai":"▶ Start";
+ btn.onclick=()=>{
+  let score=0, timeLeft=15;
+  btn.disabled=true; coin.style.display="block";
+  sc.textContent=(LANG==="id"?"Skor":"Score")+": 0 • ⏱️ 15s";
+  const move=()=>{ coin.style.left=(5+Math.random()*78)+"%"; coin.style.top=(8+Math.random()*70)+"%"; };
+  move(); const mv=setInterval(move,900);
+  coin.onclick=()=>{ score++; move(); };
+  const tm=setInterval(()=>{
+   timeLeft--;
+   if(timeLeft>0){ sc.textContent=(LANG==="id"?"Skor":"Score")+": "+score+" • ⏱️ "+timeLeft+"s"; return; }
+   clearInterval(tm); clearInterval(mv); coin.style.display="none"; btn.disabled=false;
+   btn.textContent=LANG==="id"?"🔁 Main Lagi":"🔁 Play Again";
+   const gain=Math.min(score,10); if(gain>0) addXP(gain);
+   sc.textContent=(LANG==="id"?"Selesai! Kamu menangkap ":"Done! You caught ")+score+" 🪙 → +"+gain+" XP";
+  },1000);
+ };
 }
 
 /* ================= KURIKULUM & LOBBY ================= */
@@ -1625,6 +1719,7 @@ function renderTuts(filter){
    <span class="tag ${t.lvl}">${t.lvl==="beg"?T[LANG].lvl_beg:T[LANG].lvl_int}</span>
    <span class="tag path">${pname}</span>
    <span class="tag time">⏱️ ${t.mins} ${T[LANG].min}</span>
+   ${t.isNew?`<span class="tag new">${LANG==="id"?"BARU!":"NEW!"}</span>`:""}
    <h3>${t.icon} ${t.t[LANG]}</h3><p>${t.d[LANG]}</p>
    <p style="margin-top:10px"><b style="color:var(--acc2)">${T[LANG].open} →</b></p>
   </div>`;
@@ -1662,8 +1757,10 @@ function renderQuiz(){
   box.innerHTML = `<div style="text-align:center"><div style="font-size:3rem">${pct>=80?"🏆":pct>=50?"🎯":"📚"}</div>
    <h3>${T[LANG].q_score}: ${quizState.score}/${QUIZ.length} (${pct}%)</h3>
    <p style="color:var(--mut);margin:10px 0 18px">${msg}</p>
-   <button class="btn btn-main" id="qRestart">${T[LANG].q_restart}</button></div>`;
+   <button class="btn btn-main" id="qRestart">${T[LANG].q_restart}</button>
+   ${pct>=80?`<button class="btn btn-ghost" id="certBtn" style="margin-left:8px">📜 ${LANG==="id"?"Unduh Sertifikat":"Download Certificate"}</button>`:""}</div>`;
   $("#qRestart").onclick = ()=>{quizState={i:0,score:0,answered:false}; renderQuiz();};
+  const cb=$("#certBtn"); if(cb) cb.onclick=()=>makeCertificate(pct);
   return;
  }
  const q = QUIZ[quizState.i];
@@ -1806,9 +1903,12 @@ $("#langBtn").onclick = ()=>{
 
 function renderAll(){
  applyStatic(); renderStats(); renderTabs(); renderTimeline();
- renderLua(); renderTuts($("#searchBox").value); renderIdeas(); renderCurr(); rotateTip(); renderXP(); renderQuiz(); renderRes(); renderFaq();
+ renderLua(); renderTuts($("#searchBox").value); renderIdeas(); renderCurr(); rotateTip(); renderXP(); updateStreak(); renderShare(); initCoinGame(); renderQuiz(); renderRes(); renderFaq();
 }
 renderAll();
+
+/* ---------- PWA: daftarkan service worker (bisa offline & install ke HP) ---------- */
+if("serviceWorker" in navigator){ navigator.serviceWorker.register("sw.js").catch(()=>{}); }
 </script>
 </body>
 </html>
