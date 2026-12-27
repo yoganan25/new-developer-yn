@@ -1,4 +1,4 @@
-// YN AI Helper — secure bridge to Google Gemini (v4: conversation memory)
+// YN AI Helper — secure bridge to Google Gemini (v5: memory + anti-truncation)
 // API key lives ONLY here on the server (Netlify environment variable),
 // never in the public website code.
 
@@ -61,7 +61,7 @@ export default async (req) => {
             body: JSON.stringify({
               system_instruction: { parts: [{ text: sys }] },
               contents,
-              generationConfig: { maxOutputTokens: 1600, temperature: 0.7 }
+              generationConfig: { maxOutputTokens: 4000, temperature: 0.7 }
             })
           }
         );
