@@ -102,6 +102,22 @@ section{padding:64px 0}
 .tstep{margin:18px 0;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:12px}
 .tstep h4{margin-bottom:6px}
 .tstep p{color:var(--mut);font-size:.93rem}
+/* LOBBY */
+.lobby-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-bottom:26px}
+.lobby-card{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 18px;text-decoration:none;color:var(--txt);transition:all .2s;position:relative;overflow:hidden}
+.lobby-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad)}
+.lobby-card:hover{transform:translateY(-4px);border-color:var(--acc);box-shadow:0 12px 30px rgba(108,92,231,.25)}
+.lb-ic{font-size:2rem;display:block;margin-bottom:10px}
+.lobby-card b{display:block;font-size:1.02rem;margin-bottom:5px}
+.lobby-card small{color:var(--mut);font-size:.82rem;line-height:1.5;display:block}
+.tip-box{max-width:640px;margin:0 auto;text-align:center;background:rgba(108,92,231,.1);border:1px dashed var(--acc);border-radius:14px;padding:14px 18px;font-size:.9rem;color:var(--mut)}
+.tip-box span:last-child{color:var(--txt)}
+/* KURIKULUM */
+.curr-card .phase-num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:10px;background:var(--grad);color:#fff;font-weight:800;margin-right:8px}
+.curr-card h3{display:flex;align-items:center;font-size:1.05rem;margin-bottom:12px}
+.curr-card ol{margin-left:20px;color:var(--mut);font-size:.9rem;line-height:1.9}
+.curr-card ol a{color:var(--acc2);text-decoration:none;font-weight:600}
+.curr-card ol a:hover{text-decoration:underline}
 /* IDEAS */
 .gen-wrap{max-width:660px;margin:0 auto 44px;text-align:center}
 .gen-out{background:var(--card);border:2px solid var(--acc);border-radius:16px;padding:24px 20px;font-size:1.15rem;font-weight:600;min-height:86px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;box-shadow:0 0 30px rgba(124,108,255,.15);transition:all .2s}
@@ -163,6 +179,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;text-align:center;color:v
    <a href="#lua" data-t="nav_lua"></a>
    <a href="#tutorials" data-t="nav_tut"></a>
    <a href="#ideas" data-t="nav_ideas"></a>
+   <a href="#kurikulum" data-t="nav_curr"></a>
    <a href="#quiz" data-t="nav_quiz"></a>
    <a href="#resources" data-t="nav_res"></a>
    <a href="#faq" data-t="nav_faq"></a>
@@ -186,7 +203,31 @@ footer{border-top:1px solid var(--line);padding:34px 0;text-align:center;color:v
 </header>
 
 <main>
-<section id="paths">
+<!-- ==================== LOBBY ==================== -->
+<section id="lobby" style="background:var(--bg2)">
+ <div class="wrap">
+  <h2 class="sec-h" data-t="lobby_h"></h2>
+  <p class="sec-p" data-t="lobby_p"></p>
+  <div class="lobby-grid">
+   <a href="#kurikulum" class="lobby-card"><span class="lb-ic">🎓</span><b data-t="lb1_t"></b><small data-t="lb1_d"></small></a>
+   <a href="#tutorials" class="lobby-card"><span class="lb-ic">🎮</span><b data-t="lb2_t"></b><small data-t="lb2_d"></small></a>
+   <a href="#ideas" class="lobby-card"><span class="lb-ic">💡</span><b data-t="lb3_t"></b><small data-t="lb3_d"></small></a>
+   <a href="#quiz" class="lobby-card"><span class="lb-ic">🏆</span><b data-t="lb4_t"></b><small data-t="lb4_d"></small></a>
+  </div>
+  <div class="tip-box">💡 <span data-t="tip_label"></span>: <span id="tipText">...</span></div>
+ </div>
+</section>
+
+<!-- ==================== KURIKULUM ==================== -->
+<section id="kurikulum">
+ <div class="wrap">
+  <h2 class="sec-h" data-t="curr_h"></h2>
+  <p class="sec-p" data-t="curr_p"></p>
+  <div class="grid" id="currGrid"></div>
+ </div>
+</section>
+
+<section id="paths" style="background:var(--bg2)">
  <div class="wrap">
   <h2 class="sec-h" data-t="paths_h"></h2>
   <p class="sec-p" data-t="paths_p"></p>
@@ -276,7 +317,14 @@ footer{border-top:1px solid var(--line);padding:34px 0;text-align:center;color:v
 /* ================= I18N STATIC ================= */
 const T = {
  id: {
-  nav_paths:"Jalur Belajar",nav_lua:"Dasar Lua",nav_tut:"Tutorial",nav_quiz:"Kuis",nav_res:"Sumber Daya",nav_faq:"FAQ",nav_ai:"Tanya AI",nav_ideas:"💡 Ide Game",
+  nav_paths:"Jalur Belajar",nav_lua:"Dasar Lua",nav_tut:"Tutorial",nav_quiz:"Kuis",nav_res:"Sumber Daya",nav_faq:"FAQ",nav_ai:"Tanya AI",nav_ideas:"💡 Ide Game",nav_curr:"🎓 Kurikulum",
+  lobby_h:"🕹️ Lobby — Pilih Petualanganmu",lobby_p:"Seperti lobby di game favoritmu! Pilih mau ke mana, semua gratis:",
+  lb1_t:"Mulai dari Nol",lb1_d:"Kurikulum 4 minggu, langkah demi langkah",
+  lb2_t:"13 Tutorial Game",lb2_d:"Obby, Tycoon, Horror, Pet Sim & lainnya",
+  lb3_t:"Cari Ide Game",lb3_d:"Generator ide acak + 20 ide terkurasi",
+  lb4_t:"Uji Ilmumu",lb4_d:"Kuis interaktif untuk pemula",
+  tip_label:"Tips hari ini",
+  curr_h:"🎓 Kurikulum: Dari Nol Sampai Rilis",curr_p:"Bingung mulai dari mana? Ikuti jalur ini urut dari atas ke bawah — 4 minggu, 1 langkah kecil per hari. Dijamin tidak tersesat!",
   ideas_h:"💡 Gudang Ide Game untuk Pemula",ideas_p:"Mentok mau bikin apa? Pencet tombol ajaib untuk ide acak, atau pilih dari 20 ide terkurasi — lengkap dengan tingkat kesulitan & alasan kenapa ide itu bisa sukses!",
   gen_btn:"🎲 Acak Ide Baru!",gen_idle:"Pencet tombol di bawah... biarkan keberuntungan memilihkan ide game pertamamu! ✨",
   lvl_easy:"Mudah",lvl_med:"Sedang",lvl_hard:"Menantang",
@@ -301,7 +349,14 @@ const T = {
   q_next:"Soal Berikutnya ➜",q_restart:"🔄 Ulangi Kuis",q_score:"Skor Kamu",q_correct:"Benar! 🎉",q_wrong:"Kurang tepat 😅",
  },
  en: {
-  nav_paths:"Learning Paths",nav_lua:"Lua Basics",nav_tut:"Tutorials",nav_quiz:"Quiz",nav_res:"Resources",nav_faq:"FAQ",nav_ai:"Ask AI",nav_ideas:"💡 Game Ideas",
+  nav_paths:"Learning Paths",nav_lua:"Lua Basics",nav_tut:"Tutorials",nav_quiz:"Quiz",nav_res:"Resources",nav_faq:"FAQ",nav_ai:"Ask AI",nav_ideas:"💡 Game Ideas",nav_curr:"🎓 Curriculum",
+  lobby_h:"🕹️ Lobby — Choose Your Adventure",lobby_p:"Just like the lobby in your favorite game! Pick where to go — everything is free:",
+  lb1_t:"Start from Zero",lb1_d:"A 4-week curriculum, step by step",
+  lb2_t:"13 Game Tutorials",lb2_d:"Obby, Tycoon, Horror, Pet Sim & more",
+  lb3_t:"Find Game Ideas",lb3_d:"Random idea generator + 20 curated ideas",
+  lb4_t:"Test Your Skills",lb4_d:"An interactive quiz for beginners",
+  tip_label:"Tip of the day",
+  curr_h:"🎓 Curriculum: From Zero to Release",curr_p:"Confused about where to start? Follow this path top to bottom — 4 weeks, one small step per day. Guaranteed you won't get lost!",
   ideas_h:"💡 Game Idea Vault for Beginners",ideas_p:"Stuck on what to build? Hit the magic button for a random idea, or pick from 20 curated ideas — complete with difficulty levels and why each idea can succeed!",
   gen_btn:"🎲 Generate New Idea!",gen_idle:"Press the button below... let luck pick your first game idea! ✨",
   lvl_easy:"Easy",lvl_med:"Medium",lvl_hard:"Challenging",
@@ -922,7 +977,247 @@ setInterval(function() {
 -- gelombang sinus = platform melayang halus!`},
   {h:{id:"Finish & package",en:"Finish & package"},p:{id:"Tambahkan Directional Light + Sky Atmosphere untuk langit realistis, dan Post Process Volume (centang Infinite Extent) untuk warna sinematik. Terakhir: Platforms > Windows > Package Project.",en:"Add a Directional Light + Sky Atmosphere for a realistic sky, and a Post Process Volume (tick Infinite Extent) for cinematic colors. Finally: Platforms > Windows > Package Project."}}
  ]}
+,
+{id:"tycoon", path:"roblox", lvl:"int", mins:50, icon:"💰",
+ t:{id:"Tycoon Mini: Pabrik Uang Sendiri",en:"Mini Tycoon: Your Own Money Factory"},
+ d:{id:"Genre paling nagih di Roblox! Dropper menghasilkan uang, pemain beli upgrade, pabrik makin besar. Persis seperti tycoon viral!",en:"The most addictive genre on Roblox! Droppers generate money, players buy upgrades, the factory grows. Just like viral tycoons!"},
+ steps:[
+  {h:{id:"Siapkan peta & uang",en:"Set up the map & money"},p:{id:"Template Baseplate. Buat area pabrik: lantai besar + beberapa part sebagai 'mesin'. Pertama buat uang pemain dulu dengan leaderstats:",en:"Baseplate template. Build a factory area: a big floor + a few parts as 'machines'. First create the player's money with leaderstats:"},
+   code:`game.Players.PlayerAdded:Connect(function(player)
+    local ls = Instance.new("Folder")
+    ls.Name = "leaderstats"
+    ls.Parent = player
+    local cash = Instance.new("IntValue")
+    cash.Name = "Cash"
+    cash.Value = 0
+    cash.Parent = ls
+end)`},
+  {h:{id:"Buat dropper uang",en:"Build the money dropper"},p:{id:"Buat part bernama 'Dropper' tinggi di atas lantai, Anchored. Masukkan Script ini — setiap 2 detik dia menjatuhkan uang yang bisa diambil pemain:",en:"Make a part named 'Dropper' high above the floor, Anchored. Insert this Script — every 2 seconds it drops money players can collect:"},
+   code:`local dropper = script.Parent
+
+while true do
+    task.wait(2)
+    local uang = Instance.new("Part")
+    uang.Shape = Enum.PartType.Ball
+    uang.Size = Vector3.new(1,1,1)
+    uang.BrickColor = BrickColor.new("Bright green")
+    uang.Position = dropper.Position - Vector3.new(0,3,0)
+    uang.Parent = workspace
+
+    uang.Touched:Connect(function(hit)
+        local player = game.Players:GetPlayerFromCharacter(hit.Parent)
+        if player then
+            player.leaderstats.Cash.Value += 10
+            uang:Destroy()
+        end
+    end)
+
+    game:GetService("Debris"):AddItem(uang, 10) -- hilang otomatis
+end`},
+  {h:{id:"Tombol beli upgrade",en:"Upgrade buy button"},p:{id:"Buat part 'TombolUpgrade' di lantai (warna kuning). Saat diinjak dan uang cukup, pemain dapat mesin baru:",en:"Make a 'UpgradeButton' part on the floor (yellow). When stepped on and the player has enough cash, they get a new machine:"},
+   code:`local tombol = script.Parent
+local HARGA = 100
+
+tombol.Touched:Connect(function(hit)
+    local player = game.Players:GetPlayerFromCharacter(hit.Parent)
+    if not player then return end
+    local cash = player.leaderstats.Cash
+    if cash.Value >= HARGA then
+        cash.Value -= HARGA
+        -- munculkan mesin baru (siapkan model di ServerStorage)
+        local mesin = game.ServerStorage.MesinBaru:Clone()
+        mesin.Parent = workspace
+        tombol:Destroy() -- tombol hilang setelah dibeli
+    end
+end)`},
+  {h:{id:"Kembangkan & publish",en:"Expand & publish"},p:{id:"Tambah lantai 2, dropper lebih cepat, harga makin mahal. Rahasia tycoon viral: TEMA yang unik — coba 'Pabrik Bakso' atau 'Tycoon YouTuber'! File > Publish to Roblox As.",en:"Add a 2nd floor, faster droppers, higher prices. The secret of viral tycoons: a unique THEME — try a 'Meatball Factory' or 'YouTuber Tycoon'! File > Publish to Roblox As."}}
+ ]},
+{id:"horror", path:"roblox", lvl:"int", mins:45, icon:"👻",
+ t:{id:"Horror 1-Map: Rumah Berhantu",en:"1-Map Horror: The Haunted House"},
+ d:{id:"Game horor mini yang menegangkan: rumah gelap, cari kunci, dan jumpscare! Genre favorit yang gampang viral.",en:"A tense mini horror game: dark house, key hunting, and jumpscares! A favorite genre that goes viral easily."},
+ steps:[
+  {h:{id:"Ciptakan suasana gelap",en:"Create the dark mood"},p:{id:"Ini 90% dari game horor! Di Lighting: atur Ambient = hitam, Brightness = 0, tambah Atmosphere (Density 0.4). Bangun rumah kecil dari part-part gelap. Tambahkan Sound ambience loop (cari 'creepy ambience' di Toolbox, centang Looped & Playing).",en:"This is 90% of a horror game! In Lighting: set Ambient = black, Brightness = 0, add Atmosphere (Density 0.4). Build a small house from dark parts. Add looping ambience Sound (search 'creepy ambience' in Toolbox, tick Looped & Playing)."}},
+  {h:{id:"Kunci untuk membuka pintu",en:"A key to unlock the door"},p:{id:"Sembunyikan part 'Kunci' kecil di rumah. Pintu hanya terbuka untuk pemegang kunci:",en:"Hide a small 'Key' part in the house. The door only opens for the key holder:"},
+   code:`-- Script di dalam part KUNCI:
+local kunci = script.Parent
+kunci.Touched:Connect(function(hit)
+    local player = game.Players:GetPlayerFromCharacter(hit.Parent)
+    if player then
+        local punya = Instance.new("BoolValue")
+        punya.Name = "PunyaKunci"
+        punya.Parent = player
+        kunci:Destroy()
+    end
+end)
+
+-- Script di dalam part PINTU:
+local pintu = script.Parent
+pintu.Touched:Connect(function(hit)
+    local player = game.Players:GetPlayerFromCharacter(hit.Parent)
+    if player and player:FindFirstChild("PunyaKunci") then
+        pintu.Transparency = 0.7
+        pintu.CanCollide = false
+    end
+end)`},
+  {h:{id:"Jumpscare!",en:"Jumpscare!"},p:{id:"Buat part pemicu tak terlihat (Transparency = 1). Saat disentuh: suara kaget + gambar muncul sekejap di layar:",en:"Make an invisible trigger part (Transparency = 1). When touched: a scare sound + an image flashes on screen:"},
+   code:`local pemicu = script.Parent
+local sudah = false
+
+pemicu.Touched:Connect(function(hit)
+    local player = game.Players:GetPlayerFromCharacter(hit.Parent)
+    if player and not sudah then
+        sudah = true
+        -- 1. bunyi kaget (isi SoundId dengan id audio)
+        local s = Instance.new("Sound")
+        s.SoundId = "rbxassetid://MASUKKAN_ID_AUDIO"
+        s.Volume = 1
+        s.Parent = player.PlayerGui
+        s:Play()
+        game:GetService("Debris"):AddItem(s, 3)
+        pemicu:Destroy()
+    end
+end)`},
+  {h:{id:"Publish & aturan horor",en:"Publish & horror rules"},p:{id:"Aturan emas horor pemula: jangan terlalu seram, fokus ke SUASANA (gelap + suara). 1 map kecil yang selesai > 10 map setengah jadi. Publish, lalu tantang temanmu menyelesaikannya!",en:"Golden rule for beginner horror: don't overdo it, focus on ATMOSPHERE (darkness + sound). 1 small finished map > 10 half-done maps. Publish, then challenge your friends to finish it!"}}
+ ]},
+{id:"lava-floor", path:"roblox", lvl:"beg", mins:30, icon:"🌋",
+ t:{id:"Minigame Viral: The Floor is Lava!",en:"Viral Minigame: The Floor is Lava!"},
+ d:{id:"Konsep super simpel yang selalu ramai: tiap beberapa detik lantai jadi lava! Naik ke platform atau hangus. Cocok untuk proyek minigame pertamamu.",en:"A super simple concept that's always busy: every few seconds the floor turns to lava! Climb a platform or burn. Perfect for your first minigame project."},
+ steps:[
+  {h:{id:"Bangun arena",en:"Build the arena"},p:{id:"Baseplate. Buat 1 LANTAI besar bernama 'LavaFloor' (Anchored), lalu sebar platform-platform di berbagai ketinggian (Anchored!) untuk tempat selamat. Makin tinggi makin aman!",en:"Baseplate. Make 1 big FLOOR named 'LavaFloor' (Anchored), then scatter platforms at different heights (Anchored!) as safe spots. Higher = safer!"}},
+  {h:{id:"Script ronde lava",en:"The lava round script"},p:{id:"Masukkan Script di ServerScriptService. Setiap 15 detik lantai berubah jadi lava mematikan selama 7 detik:",en:"Insert a Script in ServerScriptService. Every 15 seconds the floor becomes deadly lava for 7 seconds:"},
+   code:`local lava = workspace:WaitForChild("LavaFloor")
+local aman = BrickColor.new("Bright green")
+
+local function sentuh(hit)
+    local h = hit.Parent:FindFirstChild("Humanoid")
+    if h and lava.BrickColor == BrickColor.new("Really red") then
+        h.Health = 0
+    end
+end
+lava.Touched:Connect(sentuh)
+
+while true do
+    -- fase AMAN
+    lava.BrickColor = aman
+    lava.Material = Enum.Material.Grass
+    task.wait(15)
+    -- fase LAVA!
+    lava.BrickColor = BrickColor.new("Really red")
+    lava.Material = Enum.Material.Neon
+    task.wait(7)
+end`},
+  {h:{id:"Skor bertahan hidup",en:"Survival score"},p:{id:"Pemain yang selamat tiap ronde lava dapat poin. Gabungkan dengan leaderstats 'Skor' (lihat tutorial Leaderstats): tambah +1 setiap fase lava selesai untuk semua pemain yang masih hidup:",en:"Players who survive each lava round get points. Combine with a 'Score' leaderstat (see the Leaderstats tutorial): +1 for every living player when a lava phase ends:"},
+   code:`-- taruh di dalam loop, tepat SEBELUM fase aman dimulai lagi:
+for _, player in ipairs(game.Players:GetPlayers()) do
+    local char = player.Character
+    local h = char and char:FindFirstChild("Humanoid")
+    if h and h.Health > 0 then
+        player.leaderstats.Skor.Value += 1
+    end
+end`},
+  {h:{id:"Bikin makin seru",en:"Make it more exciting"},p:{id:"Ide variasi: lava makin cepat tiap ronde (kurangi task.wait pelan-pelan), tambah countdown di layar pakai GUI, platform yang jatuh setelah diinjak. Publish: File > Publish to Roblox As!",en:"Variation ideas: lava gets faster each round (slowly reduce task.wait), add an on-screen countdown GUI, platforms that fall after being stepped on. Publish: File > Publish to Roblox As!"}}
+ ]},
+{id:"tower-defense", path:"roblox", lvl:"int", mins:55, icon:"🏰",
+ t:{id:"Tower Defense Mini: Jaga Bentengmu!",en:"Mini Tower Defense: Guard Your Fort!"},
+ d:{id:"Musuh berjalan di jalur, tower-mu menembak otomatis. Genre strategi yang pemainnya setia banget!",en:"Enemies walk along a path, your towers shoot automatically. A strategy genre with super loyal players!"},
+ steps:[
+  {h:{id:"Buat jalur musuh",en:"Build the enemy path"},p:{id:"Buat 5 part kecil bernama W1, W2, W3, W4, W5 membentuk jalur (Transparency = 1, Anchored, CanCollide off) — ini titik-titik yang dilewati musuh. Ujung jalur = bentengmu!",en:"Make 5 small parts named W1, W2, W3, W4, W5 forming a path (Transparency = 1, Anchored, CanCollide off) — these are waypoints the enemy follows. The end of the path = your fort!"}},
+  {h:{id:"Musuh berjalan",en:"Walking enemies"},p:{id:"Script di ServerScriptService ini memunculkan musuh yang berjalan dari W1 sampai W5:",en:"This Script in ServerScriptService spawns an enemy that walks from W1 to W5:"},
+   code:`local TS = game:GetService("TweenService")
+
+local function spawnMusuh()
+    local m = Instance.new("Part")
+    m.Name = "Musuh"
+    m.Shape = Enum.PartType.Ball
+    m.Size = Vector3.new(2,2,2)
+    m.BrickColor = BrickColor.new("Really red")
+    m.Anchored = true
+    m.CanCollide = false
+    local hp = Instance.new("IntValue")
+    hp.Name = "HP"
+    hp.Value = 30
+    hp.Parent = m
+    m.Position = workspace.W1.Position
+    m.Parent = workspace
+
+    for i = 2, 5 do
+        local target = workspace["W"..i].Position
+        local tween = TS:Create(m, TweenInfo.new(2), {Position = target})
+        tween:Play()
+        tween.Completed:Wait()
+    end
+    m:Destroy() -- musuh sampai di benteng (kurangi nyawa benteng di sini!)
+end
+
+while true do
+    task.wait(5)
+    spawnMusuh()
+end`},
+  {h:{id:"Tower menembak otomatis",en:"Auto-shooting tower"},p:{id:"Buat part 'Tower' (Anchored) di samping jalur. Script ini membuat tower menyerang musuh terdekat tiap 0.5 detik:",en:"Make a 'Tower' part (Anchored) beside the path. This Script makes the tower attack the nearest enemy every 0.5 seconds:"},
+   code:`local tower = script.Parent
+local JARAK = 25 -- jangkauan tembak
+
+while true do
+    task.wait(0.5)
+    -- cari musuh terdekat
+    local terdekat, jarakMin = nil, JARAK
+    for _, m in ipairs(workspace:GetChildren()) do
+        if m.Name == "Musuh" then
+            local d = (m.Position - tower.Position).Magnitude
+            if d < jarakMin then terdekat, jarakMin = m, d end
+        end
+    end
+    if terdekat then
+        terdekat.HP.Value -= 10 -- damage!
+        tower.BrickColor = BrickColor.new("Bright yellow") -- efek
+        task.wait(0.1)
+        tower.BrickColor = BrickColor.new("Bright blue")
+        if terdekat.HP.Value <= 0 then
+            terdekat:Destroy()
+        end
+    end
+end`},
+  {h:{id:"Sistem wave & uang",en:"Wave & money system"},p:{id:"Beri pemain uang tiap musuh mati (leaderstats Cash seperti tutorial Tycoon), lalu tombol untuk membeli tower tambahan. Wave makin lama makin banyak musuhnya = pemain ketagihan naik level!",en:"Give players cash for each enemy killed (leaderstats Cash like the Tycoon tutorial), then a button to buy extra towers. More enemies each wave = players get hooked leveling up!"}}
+ ]}
 ];
+/* ================= KURIKULUM & LOBBY ================= */
+const CURRICULUM = [
+ {icon:"🌱", t:{id:"Minggu 1: Pemanasan",en:"Week 1: Warm-Up"}, items:[
+  {id:"Pilih jalur favoritmu di bagian Jalur Belajar (Roblox paling gampang!)",en:"Pick your favorite path in Learning Paths (Roblox is the easiest!)",a:"#paths"},
+  {id:"Pelajari 10 kartu Dasar Lua — cukup baca santai, tidak usah hafal",en:"Read the 10 Lua Basics flashcards — relax, no need to memorize",a:"#lua"},
+  {id:"Ikuti tutorial 'Build Your First Obby' sampai selesai & publish!",en:"Follow the 'Build Your First Obby' tutorial to the end & publish!",a:"#tutorials"}]},
+ {icon:"🔨", t:{id:"Minggu 2: Bangun Game Pertama",en:"Week 2: Build Your First Game"}, items:[
+  {id:"Tambahkan Leaderstats supaya pemain punya koin & skor",en:"Add Leaderstats so players have coins & scores",a:"#tutorials"},
+  {id:"Buat sistem Stage & Checkpoint untuk obbymu",en:"Build a Stage & Checkpoint system for your obby",a:"#tutorials"},
+  {id:"Ajak 1 teman bermain — catat apa yang dia bingungkan",en:"Invite 1 friend to play — note what confuses them"}]},
+ {icon:"⚡", t:{id:"Minggu 3: Naik Level",en:"Week 3: Level Up"}, items:[
+  {id:"Pasang DataStore supaya data pemain tersimpan selamanya",en:"Add DataStore so player data is saved forever",a:"#tutorials"},
+  {id:"Buat UI & Shop GUI pertamamu",en:"Build your first UI & Shop GUI",a:"#tutorials"},
+  {id:"Tantangan: selesaikan tutorial Pet Simulator!",en:"Challenge: finish the Pet Simulator tutorial!",a:"#tutorials"}]},
+ {icon:"🚀", t:{id:"Minggu 4: Go Viral!",en:"Week 4: Go Viral!"}, items:[
+  {id:"Acak ide unik di Gudang Ide Game atau pilih dari 20 ide terkurasi",en:"Roll a unique idea in the Game Idea Vault or pick from 20 curated ideas",a:"#ideas"},
+  {id:"Bangun game baru: Tycoon, Horror, atau Floor is Lava",en:"Build a new game: Tycoon, Horror, or Floor is Lava",a:"#tutorials"},
+  {id:"Update tiap minggu & bagikan ke teman — game yang update = pemain setia!",en:"Update weekly & share with friends — games that update = loyal players!"}]}
+];
+const TIPS = [
+ {id:"Game sederhana yang selesai lebih berharga daripada game keren yang tidak pernah jadi 🎯",en:"A simple finished game is worth more than an awesome game that never ships 🎯"},
+ {id:"Update kecil tiap minggu membuat pemain kembali lagi 📅",en:"Small weekly updates keep players coming back 📅"},
+ {id:"Judul + ikon yang menarik = 50% keberhasilan game di Roblox 🖼️",en:"A catchy title + icon = 50% of a Roblox game's success 🖼️"},
+ {id:"Mentok error? Paste pesan errornya ke AI Helper — dia jago memperbaiki! 🤖",en:"Stuck on an error? Paste the error message to the AI Helper — it's great at fixing them! 🤖"},
+ {id:"Mainkan game viral dan catat: apa yang bikin kamu betah? Tiru itu! 🔍",en:"Play viral games and note: what keeps YOU playing? Copy that! 🔍"},
+ {id:"Simpan data pemain dengan DataStore — pemain benci kehilangan progres 💾",en:"Save player data with DataStore — players hate losing progress 💾"}
+];
+function renderCurr(){
+ const el=$("#currGrid"); if(!el) return;
+ el.innerHTML = CURRICULUM.map((c,i)=>`<div class="card curr-card">
+  <h3><span class="phase-num">${i+1}</span> ${c.icon} ${c.t[LANG]}</h3>
+  <ol>${c.items.map(it=>`<li>${it.a?`<a href="${it.a}">${it[LANG]}</a>`:it[LANG]}</li>`).join("")}</ol>
+ </div>`).join("");
+}
+let tipI = Math.floor(Math.random()*TIPS.length);
+function rotateTip(){ const el=$("#tipText"); if(!el) return; el.textContent = TIPS[tipI%TIPS.length][LANG]; tipI++; }
+setInterval(rotateTip, 6000);
+
 /* ================= IDEAS ================= */
 const IDEA_GENRES = [
  {icon:"🧱",id:"Obby",en:"Obby"},{icon:"💰",id:"Tycoon",en:"Tycoon"},{icon:"🐾",id:"Simulator",en:"Simulator"},
@@ -1123,6 +1418,21 @@ const KB = [
 {keys:["inggris","english","bahasa"],
  a:{id:"Tidak wajib lancar Inggris untuk mulai — website ini bilingual! 🇮🇩🇬🇧\n\nTapi Inggris dasar sangat membantu karena: dokumentasi resmi, pesan error, dan tutorial terbaik kebanyakan Inggris. Kabar baiknya: belajar game dev otomatis melatih Inggrismu (istilahnya berulang: script, player, value...). Dua skill sekali jalan! 😄\n\nKlik tombol 🌐 di pojok kanan atas untuk ganti bahasa website.",
     en:"You don't need fluent English to start — this site is bilingual! 🇮🇩🇬🇧\n\nBut basic English helps a lot: official docs, error messages, and the best tutorials are mostly in English. Good news: learning game dev automatically trains your English (terms repeat: script, player, value...). Two skills at once! 😄\n\nClick the 🌐 button in the top-right to switch site language."}},
+{keys:["tycoon"],
+ a:{id:"Tycoon itu genre paling nagih di Roblox! 💰 Konsepnya: mesin menghasilkan uang otomatis → pemain beli upgrade → mesin makin canggih. Kabar baik: ada tutorial lengkap 'Tycoon Mini' di bagian Tutorial website ini — lengkap dengan script dropper uang & tombol upgrade. Rahasia viral: pilih TEMA unik (Pabrik Bakso? Tycoon YouTuber?) 🏭",
+    en:"Tycoon is the most addictive genre on Roblox! 💰 The concept: machines generate money automatically → players buy upgrades → machines get cooler. Good news: there's a full 'Mini Tycoon' tutorial in this site's Tutorials section — complete with money dropper & upgrade button scripts. Viral secret: pick a unique THEME (Meatball Factory? YouTuber Tycoon?) 🏭"}},
+{keys:["horror","hantu","ghost","jumpscare","seram","scary"],
+ a:{id:"Game horor itu 90% SUASANA: gelap + suara creepy = langsung menegangkan! 👻 Ada tutorial 'Horror 1-Map: Rumah Berhantu' di bagian Tutorial — kamu belajar atur Lighting gelap, sistem kunci-pintu, sampai jumpscare. Tips: 1 map kecil yang selesai > 10 map setengah jadi!",
+    en:"Horror games are 90% ATMOSPHERE: darkness + creepy sounds = instant tension! 👻 There's a '1-Map Horror: Haunted House' tutorial in the Tutorials section — you'll learn dark Lighting setup, a key-door system, and jumpscares. Tip: 1 small finished map > 10 half-done maps!"}},
+{keys:["lava","floor is lava","lantai lava"],
+ a:{id:"The Floor is Lava itu minigame viral yang super gampang dibuat! 🌋 Konsep: tiap beberapa detik lantai jadi lava, pemain harus naik ke platform. Ada tutorial lengkapnya di bagian Tutorial — cuma butuh 30 menit, cocok untuk minigame pertama!",
+    en:"The Floor is Lava is a viral minigame that's super easy to build! 🌋 Concept: every few seconds the floor becomes lava and players must climb platforms. Full tutorial in the Tutorials section — takes just 30 minutes, perfect first minigame!"}},
+{keys:["tower defense","defense","menara"],
+ a:{id:"Tower Defense: musuh jalan di jalur, tower menembak otomatis 🏰 Di tutorial 'Tower Defense Mini' kamu belajar: waypoint jalur musuh, musuh jalan pakai TweenService, tower yang menyerang musuh terdekat, sampai sistem wave. Genre ini pemainnya setia-setia!",
+    en:"Tower Defense: enemies walk a path, your towers shoot automatically 🏰 In the 'Mini Tower Defense' tutorial you learn: enemy waypoints, enemies moving with TweenService, towers that attack the nearest enemy, up to a wave system. This genre has super loyal players!"}},
+{keys:["kurikulum","bingung mulai","urutan belajar","learning order","dari awal"],
+ a:{id:"Bingung mulai dari mana? Buka bagian '🎓 Kurikulum' di website ini! 🗺️ Ada jalur 4 minggu yang urut dari nol: Minggu 1 pemanasan (Lua + Obby), Minggu 2 bangun game pertama, Minggu 3 naik level (DataStore + Pet Sim), Minggu 4 go viral. Ikuti urut dari atas ke bawah, 1 langkah kecil per hari!",
+    en:"Confused about where to start? Open the '🎓 Curriculum' section on this site! 🗺️ There's an ordered 4-week path from zero: Week 1 warm-up (Lua + Obby), Week 2 build your first game, Week 3 level up (DataStore + Pet Sim), Week 4 go viral. Follow it top to bottom, one small step per day!"}},
 {keys:["ide","idea","ide game","game apa","bikin apa","mau bikin"],
  a:{id:"Cari ide game? Ini formula yang terbukti: 💡\n\n1. MULAI DARI YANG ADA: ambil genre populer (obby, tycoon, simulator) + tambah twist unikmu. Contoh: 'Obby tapi gravitasinya aneh'\n2. LIHAT TREN: cek halaman Charts Roblox, apa yang ramai minggu ini?\n3. IDE PRIBADI: hal yang kamu suka (mancing? masak? horor?) + mekanik sederhana\n4. 5 IDE CEPAT: 🏃 Obby bertema sekolah • 🍕 Tycoon restoran • 🐾 Simulator peliharaan • 🏰 Tower defense mini • 👻 Horror 1-map\n\nIngat: game sederhana yang SELESAI > game keren yang tidak pernah jadi!\n\n✨ BARU: buka bagian '💡 Gudang Ide Game' di website ini — ada GENERATOR ide acak (genre × tema × twist) + 20 ide terkurasi khusus pemula!",
     en:"Looking for game ideas? Here's a proven formula: 💡\n\n1. START FROM WHAT EXISTS: take a popular genre (obby, tycoon, simulator) + add your unique twist. Example: 'Obby but gravity is weird'\n2. WATCH TRENDS: check the Roblox Charts page, what's hot this week?\n3. PERSONAL IDEAS: things you love (fishing? cooking? horror?) + simple mechanics\n4. 5 QUICK IDEAS: 🏃 School-themed obby • 🍕 Restaurant tycoon • 🐾 Pet simulator • 🏰 Mini tower defense • 👻 1-map horror\n\nRemember: a simple game that's FINISHED > an awesome game that never ships!\n\n✨ NEW: check the '💡 Game Idea Vault' on this site — a RANDOM idea generator (genre × theme × twist) + 20 curated beginner-friendly ideas!"}},
@@ -1438,7 +1748,7 @@ $("#langBtn").onclick = ()=>{
 
 function renderAll(){
  applyStatic(); renderStats(); renderTabs(); renderTimeline();
- renderLua(); renderTuts($("#searchBox").value); renderIdeas(); renderQuiz(); renderRes(); renderFaq();
+ renderLua(); renderTuts($("#searchBox").value); renderIdeas(); renderCurr(); rotateTip(); renderQuiz(); renderRes(); renderFaq();
 }
 renderAll();
 </script>
